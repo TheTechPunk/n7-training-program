@@ -23,7 +23,10 @@ fn popularity(stats: &Value, stat: &Value) -> Value {
         return Value::Null;
     };
     let src = &stats["sources"][flag["source_id"].as_str().unwrap_or("")];
+    let combined = stat["combined"].as_bool().unwrap_or(false);
     json!({
+        "combined": combined,
+        "combined_label": if combined { opt["label"].clone() } else { Value::Null },
         "percent": opt["percent"],
         "source_name": src["name"],
         "source_url": src["url"],
@@ -45,7 +48,7 @@ pub fn get_model() -> Value {
         .map(|e| {
             let mut e = e.clone();
             if let Some(opts) = e.get_mut("options").and_then(|o| o.as_array_mut()) {
-                for o in opts {
+                for o in opts.iter_mut() {
                     let pop = o
                         .get("stat")
                         .map(|s| popularity(stats, s))
@@ -53,6 +56,15 @@ pub fn get_model() -> Value {
                     if let Some(m) = o.as_object_mut() {
                         m.remove("stat");
                         m.insert("popularity".into(), pop);
+                    }
+                }
+                // When some options have figures, say so explicitly for the ones that don't
+                // instead of leaving them blank.
+                if opts.iter().any(|o| !o["popularity"].is_null()) {
+                    for o in opts.iter_mut() {
+                        if o["popularity"].is_null() {
+                            o["popularity"] = json!({ "no_data": true });
+                        }
                     }
                 }
             }
@@ -126,6 +138,20 @@ mod tests {
         }
         for d in decisions {
             assert!(covered.contains(&d), "decision {d} has no UI entry");
+        }
+    }
+
+    #[test]
+    fn romance_options_all_have_popularity_or_no_data() {
+        let model = get_model();
+        let e = model["entries"].as_array().unwrap().iter().find(|e| e["key"] == "romance").unwrap();
+        for o in e["options"].as_array().unwrap() {
+            let p = &o["popularity"];
+            assert!(!p.is_null(), "{} has no popularity entry", o["value"]);
+            if o["value"] != "liara" {
+                assert_eq!(p["combined"], true);
+                assert_eq!(p["percent"], 50.9);
+            }
         }
     }
 

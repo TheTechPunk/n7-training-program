@@ -315,17 +315,32 @@
     {
      "value": "ashley",
      "label": "Ashley",
-     "note": "Male Shepard"
+     "note": "Male Shepard",
+     "stat": {
+      "flag_key": "romance.me1",
+      "value": "other",
+      "combined": true
+     }
     },
     {
      "value": "kaidan",
      "label": "Kaidan",
-     "note": "Female Shepard"
+     "note": "Female Shepard",
+     "stat": {
+      "flag_key": "romance.me1",
+      "value": "other",
+      "combined": true
+     }
     },
     {
      "value": "none",
      "label": "None",
-     "note": "Unattached"
+     "note": "Unattached",
+     "stat": {
+      "flag_key": "romance.me1",
+      "value": "other",
+      "combined": true
+     }
     }
    ]
   },

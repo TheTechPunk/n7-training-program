@@ -302,3 +302,5 @@ input[type="range"] { width: 100%; accent-color: var(--navy); }
 @media (prefers-reduced-motion: no-preference) {
   .opt, .nav-item, .btn, .pill { transition: background-color .12s, border-color .12s, color .12s; }
 }
+
+.pop-chip.pop-none { font-style: italic; opacity: 0.8; }

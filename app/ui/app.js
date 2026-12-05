@@ -316,7 +316,17 @@
     }
   }
 
-  function popText(p) { return `${Math.round(p.percent)}% of players`; }
+  function popText(p) {
+    if (p.no_data) return 'No published data';
+    if (p.combined) return `${Math.round(p.percent)}% combined`;
+    return `${Math.round(p.percent)}% of players`;
+  }
+
+  function popTitle(p) {
+    if (p.no_data) return 'No source publishes a figure for this option.';
+    const who = p.combined ? ` (${p.combined_label}, counted together)` : '';
+    return `${popText(p)}${who} · ${p.source_name}${p.source_date ? ', ' + p.source_date : ''}${p.caveat ? '. ' + p.caveat : ''}`;
+  }
 
   function renderOptions(e) {
     const cur = getPath(S.profile, e.path);
@@ -328,7 +338,7 @@
         const p = o.popularity;
         return el('button', {
           type: 'button', class: 'opt' + (sel ? ' selected' : ''), 'aria-pressed': sel ? 'true' : 'false',
-          title: p ? `${popText(p)} · ${p.source_name}${p.source_date ? ', ' + p.source_date : ''}${p.caveat ? '. ' + p.caveat : ''}` : null,
+          title: p ? popTitle(p) : null,
           onclick: () => {
             if (o.value === getPath(S.profile, e.path)) return;
             setPath(S.profile, e.path, o.value);
@@ -339,7 +349,7 @@
         },
         el('span', { class: 'opt-label' }, o.label),
         showNotes && o.note ? el('span', { class: 'opt-note' }, o.note) : null,
-        p ? el('span', { class: 'pop-chip' }, popText(p)) : null);
+        p ? el('span', { class: 'pop-chip' + (p.no_data ? ' pop-none' : '') }, popText(p)) : null);
       }));
     return el('div', { style: 'display:flex;flex-direction:column;gap:12px' }, grid, renderPopDetails(opts));
   }
@@ -348,7 +358,7 @@
     const bySource = new Map();
     for (const o of opts) {
       const p = o.popularity;
-      if (!p) continue;
+      if (!p || p.no_data) continue;
       const k = `${p.source_name}|${p.source_date}|${p.source_tier}|${p.base || ''}|${p.caveat || ''}`;
       if (!bySource.has(k)) bySource.set(k, p);
     }
