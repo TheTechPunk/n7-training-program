@@ -1,0 +1,53 @@
+name: release
+
+# Push a tag like v0.2.0 to build, sign and publish the portable exe.
+# The in-app updater reads /releases/latest and verifies the .sig with the
+# public key compiled into the app (crates/n7-core/src/update_sig.rs).
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build, sign and publish
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Check tag matches crate version
+        shell: bash
+        run: |
+          v=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          test "v$v" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME != Cargo version v$v"; exit 1; }
+      - name: Build release
+        run: cargo build --release -p n7-training-program -p n7-cli
+      - name: Sign exe
+        shell: bash
+        env:
+          N7_UPDATE_SIGNING_KEY: ${{ secrets.N7_UPDATE_SIGNING_KEY }}
+        run: |
+          test -n "$N7_UPDATE_SIGNING_KEY" || { echo "secret N7_UPDATE_SIGNING_KEY is not set"; exit 1; }
+          target/release/n7.exe sign-update target/release/N7TrainingProgram.exe
+          target/release/n7.exe verify-update target/release/N7TrainingProgram.exe
+      - name: Checksums
+        shell: bash
+        run: |
+          cd target/release
+          sha256sum N7TrainingProgram.exe N7TrainingProgram.exe.sig > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            target/release/N7TrainingProgram.exe \
+            target/release/N7TrainingProgram.exe.sig \
+            target/release/SHA256SUMS.txt \
+            --title "N7 Training Program $GITHUB_REF_NAME" \
+            --generate-notes

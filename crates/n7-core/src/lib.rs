@@ -10,6 +10,7 @@ pub mod model;
 pub mod profile;
 pub mod rules;
 pub mod template;
+pub mod update_sig;
 pub mod validate;
 
 pub use profile::Profile;

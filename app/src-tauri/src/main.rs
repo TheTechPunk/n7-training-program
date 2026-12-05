@@ -80,6 +80,20 @@ fn portable_webview_dir() -> Option<PathBuf> {
     Some(dir)
 }
 
+mod updater;
+
+#[tauri::command]
+async fn check_update() -> Result<updater::UpdateInfo, String> {
+    tauri::async_runtime::spawn_blocking(updater::check).await.map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+async fn install_update(app: tauri::AppHandle) -> Result<String, String> {
+    // On success the app relaunches on the new exe, so this command never returns Ok.
+    tauri::async_runtime::spawn_blocking(updater::install).await.map_err(|e| e.to_string())??;
+    app.restart()
+}
+
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
@@ -96,6 +110,8 @@ fn main() {
             load_profile,
             save_profile,
             import_face,
+            check_update,
+            install_update,
         ])
         .setup(|app| {
             #[allow(unused_mut)]

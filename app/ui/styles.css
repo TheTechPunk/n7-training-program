@@ -308,3 +308,10 @@ input[type="range"] { width: 100%; accent-color: var(--navy); }
 .recap-label { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted, #4a5866); }
 .recap-text { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text-2, #2b3947); }
 .recap-outcome { font-weight: 600; color: var(--text, #14202b); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+.update-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 32px; background: #e6eef8; border-bottom: 2px solid #1d5fa8; color: var(--text); font-size: 14.5px; }
+.update-bar[hidden] { display: none; }
+.update-install { background: #1d5fa8; color: #fff; border: 0; padding: 7px 14px; font-weight: 700; min-height: 36px; }
+.update-install:disabled { opacity: 0.7; cursor: progress; }
+.update-link, .update-check { background: transparent; border: 0; color: var(--red-dark, #a50d26); text-decoration: underline; padding: 4px 2px; font-size: inherit; }
+.update-check { font-size: 13px; margin-left: 8px; }
