@@ -10,6 +10,7 @@ name = "n7"
 path = "src/main.rs"
 
 [dependencies]
+getrandom = "0.2"
 n7-core = { path = "../n7-core" }
 serde_json.workspace = true
 serde.workspace = true

@@ -2270,6 +2270,7 @@ dependencies = [
 name = "n7-cli"
 version = "0.2.0"
 dependencies = [
+ "getrandom 0.2.17",
  "n7-core",
  "serde",
  "serde_json",

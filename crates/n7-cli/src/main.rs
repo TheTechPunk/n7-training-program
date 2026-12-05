@@ -17,6 +17,7 @@ USAGE:
   n7 detect                                Show the detected LE1 save folder
   n7 sign-update <file>                    Sign a release exe (needs N7_UPDATE_SIGNING_KEY)
   n7 verify-update <file>                  Check <file>.sig against the built-in key
+  n7 gen-key                               Make a new update signing key pair
 ";
 
 fn main() -> ExitCode {
@@ -115,6 +116,17 @@ fn run(args: &[String]) -> Result<(), String> {
             let sig = n7_core::update_sig::sign(&seed, &data)?;
             std::fs::write(format!("{file}.sig"), &sig).map_err(|e| e.to_string())?;
             println!("signed {file} -> {file}.sig");
+            Ok(())
+        }
+        Some("gen-key") => {
+            let mut seed = [0u8; 32];
+            getrandom::getrandom(&mut seed).map_err(|e| e.to_string())?;
+            let (seed_hex, pk) = n7_core::update_sig::generate(seed);
+            println!("PRIVATE signing key (GitHub secret N7_UPDATE_SIGNING_KEY, keep a backup, never share):");
+            println!("{seed_hex}");
+            println!();
+            println!("Public key (safe to share; goes in UPDATE_PUBLIC_KEY):");
+            println!("{pk}");
             Ok(())
         }
         Some("verify-update") => {

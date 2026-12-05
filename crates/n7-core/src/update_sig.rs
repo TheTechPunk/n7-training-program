@@ -35,6 +35,12 @@ pub fn verify(public_hex: &str, data: &[u8], sig_hex: &str) -> bool {
     vk.verify(data, &Signature::from_bytes(&sig)).is_ok()
 }
 
+/// Makes a new signing key from 32 random bytes. Returns (seed_hex, public_hex).
+pub fn generate(random: [u8; 32]) -> (String, String) {
+    let sk = SigningKey::from_bytes(&random);
+    (hex(&random), hex(&sk.verifying_key().to_bytes()))
+}
+
 /// Public key hex for a seed (used by CI to check the secret matches the embedded key).
 pub fn public_key(seed_hex: &str) -> Result<String, String> {
     let seed: [u8; 32] = unhex(seed_hex)
