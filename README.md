@@ -25,6 +25,20 @@ v1 supports the **Legendary Edition** (`.pcsav`). Original Trilogy (`.MassEffect
 support is planned for v1.1, and the format layer is built so it can be added as another
 codec.
 
+## Download and updates
+
+Grab the latest portable exe: [N7TrainingProgram.exe](https://github.com/TheTechPunk/n7-training-program/releases/latest/download/N7TrainingProgram.exe). No installer; it keeps its data in `N7Data/` next to the exe.
+
+The app checks GitHub Releases on launch (and from **Check for updates** in the footer). When a newer version exists it offers **Install and restart**: it downloads the new exe and its `.sig`, verifies the Ed25519 signature against the public key built into the app, swaps itself in place and relaunches. An unsigned or tampered download is refused.
+
+### Cutting a release (maintainers)
+
+1. Bump `version` in the root `Cargo.toml`.
+2. Push a matching tag, e.g. `git tag v0.2.0 && git push origin v0.2.0`.
+3. `.github/workflows/release.yml` builds on Windows, signs with the `N7_UPDATE_SIGNING_KEY` Actions secret (a hex Ed25519 seed from `n7 gen-key`, or an unencrypted OpenSSH Ed25519 private key such as Bitwarden makes, matching `UPDATE_PUBLIC_KEY` in `crates/n7-core/src/update_sig.rs`), and publishes the exe, `.sig` and `SHA256SUMS.txt`.
+
+Keep a private backup of the signing seed. If it is lost, generate a new key, update `UPDATE_PUBLIC_KEY`, and users must download that one release manually.
+
 ## How the template works
 
 Every export is **synthetic**. The app does not ship, embed or patch anyone else's save.

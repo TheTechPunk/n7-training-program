@@ -815,6 +815,35 @@
     renderExport();
   }
 
+  // ---------- updates ----------
+  async function checkUpdate(manual) {
+    let info;
+    try { info = await backend.invoke('check_update'); }
+    catch (e) { if (manual) toast('Could not check for updates', 'error', errText(e)); return; }
+    const bar = $('#update-bar');
+    if (!info.available) {
+      bar.hidden = true;
+      if (manual) toast(`You're on the latest version (v${info.current}).`, 'ok');
+      return;
+    }
+    const install = el('button', { type: 'button', class: 'update-install', onclick: async () => {
+      install.disabled = true;
+      install.textContent = 'Downloading and verifying…';
+      try { await backend.invoke('install_update'); }
+      catch (e) {
+        install.disabled = false;
+        install.textContent = 'Install and restart';
+        toast('Update failed', 'error', errText(e));
+      }
+    } }, 'Install and restart');
+    bar.replaceChildren(
+      el('span', null, el('strong', null, `Update available: ${info.latest}`), ` (you have v${info.current}).`),
+      install,
+      info.page_url ? el('button', { type: 'button', class: 'update-link', onclick: () => backend.openUrl(info.page_url).catch(() => {}) }, "What's new") : null,
+      el('button', { type: 'button', class: 'update-link', onclick: () => { bar.hidden = true; } }, 'Later'));
+    bar.hidden = false;
+  }
+
   // ---------- footer ----------
   function renderFooter() {
     const m = S.model;
@@ -828,6 +857,7 @@
         title: `${s.url}${s.date ? ' (' + s.date + ')' : ''}`,
         onclick: (ev) => { ev.preventDefault(); backend.openUrl(s.url).catch((e) => toast('Could not open link', 'error', errText(e))); },
       }, s.name), s.tier ? el('span', { class: `tier tier-${s.tier}` }, s.tier) : null, s.date ? el('span', { class: 'src-date' }, s.date) : null)))) : null,
+      el('button', { type: 'button', class: 'update-check', onclick: () => checkUpdate(true) }, 'Check for updates'),
       /affiliated/i.test(m.stats_disclaimer || '') ? null : el('span', { style: 'margin-left:auto' }, 'Fan project. Not affiliated with BioWare or EA.'),
     ].filter(Boolean));
   }
@@ -850,6 +880,7 @@
       renderExport();
       await runEvaluate();
       refreshFolder();
+      if (window.__TAURI__) checkUpdate(false);
     } catch (e) {
       document.body.replaceChildren(el('pre', { style: 'padding:24px;white-space:pre-wrap' }, 'N7 Training Program failed to start:\n' + errText(e)));
     }

@@ -15,6 +15,9 @@ USAGE:
   n7 validate <profile.json>               Build in memory and verify it
   n7 inspect <save.pcsav>                  Summarize a save and detect its decisions
   n7 detect                                Show the detected LE1 save folder
+  n7 sign-update <file>                    Sign a release exe (needs N7_UPDATE_SIGNING_KEY)
+  n7 verify-update <file>                  Check <file>.sig against the built-in key
+  n7 gen-key                               Make a new update signing key pair
 ";
 
 fn main() -> ExitCode {
@@ -100,6 +103,43 @@ fn run(args: &[String]) -> Result<(), String> {
             out(&v)
         }
         Some("detect") => out(&api::detect_save_folder()),
+        // Release tooling: sign a build with the key in N7_UPDATE_SIGNING_KEY (hex seed or OpenSSH Ed25519 key).
+        Some("sign-update") => {
+            let file = args.get(1).ok_or("usage: n7 sign-update <file>")?;
+            let seed = std::env::var("N7_UPDATE_SIGNING_KEY")
+                .map_err(|_| "N7_UPDATE_SIGNING_KEY is not set")?;
+            let pk = n7_core::update_sig::public_key(&seed)?;
+            if pk != n7_core::update_sig::UPDATE_PUBLIC_KEY {
+                return Err("N7_UPDATE_SIGNING_KEY does not match the public key built into the app".into());
+            }
+            let data = std::fs::read(file).map_err(|e| e.to_string())?;
+            let sig = n7_core::update_sig::sign(&seed, &data)?;
+            std::fs::write(format!("{file}.sig"), &sig).map_err(|e| e.to_string())?;
+            println!("signed {file} -> {file}.sig");
+            Ok(())
+        }
+        Some("gen-key") => {
+            let mut seed = [0u8; 32];
+            getrandom::getrandom(&mut seed).map_err(|e| e.to_string())?;
+            let (seed_hex, pk) = n7_core::update_sig::generate(seed);
+            println!("PRIVATE signing key (GitHub secret N7_UPDATE_SIGNING_KEY, keep a backup, never share):");
+            println!("{seed_hex}");
+            println!();
+            println!("Public key (safe to share; goes in UPDATE_PUBLIC_KEY):");
+            println!("{pk}");
+            Ok(())
+        }
+        Some("verify-update") => {
+            let file = args.get(1).ok_or("usage: n7 verify-update <file>")?;
+            let data = std::fs::read(file).map_err(|e| e.to_string())?;
+            let sig = std::fs::read_to_string(format!("{file}.sig")).map_err(|e| e.to_string())?;
+            if n7_core::update_sig::verify(n7_core::update_sig::UPDATE_PUBLIC_KEY, &data, &sig) {
+                println!("signature OK");
+                Ok(())
+            } else {
+                Err("signature does NOT verify".into())
+            }
+        }
         _ => {
             print!("{USAGE}");
             Ok(())

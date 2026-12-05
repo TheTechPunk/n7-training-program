@@ -30,10 +30,12 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Build release
-        run: cargo build --release -p n7-training-program
+        run: cargo build --release -p n7-training-program -p n7-cli
       - name: Upload portable exe
         uses: actions/upload-artifact@v4
         with:
           name: N7TrainingProgram-windows-portable
-          path: target/release/N7TrainingProgram.exe
+          path: |
+            target/release/N7TrainingProgram.exe
+            target/release/n7.exe
           if-no-files-found: error
