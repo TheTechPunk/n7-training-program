@@ -1,0 +1,609 @@
+{
+ "_note": "Minor carry-overs shown on the Advanced tab. id is a plot bool, or a plot int when int=true. me2 is the ME2 plot ID that reads it (from LE2's ME1 import tree) where known. Parent bools are set automatically from the catalog's parents map.",
+ "flags": [
+  {
+   "key": "harkin",
+   "label": "Talked to Harkin at Chora's Den",
+   "group": "Citadel",
+   "id": 3979,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [],
+   "me2": 5210
+  },
+  {
+   "key": "barla_von",
+   "label": "Met Barla Von",
+   "group": "Citadel",
+   "id": 3980,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": []
+  },
+  {
+   "key": "fist_released",
+   "label": "Let Fist live",
+   "group": "Citadel",
+   "id": 7270,
+   "int": false,
+   "default": 0,
+   "note": "Off means Fist was killed.",
+   "exclusive_with": [],
+   "me2": 3733
+  },
+  {
+   "key": "conrad_met",
+   "label": "Met Conrad Verner",
+   "group": "Citadel",
+   "id": 4731,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [],
+   "me2": 3141
+  },
+  {
+   "key": "conrad_convinced",
+   "label": "Talked Conrad down nicely",
+   "group": "Citadel",
+   "id": 4914,
+   "int": false,
+   "default": 1,
+   "note": "Sets up his ME2 reunion tone.",
+   "exclusive_with": [
+    "conrad_go_away"
+   ]
+  },
+  {
+   "key": "conrad_go_away",
+   "label": "Threatened Conrad to go away",
+   "group": "Citadel",
+   "id": 4915,
+   "int": false,
+   "default": 0,
+   "note": "",
+   "exclusive_with": [
+    "conrad_convinced"
+   ]
+  },
+  {
+   "key": "michel_persuaded",
+   "label": "Doctor Michel: persuaded the blackmailer",
+   "group": "Citadel",
+   "id": 3872,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [
+    "michel_killed"
+   ],
+   "me2": 5382
+  },
+  {
+   "key": "michel_killed",
+   "label": "Doctor Michel: killed the blackmailer",
+   "group": "Citadel",
+   "id": 3873,
+   "int": false,
+   "default": 0,
+   "note": "",
+   "exclusive_with": [
+    "michel_persuaded"
+   ],
+   "me2": 5383
+  },
+  {
+   "key": "consort_done",
+   "label": "Finished the Consort's errand",
+   "group": "Citadel",
+   "id": 5853,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [],
+   "me2": 5376
+  },
+  {
+   "key": "consort_trinket",
+   "label": "Received the Consort's trinket",
+   "group": "Citadel",
+   "id": 4032,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [],
+   "me2": 5596
+  },
+  {
+   "key": "consort_trinket_used",
+   "label": "Used the Consort's trinket",
+   "group": "Citadel",
+   "id": 7015,
+   "int": false,
+   "default": 0,
+   "note": "",
+   "exclusive_with": [],
+   "me2": 2152
+  },
+  {
+   "key": "keepers_accepted",
+   "label": "Accepted the Keeper scanning quest",
+   "group": "Citadel",
+   "id": 6922,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [],
+   "me2": 5385
+  },
+  {
+   "key": "keepers_scanned",
+   "label": "Keepers scanned",
+   "group": "Citadel",
+   "id": 39,
+   "int": true,
+   "default": 21,
+   "note": "0 to 21.",
+   "exclusive_with": [],
+   "me2": 547
+  },
+  {
+   "key": "chorban_killed",
+   "label": "Chorban: killed",
+   "group": "Citadel",
+   "id": 3880,
+   "int": false,
+   "default": 0,
+   "note": "",
+   "exclusive_with": [
+    "chorban_scared",
+    "chorban_left_peacefully"
+   ],
+   "me2": 5388
+  },
+  {
+   "key": "chorban_scared",
+   "label": "Chorban: scared off",
+   "group": "Citadel",
+   "id": 3881,
+   "int": false,
+   "default": 0,
+   "note": "",
+   "exclusive_with": [
+    "chorban_killed",
+    "chorban_left_peacefully"
+   ],
+   "me2": 5389
+  },
+  {
+   "key": "chorban_left_peacefully",
+   "label": "Chorban: left peacefully",
+   "group": "Citadel",
+   "id": 7234,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [
+    "chorban_killed",
+    "chorban_scared"
+   ]
+  },
+  {
+   "key": "emily_wong",
+   "label": "Gave Emily Wong the evidence",
+   "group": "Citadel",
+   "id": 4948,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [],
+   "me2": 5372
+  },
+  {
+   "key": "ritas_sister",
+   "label": "Helped Rita's sister (Jenna)",
+   "group": "Citadel",
+   "id": 3899,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": []
+  },
+  {
+   "key": "elkoss_license",
+   "label": "Got the Elkoss Combine license",
+   "group": "Citadel",
+   "id": 7164,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [],
+   "me2": 3773
+  },
+  {
+   "key": "blake_deal",
+   "label": "Made a deal with Blake",
+   "group": "Citadel",
+   "id": 5014,
+   "int": false,
+   "default": 0,
+   "note": "",
+   "exclusive_with": [
+    "blake_persuaded"
+   ]
+  },
+  {
+   "key": "blake_persuaded",
+   "label": "Persuaded Blake to go straight",
+   "group": "Citadel",
+   "id": 5015,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [
+    "blake_deal"
+   ]
+  },
+  {
+   "key": "worst_enemy_endorsement",
+   "label": "Worst Enemy: endorsed the Alliance candidate",
+   "group": "Citadel",
+   "id": 4838,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [
+    "worst_enemy_no_support"
+   ],
+   "me2": 5597
+  },
+  {
+   "key": "worst_enemy_no_support",
+   "label": "Worst Enemy: gave no support",
+   "group": "Citadel",
+   "id": 5905,
+   "int": false,
+   "default": 0,
+   "note": "",
+   "exclusive_with": [
+    "worst_enemy_endorsement"
+   ],
+   "me2": 5598
+  },
+  {
+   "key": "hung_up_on_council",
+   "label": "Hung up on the Council",
+   "group": "Citadel",
+   "id": 4487,
+   "int": false,
+   "default": 0,
+   "note": "Best guess (about 70% confidence): set in 5 of 6 Renegade end-game samples. Not read by ME2.",
+   "exclusive_with": []
+  },
+  {
+   "key": "lorik_convinced",
+   "label": "Got Lorik Qui'in to testify",
+   "group": "Noveria",
+   "id": 2804,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [],
+   "me2": 3149
+  },
+  {
+   "key": "gianna_evidence_lorik",
+   "label": "Kickback evidence to Lorik",
+   "group": "Noveria",
+   "id": 2687,
+   "int": false,
+   "default": 0,
+   "note": "",
+   "exclusive_with": [
+    "gianna_evidence_gianna"
+   ],
+   "me2": 5374
+  },
+  {
+   "key": "gianna_evidence_gianna",
+   "label": "Kickback evidence to Gianna",
+   "group": "Noveria",
+   "id": 2690,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [
+    "gianna_evidence_lorik"
+   ],
+   "me2": 5375
+  },
+  {
+   "key": "gianna_betrayed",
+   "label": "Betrayed Gianna Parasini",
+   "group": "Noveria",
+   "id": 2713,
+   "int": false,
+   "default": 0,
+   "note": "",
+   "exclusive_with": []
+  },
+  {
+   "key": "han_olar_talked",
+   "label": "Talked to Han Olar",
+   "group": "Noveria",
+   "id": 3860,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [],
+   "me2": 5384
+  },
+  {
+   "key": "feros_data_recovery",
+   "label": "Recovered the Feros data",
+   "group": "Feros",
+   "id": 2883,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": []
+  },
+  {
+   "key": "asari_writings",
+   "label": "Asari writings found",
+   "group": "Side missions",
+   "id": 54,
+   "int": true,
+   "default": 8,
+   "note": "0 to 8.",
+   "exclusive_with": []
+  },
+  {
+   "key": "nassana_met",
+   "label": "Met Nassana Dantius",
+   "group": "Side missions",
+   "id": 4621,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [],
+   "me2": 1260
+  },
+  {
+   "key": "dahlia_killed",
+   "label": "Killed Dahlia Dantius",
+   "group": "Side missions",
+   "id": 6848,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [],
+   "me2": 1259
+  },
+  {
+   "key": "rana_killed",
+   "label": "Killed Rana Thanoptis on Virmire",
+   "group": "Side missions",
+   "id": 6058,
+   "int": false,
+   "default": 0,
+   "note": "",
+   "exclusive_with": [],
+   "me2": 2278
+  },
+  {
+   "key": "rogue_vi",
+   "label": "Stopped the rogue VI on Luna",
+   "group": "Side missions",
+   "id": 4682,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [],
+   "me2": 5599
+  },
+  {
+   "key": "cerberus_heard",
+   "label": "Heard of Cerberus",
+   "group": "Side missions",
+   "id": 5885,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [],
+   "me2": 2365
+  },
+  {
+   "key": "cerberus_files",
+   "label": "Found Cerberus files",
+   "group": "Side missions",
+   "id": 4608,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": []
+  },
+  {
+   "key": "cerberus_files_destroyed",
+   "label": "Destroyed the Cerberus files",
+   "group": "Side missions",
+   "id": 4609,
+   "int": false,
+   "default": 0,
+   "note": "",
+   "exclusive_with": [
+    "cerberus_files_to_shadow_broker"
+   ]
+  },
+  {
+   "key": "cerberus_files_to_shadow_broker",
+   "label": "Sold the Cerberus files to the Shadow Broker",
+   "group": "Side missions",
+   "id": 4610,
+   "int": false,
+   "default": 0,
+   "note": "",
+   "exclusive_with": [
+    "cerberus_files_destroyed"
+   ]
+  },
+  {
+   "key": "burns_died",
+   "label": "Hostage situation: Chairman Burns died",
+   "group": "Side missions",
+   "id": 4883,
+   "int": false,
+   "default": 0,
+   "note": "",
+   "exclusive_with": [],
+   "me2": 5377
+  },
+  {
+   "key": "biotics_killed",
+   "label": "Hostage situation: killed the biotics",
+   "group": "Side missions",
+   "id": 4885,
+   "int": false,
+   "default": 0,
+   "note": "",
+   "exclusive_with": [
+    "biotics_surrendered"
+   ],
+   "me2": 5379
+  },
+  {
+   "key": "biotics_surrendered",
+   "label": "Hostage situation: biotics surrendered",
+   "group": "Side missions",
+   "id": 4886,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [
+    "biotics_killed"
+   ],
+   "me2": 5380
+  },
+  {
+   "key": "toombs_convinced",
+   "label": "Survivor's revenge: talked Toombs down",
+   "group": "Side missions",
+   "id": 5038,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [
+    "scientist_killed"
+   ],
+   "me2": 5358
+  },
+  {
+   "key": "scientist_killed",
+   "label": "Survivor's revenge: let Toombs kill the scientist",
+   "group": "Side missions",
+   "id": 5039,
+   "int": false,
+   "default": 0,
+   "note": "",
+   "exclusive_with": [
+    "toombs_convinced"
+   ],
+   "me2": 5359
+  },
+  {
+   "key": "kyle_surrendered",
+   "label": "Kyle surrendered",
+   "group": "Side missions",
+   "id": 4903,
+   "int": false,
+   "default": 1,
+   "note": "",
+   "exclusive_with": [
+    "kyle_fought"
+   ]
+  },
+  {
+   "key": "kyle_fought",
+   "label": "Fought Kyle",
+   "group": "Side missions",
+   "id": 4904,
+   "int": false,
+   "default": 0,
+   "note": "",
+   "exclusive_with": [
+    "kyle_surrendered"
+   ]
+  },
+  {
+   "key": "spacer_mom",
+   "label": "Spacer: spoke to your mother",
+   "group": "Background",
+   "id": 4926,
+   "int": false,
+   "default": 0,
+   "note": "Spacer origin only.",
+   "exclusive_with": [],
+   "me2": 5352
+  },
+  {
+   "key": "colonist_talked_down",
+   "label": "Colonist: talked Talitha down",
+   "group": "Background",
+   "id": 4861,
+   "int": false,
+   "default": 0,
+   "note": "Colonist origin only.",
+   "exclusive_with": [
+    "colonist_bait"
+   ],
+   "me2": 5348
+  },
+  {
+   "key": "colonist_bait",
+   "label": "Colonist: used Talitha as bait",
+   "group": "Background",
+   "id": 4862,
+   "int": false,
+   "default": 0,
+   "note": "Colonist origin only.",
+   "exclusive_with": [
+    "colonist_talked_down"
+   ],
+   "me2": 5349
+  },
+  {
+   "key": "earthborn_met_finch",
+   "label": "Earthborn: met Finch",
+   "group": "Background",
+   "id": 4847,
+   "int": false,
+   "default": 0,
+   "note": "Earthborn origin only.",
+   "exclusive_with": [],
+   "me2": 5353
+  },
+  {
+   "key": "earthborn_killed_finch",
+   "label": "Earthborn: killed Finch",
+   "group": "Background",
+   "id": 4855,
+   "int": false,
+   "default": 0,
+   "note": "Earthborn origin only.",
+   "exclusive_with": [],
+   "me2": 5355
+  },
+  {
+   "key": "rich",
+   "label": "Rich achievement (1,000,000 credits)",
+   "group": "Achievements",
+   "id": 7156,
+   "int": false,
+   "default": 1,
+   "note": "ME2 gives a 100,000 credit bonus (per community guides).",
+   "exclusive_with": []
+  }
+ ]
+}

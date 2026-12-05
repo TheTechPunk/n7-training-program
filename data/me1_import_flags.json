@@ -1,0 +1,953 @@
+{
+ "_note": "ME1 plot IDs (same in OT and LE). ME3 reads ME1 IDs at +10000 from the ME1 table carried in ME2 saves. Spoiler tiers: none = label only. See doc 'N7 Training Program: ME1 import flag catalog'. Updated 2026-12-05 from 15 LE user-supplied saves (3 male, 2 female playthroughs).",
+ "identity": [
+  {
+   "key": "gender",
+   "label": "Gender",
+   "bool": 4639,
+   "record": "is_female",
+   "values": [
+    "male",
+    "female"
+   ],
+   "also": {
+    "female": {
+     "set": [
+      4078
+     ]
+    },
+    "male": {
+     "clear": [
+      4078,
+      3960
+     ]
+    }
+   },
+   "_src": "4078 Kaidan_Post_Eden_Prime set in all 7 female saves, 0/11 male (2026-12-05 save analysis)"
+  },
+  {
+   "key": "origin",
+   "label": "Origin",
+   "int": 1,
+   "values": {
+    "1": "Spacer",
+    "2": "Colonist",
+    "3": "Earthborn"
+   },
+   "me2": {
+    "1": 1533,
+    "2": 1535,
+    "3": 1534
+   }
+  },
+  {
+   "key": "notoriety",
+   "label": "Service history",
+   "int": 2,
+   "values": {
+    "1": "Sole Survivor",
+    "2": "War Hero",
+    "3": "Ruthless"
+   },
+   "me2": {
+    "1": 1537,
+    "2": 1538,
+    "3": 1539
+   }
+  },
+  {
+   "key": "paragon",
+   "label": "Paragon points",
+   "int": 47
+  },
+  {
+   "key": "renegade",
+   "label": "Renegade points",
+   "int": 46
+  },
+  {
+   "key": "rich",
+   "label": "Rich achievement",
+   "bool": 7156
+  },
+  {
+   "key": "name",
+   "record": "first_name"
+  },
+  {
+   "key": "class",
+   "record": "class"
+  },
+  {
+   "key": "level",
+   "record": "level"
+  },
+  {
+   "key": "credits",
+   "record": "credits"
+  },
+  {
+   "key": "face",
+   "record": "head_morph"
+  },
+  {
+   "key": "game_complete",
+   "bool": 6530,
+   "always": true,
+   "also_set": [
+    6795
+   ],
+   "_note": "Game_Complete + ME_Complete; set in every LE end-game Char export, absent from career saves"
+  },
+  {
+   "key": "ng_plus",
+   "bool": 6894,
+   "always_clear": true,
+   "_note": "PlaythroughComplete; only set on New Game+ runs"
+  }
+ ],
+ "decisions": [
+  {
+   "key": "virmire_survivor",
+   "label": "Virmire survivor",
+   "tier": "major",
+   "options": {
+    "ashley": {
+     "set": [
+      3827,
+      3940
+     ],
+     "clear": [
+      3828,
+      3939,
+      3910
+     ]
+    },
+    "kaidan": {
+     "set": [
+      3828,
+      3939
+     ],
+     "clear": [
+      3827,
+      3940,
+      3910
+     ]
+    }
+   },
+   "me2": {
+    "ashley": 1541,
+    "kaidan": 1540
+   },
+   "light": "Decides which of two crewmates is still around in the sequels.",
+   "full": "The survivor appears on Horizon in ME2 and can rejoin the squad in ME3. The other is gone for good."
+  },
+  {
+   "key": "wrex",
+   "label": "Wrex's fate",
+   "tier": "major",
+   "options": {
+    "alive": {
+     "set": [
+      3942
+     ],
+     "clear": [
+      3021,
+      3029,
+      3028,
+      5543
+     ]
+    },
+    "killed_by_shepard": {
+     "set": [
+      3021,
+      3029
+     ],
+     "clear": [
+      3942
+     ]
+    },
+    "killed_by_ashley_ordered": {
+     "set": [
+      3021,
+      3028
+     ],
+     "clear": [
+      3942
+     ]
+    },
+    "killed_by_ashley_unprompted": {
+     "set": [
+      3021,
+      5543
+     ],
+     "clear": [
+      3942
+     ]
+    },
+    "not_recruited": {
+     "clear": [
+      3942,
+      3021,
+      3029,
+      3028,
+      5543,
+      3024
+     ]
+    }
+   },
+   "me2": {
+    "in_party": 3753,
+    "died": 3752,
+    "ashley_killed": 1862
+   },
+   "light": "Changes who leads an important krogan clan later.",
+   "full": "Alive: Wrex leads Clan Urdnot and is a key ally in ME3's genophage arc. Dead or never recruited: Wreav takes over, with smaller war support.",
+   "_verified": "killed_by_shepard confirmed by OT Renegade export 2026-12-05: 3021+3029 set, 3942 (Wrex in party) cleared"
+  },
+  {
+   "key": "wrex_armor",
+   "label": "Wrex's family armor",
+   "tier": "major",
+   "bool": 5336,
+   "light": "A side errand for a squadmate that pays off later.",
+   "full": "Easier to talk Wrex down on Virmire; extra line from him late in ME3."
+  },
+  {
+   "key": "council",
+   "label": "Council's fate",
+   "tier": "major",
+   "options": {
+    "saved": {
+     "set": [
+      3000,
+      3001
+     ],
+     "clear": [
+      3002
+     ]
+    },
+    "abandoned": {
+     "set": [
+      3000,
+      3002
+     ],
+     "clear": [
+      3001
+     ]
+    }
+   },
+   "me2": {
+    "saved": 1554,
+    "abandoned": 1553
+   },
+   "light": "Shapes galactic politics in the next two games.",
+   "full": "Saved: Council appears in ME2/ME3, Destiny Ascension war asset. Abandoned: human-led council, cooler alien attitudes.",
+   "_verified": "abandoned confirmed by OT Renegade export (3000+3002)"
+  },
+  {
+   "key": "councilor",
+   "label": "Human councilor",
+   "tier": "major",
+   "options": {
+    "udina": {
+     "set": [
+      5434
+     ],
+     "clear": [
+      5435
+     ]
+    },
+    "anderson": {
+     "set": [
+      5435
+     ],
+     "clear": [
+      5434
+     ]
+    }
+   },
+   "me2": {
+    "udina": 1555,
+    "anderson": 1556
+   },
+   "light": "Who speaks for humanity afterwards.",
+   "full": "Changes who greets Shepard on the Citadel in ME2; ME3 uses Udina either way.",
+   "_warn": "OT Char_NN exports never carry 5434/5435: Kimberly's export equals her final-mission autosave minus squad flags (written before the councilor scene). Checked against ground truth Haley=Anderson, Kim=Udina; neither flag in either file. 5434/5435 still unverified; need a post-credits career save. Writer should set one; validator warns, never blocks.",
+   "_tse": "Trilogy Save Editor has no councilor detection: it only exposes 5434/5435 as ME1 checkboxes ('Councilor Udina/Anderson', End section) and ME2 1555 Udina_Chosen / 1556 Anderson_chosen. ME2 sets 1555/1556 at import via transitions 1437/1438. So 5434/5435 remain the canonical ME1 IDs; the app must write one and, for ME2 saves, 1555/1556.",
+   "me2_extra": {
+    "udina_on_council_hub": 2188
+   }
+  },
+  {
+   "key": "rachni",
+   "label": "Rachni Queen",
+   "tier": "major",
+   "options": {
+    "spared": {
+     "set": [
+      2587
+     ],
+     "clear": [
+      2588
+     ]
+    },
+    "killed": {
+     "set": [
+      2588
+     ],
+     "clear": [
+      2587
+     ]
+    }
+   },
+   "me2": {
+    "alive": 3151
+   },
+   "light": "Whether an ancient species gets a second chance.",
+   "full": "Spared: Illium messenger in ME2, possible ME3 war asset. Killed: a Reaper-built substitute appears.",
+   "_verified": "killed confirmed by Boss-supplied OT save Jon01_180 (2588 set, 2587 clear)"
+  },
+  {
+   "key": "romance",
+   "label": "Romance",
+   "tier": "major",
+   "options": {
+    "none": {
+     "clear": [
+      6528,
+      3960,
+      4169,
+      4281
+     ]
+    },
+    "ashley": {
+     "set": [
+      6528,
+      4281,
+      4686
+     ],
+     "clear": [
+      3960,
+      4169,
+      4282
+     ],
+     "write_int": {
+      "17": 6
+     },
+     "requires": {
+      "gender": "male",
+      "virmire_survivor": "ashley"
+     }
+    },
+    "kaidan": {
+     "set": [
+      6528,
+      3960,
+      4686
+     ],
+     "clear": [
+      4169,
+      4281,
+      3961
+     ],
+     "write_int": {
+      "15": 5
+     },
+     "requires": {
+      "gender": "female",
+      "virmire_survivor": "kaidan"
+     }
+    },
+    "liara": {
+     "set": [
+      6528,
+      4169,
+      3961,
+      4282
+     ],
+     "clear": [
+      3960,
+      4281,
+      4686
+     ],
+     "write_int": {
+      "16": 6
+     }
+    }
+   },
+   "me2": {
+    "ashley": 1528,
+    "kaidan": 1529,
+    "liara": 1530,
+    "none": 1926
+   },
+   "light": "Your relationship carries into the sequels.",
+   "full": "Partner reacts to later choices and fidelity; Liara continues in Lair of the Shadow Broker, Ashley/Kaidan on Horizon and in ME3.",
+   "_detect": "Use 6528 (Romance_State) + the one active bool (4281/3960/4169). Ignore 'cancelled' bools 4282/3961/4686 (game sets them on non-chosen LIs, sometimes even alongside an active romance) and ints 15-17 (dialogue counters).",
+   "_note_4653": "4653 Henchman_Ash.Virmire_Martyr is NOT romance-specific: set in female Liara-romance OT save Aelia00_60 (Ashley survived). Copy from template, don't drive it from romance."
+  },
+  {
+   "key": "feros_colony",
+   "label": "Feros colony",
+   "tier": "major",
+   "options": {
+    "good_plus": {
+     "set": [
+      6252
+     ]
+    },
+    "good": {
+     "set": [
+      6253
+     ]
+    },
+    "renegade": {
+     "set": [
+      6254
+     ]
+    },
+    "failed": {
+     "set": [
+      6380,
+      2514
+     ]
+    }
+   },
+   "me2": {
+    "good_plus": 5363,
+    "good": 5364,
+    "renegade": 5367,
+    "failed": 5366,
+    "colony_survived": 3046
+   },
+   "light": "Whether a struggling colony has a future.",
+   "full": "Saved colony unlocks an ME2 Illium assignment and, with Shiala alive, an ME3 war asset."
+  },
+  {
+   "key": "shiala",
+   "label": "Shiala",
+   "tier": "major",
+   "options": {
+    "spared": {
+     "set": [
+      4133
+     ],
+     "clear": [
+      3798
+     ]
+    },
+    "killed": {
+     "set": [
+      4133,
+      3798
+     ]
+    }
+   },
+   "me2": {
+    "lived": 3197
+   },
+   "light": "Whether one survivor gets a second chance.",
+   "full": "Reappears on Illium in ME2; with colony saved, ME3 war asset.",
+   "_verified": "4133 asari_decided is set either way; 3798 marks killed (OT Renegade export)"
+  },
+  {
+   "key": "kirrahe",
+   "label": "Kirrahe",
+   "tier": "major",
+   "options": {
+    "survived": {
+     "set": [
+      4464,
+      4459
+     ]
+    },
+    "died": {
+     "clear": [
+      4464,
+      4459
+     ]
+    }
+   },
+   "me2": {
+    "survived": 3390
+   },
+   "light": "A salarian officer's survival.",
+   "full": "Alive: returns on Sur'Kesh in ME3 and can save a councilor in a later coup."
+  },
+  {
+   "key": "garrus_recruited",
+   "label": "Garrus recruited",
+   "tier": "major",
+   "bool": 3941,
+   "me2": {
+    "joined": 2400,
+    "in_party": 2659
+   },
+   "light": "Whether a future squadmate already knows Shepard.",
+   "full": "If not, he barely remembers Shepard in ME2."
+  },
+  {
+   "key": "garrus_outlook",
+   "label": "Garrus's outlook",
+   "tier": "major",
+   "options": {
+    "paragon": {
+     "write_int": {
+      "37": 6,
+      "38": 0
+     },
+     "detect": "i37>i38"
+    },
+    "renegade": {
+     "write_int": {
+      "37": 0,
+      "38": 6
+     },
+     "detect": "i38>i37"
+    },
+    "neutral": {
+     "write_int": {
+      "37": 0,
+      "38": 0
+     },
+     "detect": "i37==i38"
+    }
+   },
+   "requires": {
+    "garrus_recruited": true
+   },
+   "me2": {
+    "paragon": 3922,
+    "renegade": 3923
+   },
+   "light": "Shapes what Garrus did between games.",
+   "full": "Paragon: tried rejoining C-Sec. Renegade: tried to become a Spectre; reacts differently in his ME2 loyalty mission.",
+   "_verify": "Ints are running counters capped at 6; real saves show 3/2 and 0/2. ME2 threshold for 3922/3923 unknown. Counters can go negative (Kimberly00_AutoSave: 37=-1, 38=3)."
+  },
+  {
+   "key": "balak",
+   "label": "Bring Down the Sky",
+   "tier": "major",
+   "options": {
+    "not_done": {
+     "clear": [
+      7291,
+      7315,
+      7316,
+      7317,
+      7327
+     ]
+    },
+    "released_hostages_saved": {
+     "set": [
+      7291,
+      7317,
+      7300
+     ],
+     "clear": [
+      7315,
+      7316,
+      7327
+     ]
+    },
+    "balak_killed": {
+     "set": [
+      7291,
+      7315
+     ],
+     "clear": [
+      7316,
+      7317,
+      7327
+     ]
+    },
+    "left_to_die": {
+     "set": [
+      7291,
+      7316,
+      7301
+     ],
+     "clear": [
+      7315,
+      7317,
+      7327
+     ]
+    },
+    "alliance_custody": {
+     "set": [
+      7291,
+      7327
+     ],
+     "clear": [
+      7315,
+      7316,
+      7317
+     ]
+    }
+   },
+   "me2": {
+    "humans_rescued": 5361
+   },
+   "light": "A villain may or may not be around later.",
+   "full": "Escaped: Balak returns in ME3's Citadel: Batarian Codes.",
+   "_verify": "released (5 LE saves), killed (Jon01_180), left_to_die (OT Char_01) seen; alliance_custody from raw name only. ME2 reads 5361 humans_rescued."
+  },
+  {
+   "key": "tali_data",
+   "label": "Gave Tali the geth data",
+   "tier": "major",
+   "bool": 4596,
+   "me2": {
+    "given": 1531
+   }
+  },
+  {
+   "key": "darius",
+   "label": "Lord Darius",
+   "tier": "minor",
+   "options": {
+    "not_done": {
+     "clear": [
+      5070,
+      5071,
+      5072,
+      5073
+     ]
+    },
+    "killed": {
+     "set": [
+      5070,
+      5071,
+      5072
+     ],
+     "clear": [
+      5073
+     ]
+    },
+    "negotiated": {
+     "set": [
+      5070,
+      5071,
+      5073
+     ],
+     "clear": [
+      5072
+     ]
+    }
+   },
+   "me2": {
+    "done": 5600,
+    "killed": 5601,
+    "negotiated": 5602
+   }
+  },
+  {
+   "key": "insanity",
+   "label": "Unidentified distress signal (SP125)",
+   "tier": "minor",
+   "options": {
+    "not_done": {
+     "clear": [
+      6288,
+      6289,
+      6290,
+      6291,
+      4937
+     ]
+    },
+    "total_win": {
+     "set": [
+      6288,
+      6289,
+      4937,
+      7037
+     ],
+     "clear": [
+      6290,
+      6291
+     ]
+    },
+    "win": {
+     "set": [
+      6288,
+      6290,
+      4937,
+      7037
+     ],
+     "clear": [
+      6289,
+      6291
+     ]
+    }
+   },
+   "me2": {
+    "outcome": 5605,
+    "total_win": 5607,
+    "win": 5608
+   },
+   "_verify": "mission name inferred from raw flag names"
+  },
+  {
+   "key": "homecoming",
+   "label": "Homecoming (Nirali Bhatia)",
+   "tier": "minor",
+   "options": {
+    "got_body": {
+     "set": [
+      4819,
+      4820
+     ],
+     "clear": [
+      4821,
+      4822
+     ]
+    },
+    "convinced_husband": {
+     "set": [
+      4819,
+      4821
+     ],
+     "clear": [
+      4820,
+      4822
+     ]
+    }
+   },
+   "me2": {
+    "done": 5368,
+    "got_body": 5369,
+    "convinced_husband": 5611
+   }
+  },
+  {
+   "key": "khalisah",
+   "label": "Khalisah interview",
+   "tier": "minor",
+   "options": {
+    "looked_good": {
+     "set": [
+      4776,
+      7119
+     ],
+     "clear": [
+      4766,
+      4767,
+      4768
+     ],
+     "write_int": {
+      "23": 3,
+      "24": 3,
+      "25": 0
+     }
+    },
+    "punched": {
+     "set": [
+      4765,
+      4768
+     ],
+     "clear": [
+      4766,
+      4767,
+      7119
+     ]
+    },
+    "refused": {
+     "set": [
+      4765,
+      4766
+     ],
+     "clear": [
+      4767,
+      4768,
+      7119
+     ]
+    },
+    "excused": {
+     "set": [
+      4765,
+      4767
+     ],
+     "clear": [
+      4766,
+      4768,
+      7119
+     ]
+    }
+   },
+   "me2": {
+    "looked_good": 3717,
+    "looked_bad": 3718
+   },
+   "_verify": "how ME2 derives Looked_Good/Bad from i23-25 and 7119"
+  }
+ ],
+ "minor_ids": {
+  "tali_geth_data": 4596,
+  "fist_released": 7270,
+  "blake_deal": 5014,
+  "blake_persuaded": 5015,
+  "conrad_met": 4731,
+  "conrad_convinced": 4914,
+  "conrad_go_away": 4915,
+  "khalisah_refused": 4766,
+  "khalisah_excused": 4767,
+  "khalisah_punched": 4768,
+  "gianna_evidence_lorik": 2687,
+  "gianna_evidence_gianna": 2690,
+  "gianna_betrayed": 2713,
+  "nassana_met": 4621,
+  "dahlia_killed": 6848,
+  "rana_killed": 6058,
+  "ritas_sister": 3899,
+  "elkoss_license": 7164,
+  "feros_data_recovery": 2883,
+  "asari_writings_int": 54,
+  "rogue_vi": 4682,
+  "cerberus_heard": 5885,
+  "cerberus_files": 4608,
+  "burns_died": 4883,
+  "biotics_killed": 4885,
+  "biotics_surrendered": 4886,
+  "toombs_convinced": 5038,
+  "scientist_killed": 5039,
+  "kyle_surrendered": 4903,
+  "kyle_fought": 4904,
+  "spacer_mom": 4926,
+  "colonist_talked_down": 4861,
+  "colonist_bait": 4862,
+  "earthborn_met_finch": 4847,
+  "earthborn_killed_finch": 4855,
+  "harkin": 3979,
+  "barla_von": 3980,
+  "michel_persuaded": 3872,
+  "michel_killed": 3873,
+  "consort_done": 5853,
+  "consort_trinket": 4032,
+  "consort_trinket_used": 7015,
+  "keepers_accepted": 6922,
+  "chorban_killed": 3880,
+  "chorban_scared": 3881,
+  "keepers_scanned_int": 39,
+  "homecoming": 4820,
+  "emily_wong": 4948,
+  "hung_up_on_council": 4487,
+  "_hung_up_note": "b4487 Normandy.Player_disconnected, ~70%: set in 5 of 6 Renegade end-game samples (not Haley, R361), 0/15 Paragon; not read by ME2",
+  "worst_enemy_no_support": 5905,
+  "worst_enemy_endorsement": 4838,
+  "pinnacle_apartment": 7646,
+  "han_olar_talked": 3860,
+  "lorik_convinced": 2804,
+  "cerberus_files_destroyed": 4609,
+  "cerberus_files_to_shadow_broker": 4610,
+  "chorban_left_peacefully": 7234
+ },
+ "parents": {
+  "_note": "ME2 reads parent bools separately; always set parent with child",
+  "5038": 5037,
+  "5039": 5037,
+  "4885": 4884,
+  "4886": 4884,
+  "4948": 4947,
+  "4861": 4860,
+  "4862": 4860,
+  "3872": 3871,
+  "3873": 3871,
+  "2687": 2686,
+  "2690": 2686,
+  "6252": 6250,
+  "6253": 6250,
+  "6254": 6250,
+  "6380": 6250,
+  "3880": 3879,
+  "3881": 3879,
+  "5014": 5012,
+  "5015": 5012,
+  "4914": 4913,
+  "4915": 4913,
+  "4766": 4765,
+  "4767": 4765,
+  "4768": 4765
+ },
+ "end_state": {
+  "_note": "Baseline every generated end-game save must carry (from Char export vs career-save diffs) 6530 Game_Complete is set in LE exports only; OT exports (3/3) lack it, so only write it for LE.",
+  "set": [
+   2505,
+   2506,
+   2507,
+   2508,
+   2509,
+   2510,
+   3214,
+   3164,
+   4072,
+   4073,
+   4074,
+   4075,
+   4103,
+   4104,
+   4254,
+   5240,
+   5241,
+   5242,
+   5331,
+   7033,
+   5555,
+   6324,
+   4287,
+   5613,
+   6099,
+   6125,
+   6126,
+   7791,
+   7792,
+   7793,
+   3106,
+   3107,
+   3108,
+   6530,
+   6795
+  ],
+  "clear": [
+   2511,
+   3165,
+   3109,
+   3159,
+   3160,
+   3161,
+   3162,
+   3163,
+   3215,
+   3817,
+   3818,
+   3819,
+   3820,
+   3821,
+   3822,
+   6894
+  ],
+  "int": {
+   "13": 8,
+   "45": 8,
+   "69": 30,
+   "74": 1
+  },
+  "_le_only": [
+   6530
+  ]
+ },
+ "formats": {
+  "OT": {
+   "bool_words": 240,
+   "ints": 149,
+   "floats": 40,
+   "note": "clear bools >=7680; Pinnacle Station 7555-7655 is OT-only"
+  },
+  "LE": {
+   "bool_words": 244,
+   "ints": 150,
+   "floats": 46,
+   "note": "patch a real Char_NN export; recompress zlib, 0x40000 chunks, trailer CRC-32/BZIP2 + flag 1 + uncompressed size"
+  }
+ }
+}
