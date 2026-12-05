@@ -103,7 +103,7 @@ fn run(args: &[String]) -> Result<(), String> {
             out(&v)
         }
         Some("detect") => out(&api::detect_save_folder()),
-        // Release tooling: sign a build with the key in N7_UPDATE_SIGNING_KEY (hex seed).
+        // Release tooling: sign a build with the key in N7_UPDATE_SIGNING_KEY (hex seed or OpenSSH Ed25519 key).
         Some("sign-update") => {
             let file = args.get(1).ok_or("usage: n7 sign-update <file>")?;
             let seed = std::env::var("N7_UPDATE_SIGNING_KEY")
