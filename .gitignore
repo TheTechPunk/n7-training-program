@@ -36,3 +36,7 @@ templates/private/
 # Secrets
 .env
 *.local.json
+
+# Rust / Tauri
+target/
+app/src-tauri/gen/

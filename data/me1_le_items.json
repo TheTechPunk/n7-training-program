@@ -1,0 +1,1265 @@
+{
+ "_source": "Trilogy Save Editor databases/me1_item_db.ron (CeCILL 2.1, Karlitos)",
+ "items": [
+  {
+   "item_id": 0,
+   "manufacturer_id": 0,
+   "name": "None"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 451,
+   "name": "[Aldrin Labs] Agent (Turian Light Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 451,
+   "name": "[Aldrin Labs] Agent (Turian Medium Armor)"
+  },
+  {
+   "item_id": 287,
+   "manufacturer_id": 374,
+   "name": "[Aldrin Labs] Hydra (Human Light Armor)"
+  },
+  {
+   "item_id": 290,
+   "manufacturer_id": 374,
+   "name": "[Aldrin Labs] Hydra (Quarian Light Armor)"
+  },
+  {
+   "item_id": 249,
+   "manufacturer_id": 374,
+   "name": "[Aldrin Labs] Hydra (Human Medium Armor)"
+  },
+  {
+   "item_id": 291,
+   "manufacturer_id": 374,
+   "name": "[Aldrin Labs] Hydra (Human Heavy Armor)"
+  },
+  {
+   "item_id": 287,
+   "manufacturer_id": 383,
+   "name": "[Aldrin Labs] Onyx (Human Light Armor)"
+  },
+  {
+   "item_id": 290,
+   "manufacturer_id": 383,
+   "name": "[Aldrin Labs] Onyx (Quarian Light Armor)"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 383,
+   "name": "[Aldrin Labs] Onyx (Turian Light Armor)"
+  },
+  {
+   "item_id": 249,
+   "manufacturer_id": 383,
+   "name": "[Aldrin Labs] Onyx (Human Medium Armor)"
+  },
+  {
+   "item_id": 285,
+   "manufacturer_id": 383,
+   "name": "[Aldrin Labs] Onyx (Krogan Medium Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 383,
+   "name": "[Aldrin Labs] Onyx (Turian Medium Armor)"
+  },
+  {
+   "item_id": 291,
+   "manufacturer_id": 383,
+   "name": "[Aldrin Labs] Onyx (Human Heavy Armor)"
+  },
+  {
+   "item_id": 293,
+   "manufacturer_id": 383,
+   "name": "[Aldrin Labs] Onyx (Krogan Heavy Armor)"
+  },
+  {
+   "item_id": 110,
+   "manufacturer_id": 362,
+   "name": "[Aldrin Labs] Bluewire Omni-Tool"
+  },
+  {
+   "item_id": 10,
+   "manufacturer_id": 341,
+   "name": "[Aldrin Labs] Solaris Biotic Amp"
+  },
+  {
+   "item_id": 287,
+   "manufacturer_id": 373,
+   "name": "[Ariake Technologies] Mercenary (Human Light Armor)"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 373,
+   "name": "[Ariake Technologies] Mercenary (Turian Light Armor)"
+  },
+  {
+   "item_id": 249,
+   "manufacturer_id": 373,
+   "name": "[Ariake Technologies] Mercenary (Human Medium Armor)"
+  },
+  {
+   "item_id": 285,
+   "manufacturer_id": 373,
+   "name": "[Ariake Technologies] Mercenary (Krogan Medium Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 373,
+   "name": "[Ariake Technologies] Mercenary (Turian Medium Armor)"
+  },
+  {
+   "item_id": 291,
+   "manufacturer_id": 373,
+   "name": "[Ariake Technologies] Mercenary (Human Heavy Armor)"
+  },
+  {
+   "item_id": 293,
+   "manufacturer_id": 373,
+   "name": "[Ariake Technologies] Mercenary (Krogan Heavy Armor)"
+  },
+  {
+   "item_id": 4,
+   "manufacturer_id": 582,
+   "name": "[Ariake Technologies] Tsunami Assault Rifle"
+  },
+  {
+   "item_id": 5,
+   "manufacturer_id": 582,
+   "name": "[Ariake Technologies] Katana Shotgun"
+  },
+  {
+   "item_id": 3,
+   "manufacturer_id": 582,
+   "name": "[Ariake Technologies] Raikou Pistol"
+  },
+  {
+   "item_id": 52,
+   "manufacturer_id": 582,
+   "name": "[Ariake Technologies] Naginata Sniper Rifle"
+  },
+  {
+   "item_id": 110,
+   "manufacturer_id": 363,
+   "name": "[Ariake Technologies] Logic Arrest Omni-Tool"
+  },
+  {
+   "item_id": 287,
+   "manufacturer_id": 528,
+   "name": "[Armax Arsenal] Predator L (Human Light Armor)"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 528,
+   "name": "[Armax Arsenal] Predator L (Turian Light Armor)"
+  },
+  {
+   "item_id": 249,
+   "manufacturer_id": 528,
+   "name": "[Armax Arsenal] Predator M (Human Medium Armor)"
+  },
+  {
+   "item_id": 285,
+   "manufacturer_id": 528,
+   "name": "[Armax Arsenal] Predator M (Krogan Medium Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 528,
+   "name": "[Armax Arsenal] Predator M (Turian Medium Armor)"
+  },
+  {
+   "item_id": 291,
+   "manufacturer_id": 528,
+   "name": "[Armax Arsenal] Predator H (Human Heavy Armor)"
+  },
+  {
+   "item_id": 293,
+   "manufacturer_id": 528,
+   "name": "[Armax Arsenal] Predator H (Krogan Heavy Armor)"
+  },
+  {
+   "item_id": 4,
+   "manufacturer_id": 324,
+   "name": "[Armax Arsenal] Crossfire Assault Rifle"
+  },
+  {
+   "item_id": 5,
+   "manufacturer_id": 324,
+   "name": "[Armax Arsenal] Avalanche Shotgun"
+  },
+  {
+   "item_id": 3,
+   "manufacturer_id": 324,
+   "name": "[Armax Arsenal] Brawler Pistol"
+  },
+  {
+   "item_id": 52,
+   "manufacturer_id": 324,
+   "name": "[Armax Arsenal] Punisher Sniper Rifle"
+  },
+  {
+   "item_id": 10,
+   "manufacturer_id": 343,
+   "name": "[Armax Arsenal] Gemini Biotic Amp"
+  },
+  {
+   "item_id": 110,
+   "manufacturer_id": 364,
+   "name": "[Armali Council] Nexus Omni-Tool"
+  },
+  {
+   "item_id": 10,
+   "manufacturer_id": 342,
+   "name": "[Armali Council] Prodigy Biotic Amp"
+  },
+  {
+   "item_id": 287,
+   "manufacturer_id": 377,
+   "name": "[Devlon Industries] Explorer (Human Light Armor)"
+  },
+  {
+   "item_id": 290,
+   "manufacturer_id": 377,
+   "name": "[Devlon Industries] Explorer (Quarian Light Armor)"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 377,
+   "name": "[Devlon Industries] Explorer (Turian Light Armor)"
+  },
+  {
+   "item_id": 249,
+   "manufacturer_id": 377,
+   "name": "[Devlon Industries] Explorer (Human Medium Armor)"
+  },
+  {
+   "item_id": 285,
+   "manufacturer_id": 377,
+   "name": "[Devlon Industries] Explorer (Krogan Medium Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 377,
+   "name": "[Devlon Industries] Explorer (Turian Medium Armor)"
+  },
+  {
+   "item_id": 291,
+   "manufacturer_id": 377,
+   "name": "[Devlon Industries] Explorer (Human Heavy Armor)"
+  },
+  {
+   "item_id": 293,
+   "manufacturer_id": 377,
+   "name": "[Devlon Industries] Explorer (Krogan Heavy Armor)"
+  },
+  {
+   "item_id": 287,
+   "manufacturer_id": 378,
+   "name": "[Devlon Industries] Liberator (Human Light Armor)"
+  },
+  {
+   "item_id": 290,
+   "manufacturer_id": 378,
+   "name": "[Devlon Industries] Liberator (Quarian Light Armor)"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 378,
+   "name": "[Devlon Industries] Liberator (Turian Light Armor)"
+  },
+  {
+   "item_id": 249,
+   "manufacturer_id": 378,
+   "name": "[Devlon Industries] Liberator (Human Medium Armor)"
+  },
+  {
+   "item_id": 285,
+   "manufacturer_id": 378,
+   "name": "[Devlon Industries] Liberator (Krogan Medium Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 378,
+   "name": "[Devlon Industries] Liberator (Turian Medium Armor)"
+  },
+  {
+   "item_id": 291,
+   "manufacturer_id": 378,
+   "name": "[Devlon Industries] Liberator (Human Heavy Armor)"
+  },
+  {
+   "item_id": 293,
+   "manufacturer_id": 378,
+   "name": "[Devlon Industries] Liberator (Krogan Heavy Armor)"
+  },
+  {
+   "item_id": 287,
+   "manufacturer_id": 376,
+   "name": "[Devlon Industries] Survivor (Human Light Armor)"
+  },
+  {
+   "item_id": 290,
+   "manufacturer_id": 376,
+   "name": "[Devlon Industries] Survivor (Quarian Light Armor)"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 376,
+   "name": "[Devlon Industries] Survivor (Turian Light Armor)"
+  },
+  {
+   "item_id": 249,
+   "manufacturer_id": 376,
+   "name": "[Devlon Industries] Survivor (Human Medium Armor)"
+  },
+  {
+   "item_id": 285,
+   "manufacturer_id": 376,
+   "name": "[Devlon Industries] Survivor (Krogan Medium Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 376,
+   "name": "[Devlon Industries] Survivor (Turian Medium Armor)"
+  },
+  {
+   "item_id": 291,
+   "manufacturer_id": 376,
+   "name": "[Devlon Industries] Survivor (Human Heavy Armor)"
+  },
+  {
+   "item_id": 293,
+   "manufacturer_id": 376,
+   "name": "[Devlon Industries] Survivor (Krogan Heavy Armor)"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 580,
+   "name": "[Devlon Industries] Thermal (Turian Light Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 580,
+   "name": "[Devlon Industries] Thermal (Turian Medium Armor)"
+  },
+  {
+   "item_id": 4,
+   "manufacturer_id": 325,
+   "name": "[Devlon Industries] Raptor Assault Rifle"
+  },
+  {
+   "item_id": 5,
+   "manufacturer_id": 325,
+   "name": "[Devlon Industries] Firestorm Shotgun"
+  },
+  {
+   "item_id": 3,
+   "manufacturer_id": 325,
+   "name": "[Devlon Industries] Stinger Pistol"
+  },
+  {
+   "item_id": 52,
+   "manufacturer_id": 325,
+   "name": "[Devlon Industries] Striker Sniper Rifle"
+  },
+  {
+   "item_id": 287,
+   "manufacturer_id": 380,
+   "name": "[Elanus Risk Control] Duelist (Human Light Armor)"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 380,
+   "name": "[Elanus Risk Control] Duelist (Turian Light Armor)"
+  },
+  {
+   "item_id": 249,
+   "manufacturer_id": 380,
+   "name": "[Elanus Risk Control] Duelist (Human Medium Armor)"
+  },
+  {
+   "item_id": 285,
+   "manufacturer_id": 380,
+   "name": "[Elanus Risk Control] Duelist (Krogan Medium Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 380,
+   "name": "[Elanus Risk Control] Duelist (Turian Medium Armor)"
+  },
+  {
+   "item_id": 291,
+   "manufacturer_id": 380,
+   "name": "[Elanus Risk Control] Duelist (Human Heavy Armor)"
+  },
+  {
+   "item_id": 293,
+   "manufacturer_id": 380,
+   "name": "[Elanus Risk Control] Duelist (Krogan Heavy Armor)"
+  },
+  {
+   "item_id": 287,
+   "manufacturer_id": 372,
+   "name": "[Elanus Risk Control] Guardian (Human Light Armor)"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 372,
+   "name": "[Elanus Risk Control] Guardian (Turian Light Armor)"
+  },
+  {
+   "item_id": 249,
+   "manufacturer_id": 372,
+   "name": "[Elanus Risk Control] Guardian (Human Medium Armor)"
+  },
+  {
+   "item_id": 285,
+   "manufacturer_id": 372,
+   "name": "[Elanus Risk Control] Guardian (Krogan Medium Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 372,
+   "name": "[Elanus Risk Control] Guardian (Turian Medium Armor)"
+  },
+  {
+   "item_id": 291,
+   "manufacturer_id": 372,
+   "name": "[Elanus Risk Control] Guardian (Human Heavy Armor)"
+  },
+  {
+   "item_id": 293,
+   "manufacturer_id": 372,
+   "name": "[Elanus Risk Control] Guardian (Krogan Heavy Armor)"
+  },
+  {
+   "item_id": 293,
+   "manufacturer_id": 514,
+   "name": "[Elanus Risk Control] Warlord (Krogan Heavy Armor)"
+  },
+  {
+   "item_id": 4,
+   "manufacturer_id": 412,
+   "name": "[Elanus Risk Control] Banshee Assault Rifle"
+  },
+  {
+   "item_id": 5,
+   "manufacturer_id": 412,
+   "name": "[Elanus Risk Control] Hurricane Shotgun"
+  },
+  {
+   "item_id": 3,
+   "manufacturer_id": 412,
+   "name": "[Elanus Risk Control] Striker Pistol"
+  },
+  {
+   "item_id": 52,
+   "manufacturer_id": 412,
+   "name": "[Elanus Risk Control] Hammer Sniper Rifle"
+  },
+  {
+   "item_id": 287,
+   "manufacturer_id": 381,
+   "name": "[Elkoss Combine] Assassin (Human Light Armor)"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 381,
+   "name": "[Elkoss Combine] Assassin (Turian Light Armor)"
+  },
+  {
+   "item_id": 249,
+   "manufacturer_id": 381,
+   "name": "[Elkoss Combine] Assassin (Human Medium Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 381,
+   "name": "[Elkoss Combine] Assassin (Turian Medium Armor)"
+  },
+  {
+   "item_id": 291,
+   "manufacturer_id": 381,
+   "name": "[Elkoss Combine] Assassin (Human Heavy Armor)"
+  },
+  {
+   "item_id": 287,
+   "manufacturer_id": 379,
+   "name": "[Elkoss Combine] Gladiator (Human Light Armor)"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 379,
+   "name": "[Elkoss Combine] Gladiator (Turian Light Armor)"
+  },
+  {
+   "item_id": 249,
+   "manufacturer_id": 379,
+   "name": "[Elkoss Combine] Gladiator (Human Medium Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 379,
+   "name": "[Elkoss Combine] Gladiator (Turian Medium Armor)"
+  },
+  {
+   "item_id": 291,
+   "manufacturer_id": 379,
+   "name": "[Elkoss Combine] Gladiator (Human Heavy Armor)"
+  },
+  {
+   "item_id": 4,
+   "manufacturer_id": 326,
+   "name": "[Elkoss Combine] Avenger Assault Rifle"
+  },
+  {
+   "item_id": 5,
+   "manufacturer_id": 326,
+   "name": "[Elkoss Combine] Scimitar Shotgun"
+  },
+  {
+   "item_id": 3,
+   "manufacturer_id": 326,
+   "name": "[Elkoss Combine] Edge Pistol"
+  },
+  {
+   "item_id": 52,
+   "manufacturer_id": 326,
+   "name": "[Elkoss Combine] Reaper Sniper Rifle"
+  },
+  {
+   "item_id": 110,
+   "manufacturer_id": 366,
+   "name": "[Elkoss Combine] Cypher Omni-Tool"
+  },
+  {
+   "item_id": 293,
+   "manufacturer_id": 515,
+   "name": "[Geth Armory] Battlemaster (Krogan Heavy Armor)"
+  },
+  {
+   "item_id": 293,
+   "manufacturer_id": 524,
+   "name": "[Geth Armory] Berserker (Krogan Heavy Armor)"
+  },
+  {
+   "item_id": 293,
+   "manufacturer_id": 523,
+   "name": "[Geth Armory] Rage (Krogan Heavy Armor)"
+  },
+  {
+   "item_id": 435,
+   "manufacturer_id": 436,
+   "name": "[Geth Armory] Geth Pulse Rifle"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 581,
+   "name": "[Hahne-Kedar] Silverback (Turian Light Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 581,
+   "name": "[Hahne-Kedar] Silverback (Turian Medium Armor)"
+  },
+  {
+   "item_id": 287,
+   "manufacturer_id": 370,
+   "name": "[Hahne-Kedar] Mantis (Human Light Armor)"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 370,
+   "name": "[Hahne-Kedar] Mantis (Turian Light Armor)"
+  },
+  {
+   "item_id": 249,
+   "manufacturer_id": 370,
+   "name": "[Hahne-Kedar] Mantis (Human Medium Armor)"
+  },
+  {
+   "item_id": 285,
+   "manufacturer_id": 370,
+   "name": "[Hahne-Kedar] Mantis (Krogan Medium Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 370,
+   "name": "[Hahne-Kedar] Mantis (Turian Medium Armor)"
+  },
+  {
+   "item_id": 291,
+   "manufacturer_id": 370,
+   "name": "[Hahne-Kedar] Mantis (Human Heavy Armor)"
+  },
+  {
+   "item_id": 293,
+   "manufacturer_id": 370,
+   "name": "[Hahne-Kedar] Mantis (Krogan Heavy Armor)"
+  },
+  {
+   "item_id": 287,
+   "manufacturer_id": 368,
+   "name": "[Hahne-Kedar] Predator (Human Light Armor)"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 368,
+   "name": "[Hahne-Kedar] Predator (Turian Light Armor)"
+  },
+  {
+   "item_id": 249,
+   "manufacturer_id": 368,
+   "name": "[Hahne-Kedar] Predator (Human Medium Armor)"
+  },
+  {
+   "item_id": 285,
+   "manufacturer_id": 368,
+   "name": "[Hahne-Kedar] Predator (Krogan Medium Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 368,
+   "name": "[Hahne-Kedar] Predator (Turian Medium Armor)"
+  },
+  {
+   "item_id": 291,
+   "manufacturer_id": 368,
+   "name": "[Hahne-Kedar] Predator (Human Heavy Armor)"
+  },
+  {
+   "item_id": 293,
+   "manufacturer_id": 368,
+   "name": "[Hahne-Kedar] Predator (Krogan Heavy Armor)"
+  },
+  {
+   "item_id": 287,
+   "manufacturer_id": 367,
+   "name": "[Hahne-Kedar] Scorpion (Human Light Armor)"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 367,
+   "name": "[Hahne-Kedar] Scorpion (Turian Light Armor)"
+  },
+  {
+   "item_id": 249,
+   "manufacturer_id": 367,
+   "name": "[Hahne-Kedar] Scorpion (Human Medium Armor)"
+  },
+  {
+   "item_id": 285,
+   "manufacturer_id": 367,
+   "name": "[Hahne-Kedar] Scorpion (Krogan Medium Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 367,
+   "name": "[Hahne-Kedar] Scorpion (Turian Medium Armor)"
+  },
+  {
+   "item_id": 291,
+   "manufacturer_id": 367,
+   "name": "[Hahne-Kedar] Scorpion (Human Heavy Armor)"
+  },
+  {
+   "item_id": 293,
+   "manufacturer_id": 367,
+   "name": "[Hahne-Kedar] Scorpion (Krogan Heavy Armor)"
+  },
+  {
+   "item_id": 287,
+   "manufacturer_id": 369,
+   "name": "[Hahne-Kedar] Ursa (Human Light Armor)"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 369,
+   "name": "[Hahne-Kedar] Ursa (Turian Light Armor)"
+  },
+  {
+   "item_id": 249,
+   "manufacturer_id": 369,
+   "name": "[Hahne-Kedar] Ursa (Human Medium Armor)"
+  },
+  {
+   "item_id": 285,
+   "manufacturer_id": 369,
+   "name": "[Hahne-Kedar] Ursa (Krogan Medium Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 369,
+   "name": "[Hahne-Kedar] Ursa (Turian Medium Armor)"
+  },
+  {
+   "item_id": 291,
+   "manufacturer_id": 369,
+   "name": "[Hahne-Kedar] Ursa (Human Heavy Armor)"
+  },
+  {
+   "item_id": 293,
+   "manufacturer_id": 369,
+   "name": "[Hahne-Kedar] Ursa (Krogan Heavy Armor)"
+  },
+  {
+   "item_id": 4,
+   "manufacturer_id": 327,
+   "name": "[Hahne-Kedar] Lancer Assault Rifle"
+  },
+  {
+   "item_id": 5,
+   "manufacturer_id": 327,
+   "name": "[Hahne-Kedar] Storm Shotgun"
+  },
+  {
+   "item_id": 3,
+   "manufacturer_id": 327,
+   "name": "[Hahne-Kedar] Kessler Pistol"
+  },
+  {
+   "item_id": 52,
+   "manufacturer_id": 327,
+   "name": "[Hahne-Kedar] Avenger Sniper Rifle"
+  },
+  {
+   "item_id": 287,
+   "manufacturer_id": 409,
+   "name": "[Kassa Fabrication] Colossus (Human Light Armor)"
+  },
+  {
+   "item_id": 290,
+   "manufacturer_id": 409,
+   "name": "[Kassa Fabrication] Colossus (Quarian Light Armor)"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 409,
+   "name": "[Kassa Fabrication] Colossus (Turian Light Armor)"
+  },
+  {
+   "item_id": 249,
+   "manufacturer_id": 409,
+   "name": "[Kassa Fabrication] Colossus (Human Medium Armor)"
+  },
+  {
+   "item_id": 285,
+   "manufacturer_id": 409,
+   "name": "[Kassa Fabrication] Colossus (Krogan Medium Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 409,
+   "name": "[Kassa Fabrication] Colossus (Turian Medium Armor)"
+  },
+  {
+   "item_id": 291,
+   "manufacturer_id": 409,
+   "name": "[Kassa Fabrication] Colossus (Human Heavy Armor)"
+  },
+  {
+   "item_id": 293,
+   "manufacturer_id": 409,
+   "name": "[Kassa Fabrication] Colossus (Krogan Heavy Armor)"
+  },
+  {
+   "item_id": 4,
+   "manufacturer_id": 584,
+   "name": "[Kassa Fabrication] Breaker Assault Rifle"
+  },
+  {
+   "item_id": 5,
+   "manufacturer_id": 584,
+   "name": "[Kassa Fabrication] Armageddon Shotgun"
+  },
+  {
+   "item_id": 3,
+   "manufacturer_id": 584,
+   "name": "[Kassa Fabrication] Razer Pistol"
+  },
+  {
+   "item_id": 52,
+   "manufacturer_id": 584,
+   "name": "[Kassa Fabrication] Harpoon Sniper Rifle"
+  },
+  {
+   "item_id": 10,
+   "manufacturer_id": 410,
+   "name": "[Kassa Fabrication] Polaris Biotic Amp"
+  },
+  {
+   "item_id": 287,
+   "manufacturer_id": 382,
+   "name": "[Rosenkov Materials] Titan (Human Light Armor)"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 382,
+   "name": "[Rosenkov Materials] Titan (Turian Light Armor)"
+  },
+  {
+   "item_id": 249,
+   "manufacturer_id": 382,
+   "name": "[Rosenkov Materials] Titan (Human Medium Armor)"
+  },
+  {
+   "item_id": 285,
+   "manufacturer_id": 382,
+   "name": "[Rosenkov Materials] Titan (Krogan Medium Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 382,
+   "name": "[Rosenkov Materials] Titan (Turian Medium Armor)"
+  },
+  {
+   "item_id": 291,
+   "manufacturer_id": 382,
+   "name": "[Rosenkov Materials] Titan (Human Heavy Armor)"
+  },
+  {
+   "item_id": 293,
+   "manufacturer_id": 382,
+   "name": "[Rosenkov Materials] Titan (Krogan Heavy Armor)"
+  },
+  {
+   "item_id": 4,
+   "manufacturer_id": 583,
+   "name": "[Rosenkov Materials] Kovalyov Assault Rifle"
+  },
+  {
+   "item_id": 5,
+   "manufacturer_id": 583,
+   "name": "[Rosenkov Materials] Sokolov Shotgun"
+  },
+  {
+   "item_id": 3,
+   "manufacturer_id": 583,
+   "name": "[Rosenkov Materials] Karpov Pistol"
+  },
+  {
+   "item_id": 52,
+   "manufacturer_id": 583,
+   "name": "[Rosenkov Materials] Volkov Sniper Rifle"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 509,
+   "name": "[Serrice Council] Phantom (Turian Light Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 509,
+   "name": "[Serrice Council] Phantom (Turian Medium Armor)"
+  },
+  {
+   "item_id": 110,
+   "manufacturer_id": 411,
+   "name": "[Serrice Council] Savant Omni-Tool"
+  },
+  {
+   "item_id": 10,
+   "manufacturer_id": 345,
+   "name": "[Serrice Council] Savant Biotic Amp"
+  },
+  {
+   "item_id": 287,
+   "manufacturer_id": 375,
+   "name": "[Sirta Foundation] Phoenix (Human Light Armor)"
+  },
+  {
+   "item_id": 290,
+   "manufacturer_id": 375,
+   "name": "[Sirta Foundation] Phoenix (Quarian Light Armor)"
+  },
+  {
+   "item_id": 288,
+   "manufacturer_id": 375,
+   "name": "[Sirta Foundation] Phoenix (Turian Light Armor)"
+  },
+  {
+   "item_id": 249,
+   "manufacturer_id": 375,
+   "name": "[Sirta Foundation] Phoenix (Human Medium Armor)"
+  },
+  {
+   "item_id": 285,
+   "manufacturer_id": 375,
+   "name": "[Sirta Foundation] Phoenix (Krogan Medium Armor)"
+  },
+  {
+   "item_id": 284,
+   "manufacturer_id": 375,
+   "name": "[Sirta Foundation] Phoenix (Turian Medium Armor)"
+  },
+  {
+   "item_id": 291,
+   "manufacturer_id": 375,
+   "name": "[Sirta Foundation] Phoenix (Human Heavy Armor)"
+  },
+  {
+   "item_id": 293,
+   "manufacturer_id": 375,
+   "name": "[Sirta Foundation] Phoenix (Krogan Heavy Armor)"
+  },
+  {
+   "item_id": 110,
+   "manufacturer_id": 527,
+   "name": "[Sirta Foundation] Chameleon Omni-Tool"
+  },
+  {
+   "item_id": 10,
+   "manufacturer_id": 526,
+   "name": "[Sirta Foundation] Unity Biotic Amp"
+  },
+  {
+   "item_id": 4,
+   "manufacturer_id": 525,
+   "name": "[Haliat Armory] Thunder Assault Rifle"
+  },
+  {
+   "item_id": 5,
+   "manufacturer_id": 525,
+   "name": "[Haliat Armory] Tornado Shotgun"
+  },
+  {
+   "item_id": 3,
+   "manufacturer_id": 525,
+   "name": "[Haliat Armory] Stiletto Pistol"
+  },
+  {
+   "item_id": 52,
+   "manufacturer_id": 525,
+   "name": "[Haliat Armory] Equalizer Sniper Rifle"
+  },
+  {
+   "item_id": 287,
+   "manufacturer_id": 495,
+   "name": "[Spectre Master Gear] HML (Human Light Armor)"
+  },
+  {
+   "item_id": 249,
+   "manufacturer_id": 495,
+   "name": "[Spectre Master Gear] HMM (Human Medium Armor)"
+  },
+  {
+   "item_id": 291,
+   "manufacturer_id": 495,
+   "name": "[Spectre Master Gear] HMH (Human Heavy Armor)"
+  },
+  {
+   "item_id": 4,
+   "manufacturer_id": 504,
+   "name": "[Spectre Master Gear] HMWA Assault Rifle"
+  },
+  {
+   "item_id": 5,
+   "manufacturer_id": 504,
+   "name": "[Spectre Master Gear] HMWSG Shotgun"
+  },
+  {
+   "item_id": 3,
+   "manufacturer_id": 504,
+   "name": "[Spectre Master Gear] HMWP Pistol"
+  },
+  {
+   "item_id": 52,
+   "manufacturer_id": 504,
+   "name": "[Spectre Master Gear] HMWSR Sniper Rifle"
+  },
+  {
+   "item_id": 536,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Ablative Coating"
+  },
+  {
+   "item_id": 308,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Armor Plating"
+  },
+  {
+   "item_id": 541,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Combat Exoskeleton"
+  },
+  {
+   "item_id": 544,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Energized Plating"
+  },
+  {
+   "item_id": 537,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Energized Weave"
+  },
+  {
+   "item_id": 538,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Exoskeleton"
+  },
+  {
+   "item_id": 312,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] First Aid Interface"
+  },
+  {
+   "item_id": 313,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Hardened Weave"
+  },
+  {
+   "item_id": 604,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Hazard Seals"
+  },
+  {
+   "item_id": 539,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Kinetic Buffer"
+  },
+  {
+   "item_id": 542,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Kinetic Exoskeleton"
+  },
+  {
+   "item_id": 543,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Medical Exoskeleton"
+  },
+  {
+   "item_id": 579,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Medical Interface"
+  },
+  {
+   "item_id": 532,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Motorized Joints"
+  },
+  {
+   "item_id": 603,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Pressurized Seals"
+  },
+  {
+   "item_id": 533,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Shield Battery"
+  },
+  {
+   "item_id": 545,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Shield Interface"
+  },
+  {
+   "item_id": 540,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Shield Modulator"
+  },
+  {
+   "item_id": 311,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Shield Regenerator"
+  },
+  {
+   "item_id": 534,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Shock Absorbers"
+  },
+  {
+   "item_id": 535,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Stimulant Pack"
+  },
+  {
+   "item_id": 310,
+   "manufacturer_id": -1,
+   "name": "[Armor Mod] Toxic Seals"
+  },
+  {
+   "item_id": 408,
+   "manufacturer_id": -1,
+   "name": "[Grenade Mod] Anti-Thorian Gas"
+  },
+  {
+   "item_id": 416,
+   "manufacturer_id": -1,
+   "name": "[Grenade Mod] Cryo Explosive"
+  },
+  {
+   "item_id": 431,
+   "manufacturer_id": -1,
+   "name": "[Grenade Mod] Fusion Explosive"
+  },
+  {
+   "item_id": 432,
+   "manufacturer_id": -1,
+   "name": "[Grenade Mod] High Explosive"
+  },
+  {
+   "item_id": 433,
+   "manufacturer_id": -1,
+   "name": "[Grenade Mod] Incendiary Explosive"
+  },
+  {
+   "item_id": 47,
+   "manufacturer_id": -1,
+   "name": "[Weapon Ammo Mod] Anti-Personnel Rounds"
+  },
+  {
+   "item_id": 48,
+   "manufacturer_id": -1,
+   "name": "[Weapon Ammo Mod] Armor Piercing Rounds"
+  },
+  {
+   "item_id": 50,
+   "manufacturer_id": -1,
+   "name": "[Weapon Ammo Mod] Chemical Rounds"
+  },
+  {
+   "item_id": 113,
+   "manufacturer_id": -1,
+   "name": "[Weapon Ammo Mod] Cryo Rounds"
+  },
+  {
+   "item_id": 51,
+   "manufacturer_id": -1,
+   "name": "[Weapon Ammo Mod] Hammerhead Rounds"
+  },
+  {
+   "item_id": 602,
+   "manufacturer_id": -1,
+   "name": "[Weapon Ammo Mod] Harpoon Rounds"
+  },
+  {
+   "item_id": 549,
+   "manufacturer_id": -1,
+   "name": "[Weapon Ammo Mod] High Explosive Rounds"
+  },
+  {
+   "item_id": 397,
+   "manufacturer_id": -1,
+   "name": "[Weapon Ammo Mod] Incendiary Rounds"
+  },
+  {
+   "item_id": 550,
+   "manufacturer_id": -1,
+   "name": "[Weapon Ammo Mod] Inferno Rounds"
+  },
+  {
+   "item_id": 111,
+   "manufacturer_id": -1,
+   "name": "[Weapon Ammo Mod] Phasic Rounds"
+  },
+  {
+   "item_id": 398,
+   "manufacturer_id": -1,
+   "name": "[Weapon Ammo Mod] Polonium Rounds"
+  },
+  {
+   "item_id": 546,
+   "manufacturer_id": -1,
+   "name": "[Weapon Ammo Mod] Proton Rounds"
+  },
+  {
+   "item_id": 112,
+   "manufacturer_id": -1,
+   "name": "[Weapon Ammo Mod] Radioactive Rounds"
+  },
+  {
+   "item_id": 547,
+   "manufacturer_id": -1,
+   "name": "[Weapon Ammo Mod] Shredder Rounds"
+  },
+  {
+   "item_id": 551,
+   "manufacturer_id": -1,
+   "name": "[Weapon Ammo Mod] Sledgehammer Rounds"
+  },
+  {
+   "item_id": 552,
+   "manufacturer_id": -1,
+   "name": "[Weapon Ammo Mod] Snowblind Rounds"
+  },
+  {
+   "item_id": 548,
+   "manufacturer_id": -1,
+   "name": "[Weapon Ammo Mod] Tungsten Rounds"
+  },
+  {
+   "item_id": 553,
+   "manufacturer_id": -1,
+   "name": "[Weapon Mod] Combat Scanner"
+  },
+  {
+   "item_id": 297,
+   "manufacturer_id": -1,
+   "name": "[Weapon Mod] Combat Sensor"
+  },
+  {
+   "item_id": 557,
+   "manufacturer_id": -1,
+   "name": "[Weapon Mod] Combat Optics"
+  },
+  {
+   "item_id": 558,
+   "manufacturer_id": -1,
+   "name": "[Weapon Mod] Frictionless Materials"
+  },
+  {
+   "item_id": 299,
+   "manufacturer_id": -1,
+   "name": "[Weapon Mod] Heat Sink"
+  },
+  {
+   "item_id": 301,
+   "manufacturer_id": -1,
+   "name": "[Weapon Mod] High Caliber Barrel"
+  },
+  {
+   "item_id": 606,
+   "manufacturer_id": -1,
+   "name": "[Weapon Mod] Hyper Rail"
+  },
+  {
+   "item_id": 305,
+   "manufacturer_id": -1,
+   "name": "[Weapon Mod] Improved Sighting"
+  },
+  {
+   "item_id": 559,
+   "manufacturer_id": -1,
+   "name": "[Weapon Mod] Kinetic Coil"
+  },
+  {
+   "item_id": 554,
+   "manufacturer_id": -1,
+   "name": "[Weapon Mod] Kinetic Stabilizer"
+  },
+  {
+   "item_id": 555,
+   "manufacturer_id": -1,
+   "name": "[Weapon Mod] Rail Extension"
+  },
+  {
+   "item_id": 455,
+   "manufacturer_id": -1,
+   "name": "[Weapon Mod] Recoil Damper"
+  },
+  {
+   "item_id": 560,
+   "manufacturer_id": -1,
+   "name": "[Weapon Mod] Scram Rail"
+  },
+  {
+   "item_id": 399,
+   "manufacturer_id": 508,
+   "name": "[Grenade]"
+  }
+ ]
+}
