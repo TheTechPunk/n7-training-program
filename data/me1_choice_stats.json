@@ -52,6 +52,15 @@
    "date": "2016-03",
    "tier": "community",
    "platform": "Self-selected fans, original trilogy, n=5,730"
+  },
+  "reddit_nov16": {
+   "name": "r/masseffect 2016 Demographics Survey results (data collection and analysis by u/raiskream)",
+   "url": "",
+   "mirror_urls": [],
+   "date": "2016-11",
+   "tier": "community",
+   "platform": "Self-selected r/masseffect subscribers, original trilogy, n=1,945 (last response 2016-11-21; results PDF dated 2017)",
+   "note": "Results PDF supplied by the project owner; no public URL recorded. Questions ask what players 'normally prefer' across playthroughs, not one ME1 playthrough."
   }
  },
  "flags": [
@@ -474,6 +483,252 @@
    "base": "All Steam owners of LE, including people who never finished ME1",
    "confidence": "low",
    "caveat": "Achievement doesn't say which side. Only 38.4% of Steam owners finished ME1, so roughly 90% of finishers maxed one bar. ME3 2013 infographic: ~65% preferred Paragon outcomes (ME3, not ME1). No official ME1 P/R split exists."
+  },
+  {
+   "flag_key": "player.gender.pref",
+   "label": "Shepard gender (preferred)",
+   "me1_plot_ids": "4639",
+   "options": [
+    {
+     "value": "male",
+     "label": "Male Shepard (usually)",
+     "percent": 54.7,
+     "count": 1063,
+     "plot_id": ""
+    },
+    {
+     "value": "female",
+     "label": "Female Shepard (usually)",
+     "percent": 39.1,
+     "count": 760,
+     "plot_id": ""
+    },
+    {
+     "value": "no_preference",
+     "label": "No preference",
+     "percent": 6.2,
+     "count": 120,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "reddit_nov16",
+   "source_tier": "community",
+   "source_date": "2016-11",
+   "platform": "Self-selected r/masseffect subscribers, original trilogy, n=1,945 (last response 2016-11-21; results PDF dated 2017)",
+   "base": "r/masseffect subscribers' usual preference across playthroughs (n=1,943 answering)",
+   "confidence": "low",
+   "caveat": "Fan survey of preferences, not game telemetry. Answers describe what players normally pick, not one playthrough. Male = 'never played female' 493 + 'played both' 570; female = 267 + 493."
+  },
+  {
+   "flag_key": "player.class.pref",
+   "label": "Class (preferred)",
+   "me1_plot_ids": "",
+   "options": [
+    {
+     "value": "soldier",
+     "label": "Soldier",
+     "percent": 22.7,
+     "count": 441,
+     "plot_id": ""
+    },
+    {
+     "value": "adept",
+     "label": "Adept",
+     "percent": 15.5,
+     "count": 301,
+     "plot_id": ""
+    },
+    {
+     "value": "engineer",
+     "label": "Engineer",
+     "percent": 6.2,
+     "count": 120,
+     "plot_id": ""
+    },
+    {
+     "value": "vanguard",
+     "label": "Vanguard",
+     "percent": 27.3,
+     "count": 531,
+     "plot_id": ""
+    },
+    {
+     "value": "infiltrator",
+     "label": "Infiltrator",
+     "percent": 20.5,
+     "count": 399,
+     "plot_id": ""
+    },
+    {
+     "value": "sentinel",
+     "label": "Sentinel",
+     "percent": 7.8,
+     "count": 151,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "reddit_nov16",
+   "source_tier": "community",
+   "source_date": "2016-11",
+   "platform": "Self-selected r/masseffect subscribers, original trilogy, n=1,945 (last response 2016-11-21; results PDF dated 2017)",
+   "base": "r/masseffect subscribers' usual preference across playthroughs (n=1,943 answering)",
+   "confidence": "low",
+   "caveat": "Fan survey of preferences, not game telemetry. Answers describe what players normally pick, not one playthrough."
+  },
+  {
+   "flag_key": "player.origin.pref",
+   "label": "Pre-service history (preferred)",
+   "me1_plot_ids": "1",
+   "options": [
+    {
+     "value": "spacer",
+     "label": "Spacer",
+     "percent": 41.7,
+     "count": 810,
+     "plot_id": ""
+    },
+    {
+     "value": "colonist",
+     "label": "Colonist",
+     "percent": 22.2,
+     "count": 431,
+     "plot_id": ""
+    },
+    {
+     "value": "earthborn",
+     "label": "Earthborn",
+     "percent": 36.1,
+     "count": 702,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "reddit_nov16",
+   "source_tier": "community",
+   "source_date": "2016-11",
+   "platform": "Self-selected r/masseffect subscribers, original trilogy, n=1,945 (last response 2016-11-21; results PDF dated 2017)",
+   "base": "r/masseffect subscribers' usual preference across playthroughs (n=1,943 answering)",
+   "confidence": "low",
+   "caveat": "Fan survey of preferences, not game telemetry. Answers describe what players normally pick, not one playthrough."
+  },
+  {
+   "flag_key": "player.reputation.pref",
+   "label": "Psychological profile (preferred)",
+   "me1_plot_ids": "2",
+   "options": [
+    {
+     "value": "survivor",
+     "label": "Sole Survivor",
+     "percent": 45.9,
+     "count": 892,
+     "plot_id": ""
+    },
+    {
+     "value": "war_hero",
+     "label": "War Hero",
+     "percent": 45.1,
+     "count": 876,
+     "plot_id": ""
+    },
+    {
+     "value": "ruthless",
+     "label": "Ruthless",
+     "percent": 9.0,
+     "count": 175,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "reddit_nov16",
+   "source_tier": "community",
+   "source_date": "2016-11",
+   "platform": "Self-selected r/masseffect subscribers, original trilogy, n=1,945 (last response 2016-11-21; results PDF dated 2017)",
+   "base": "r/masseffect subscribers' usual preference across playthroughs (n=1,943 answering)",
+   "confidence": "low",
+   "caveat": "Fan survey of preferences, not game telemetry. Answers describe what players normally pick, not one playthrough."
+  },
+  {
+   "flag_key": "player.morality.pref",
+   "label": "Morality (preferred)",
+   "me1_plot_ids": "47,46",
+   "options": [
+    {
+     "value": "paragon",
+     "label": "Paragon",
+     "percent": 57.0,
+     "count": 1165,
+     "plot_id": ""
+    },
+    {
+     "value": "renegade",
+     "label": "Renegade",
+     "percent": 4.7,
+     "count": 96,
+     "plot_id": ""
+    },
+    {
+     "value": "paragade",
+     "label": "Mix of both",
+     "percent": 19.1,
+     "count": 391,
+     "plot_id": ""
+    },
+    {
+     "value": "varies",
+     "label": "Varies",
+     "percent": 19.1,
+     "count": 391,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "reddit_nov16",
+   "source_tier": "community",
+   "source_date": "2016-11",
+   "platform": "Self-selected r/masseffect subscribers, original trilogy, n=1,945 (last response 2016-11-21; results PDF dated 2017)",
+   "base": "Same respondents; the chart's counts sum to 2,043",
+   "confidence": "low",
+   "caveat": "Fan survey of preferences, not game telemetry. Answers describe what players normally pick, not one playthrough. Counts sum to 2,043, more than the 1,945 responses; percentages are of that sum."
+  },
+  {
+   "flag_key": "romance.me1.pref",
+   "label": "ME1 love interest (preferred)",
+   "me1_plot_ids": "4169,4281,3960",
+   "options": [
+    {
+     "value": "liara",
+     "label": "Liara",
+     "percent": 67.2,
+     "count": 1126,
+     "plot_id": ""
+    },
+    {
+     "value": "ashley",
+     "label": "Ashley",
+     "percent": 19.5,
+     "count": 327,
+     "plot_id": ""
+    },
+    {
+     "value": "kaidan",
+     "label": "Kaidan",
+     "percent": 10.4,
+     "count": 174,
+     "plot_id": ""
+    },
+    {
+     "value": "none",
+     "label": "No romance",
+     "percent": 2.9,
+     "count": 49,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "reddit_nov16",
+   "source_tier": "community",
+   "source_date": "2016-11",
+   "platform": "Self-selected r/masseffect subscribers, original trilogy, n=1,945 (last response 2016-11-21; results PDF dated 2017)",
+   "base": "Share of ME1-possible picks in a trilogy-wide 'which love interests do you normally pursue' question (multi-select, 1,676 picks)",
+   "confidence": "low",
+   "caveat": "Derived: the survey counts all trilogy love interests. Only ME1-possible picks are kept here: Liara (hetero 670 + homo 456), Ashley 327, Kaidan (hetero) 174 and 'none' 49. Kaidan (homo, 107) is excluded because that romance only exists in ME3. Respondents could pick up to 3, so this is a share of picks, not of players.",
+   "percent_of": "picks"
   }
  ]
 }

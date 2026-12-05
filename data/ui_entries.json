@@ -59,19 +59,31 @@
      "value": "female",
      "label": "Female",
      "note": "Default female look",
-     "stat": {
-      "flag_key": "player.gender",
-      "value": "female"
-     }
+     "stat": [
+      {
+       "flag_key": "player.gender",
+       "value": "female"
+      },
+      {
+       "flag_key": "player.gender.pref",
+       "value": "female"
+      }
+     ]
     },
     {
      "value": "male",
      "label": "Male",
      "note": "Default male look",
-     "stat": {
-      "flag_key": "player.gender",
-      "value": "male"
-     }
+     "stat": [
+      {
+       "flag_key": "player.gender",
+       "value": "male"
+      },
+      {
+       "flag_key": "player.gender.pref",
+       "value": "male"
+      }
+     ]
     }
    ]
   },
@@ -94,55 +106,91 @@
      "value": "soldier",
      "label": "Soldier",
      "note": "Weapons",
-     "stat": {
-      "flag_key": "player.class",
-      "value": "soldier"
-     }
+     "stat": [
+      {
+       "flag_key": "player.class",
+       "value": "soldier"
+      },
+      {
+       "flag_key": "player.class.pref",
+       "value": "soldier"
+      }
+     ]
     },
     {
      "value": "engineer",
      "label": "Engineer",
      "note": "Tech",
-     "stat": {
-      "flag_key": "player.class",
-      "value": "engineer"
-     }
+     "stat": [
+      {
+       "flag_key": "player.class",
+       "value": "engineer"
+      },
+      {
+       "flag_key": "player.class.pref",
+       "value": "engineer"
+      }
+     ]
     },
     {
      "value": "adept",
      "label": "Adept",
      "note": "Biotics",
-     "stat": {
-      "flag_key": "player.class",
-      "value": "adept"
-     }
+     "stat": [
+      {
+       "flag_key": "player.class",
+       "value": "adept"
+      },
+      {
+       "flag_key": "player.class.pref",
+       "value": "adept"
+      }
+     ]
     },
     {
      "value": "infiltrator",
      "label": "Infiltrator",
      "note": "Tech + weapons",
-     "stat": {
-      "flag_key": "player.class",
-      "value": "infiltrator"
-     }
+     "stat": [
+      {
+       "flag_key": "player.class",
+       "value": "infiltrator"
+      },
+      {
+       "flag_key": "player.class.pref",
+       "value": "infiltrator"
+      }
+     ]
     },
     {
      "value": "sentinel",
      "label": "Sentinel",
      "note": "Tech + biotics",
-     "stat": {
-      "flag_key": "player.class",
-      "value": "sentinel"
-     }
+     "stat": [
+      {
+       "flag_key": "player.class",
+       "value": "sentinel"
+      },
+      {
+       "flag_key": "player.class.pref",
+       "value": "sentinel"
+      }
+     ]
     },
     {
      "value": "vanguard",
      "label": "Vanguard",
      "note": "Biotics + weapons",
-     "stat": {
-      "flag_key": "player.class",
-      "value": "vanguard"
-     }
+     "stat": [
+      {
+       "flag_key": "player.class",
+       "value": "vanguard"
+      },
+      {
+       "flag_key": "player.class.pref",
+       "value": "vanguard"
+      }
+     ]
     }
    ]
   },
@@ -184,28 +232,46 @@
      "value": "spacer",
      "label": "Spacer",
      "note": "Raised on ships",
-     "stat": {
-      "flag_key": "player.origin",
-      "value": "spacer"
-     }
+     "stat": [
+      {
+       "flag_key": "player.origin",
+       "value": "spacer"
+      },
+      {
+       "flag_key": "player.origin.pref",
+       "value": "spacer"
+      }
+     ]
     },
     {
      "value": "colonist",
      "label": "Colonist",
      "note": "Frontier world",
-     "stat": {
-      "flag_key": "player.origin",
-      "value": "colonist"
-     }
+     "stat": [
+      {
+       "flag_key": "player.origin",
+       "value": "colonist"
+      },
+      {
+       "flag_key": "player.origin.pref",
+       "value": "colonist"
+      }
+     ]
     },
     {
      "value": "earthborn",
      "label": "Earthborn",
      "note": "City streets",
-     "stat": {
-      "flag_key": "player.origin",
-      "value": "earthborn"
-     }
+     "stat": [
+      {
+       "flag_key": "player.origin",
+       "value": "earthborn"
+      },
+      {
+       "flag_key": "player.origin.pref",
+       "value": "earthborn"
+      }
+     ]
     }
    ]
   },
@@ -229,28 +295,46 @@
      "value": "survivor",
      "label": "Sole Survivor",
      "note": "Lived through it",
-     "stat": {
-      "flag_key": "player.reputation",
-      "value": "survivor"
-     }
+     "stat": [
+      {
+       "flag_key": "player.reputation",
+       "value": "survivor"
+      },
+      {
+       "flag_key": "player.reputation.pref",
+       "value": "survivor"
+      }
+     ]
     },
     {
      "value": "war_hero",
      "label": "War Hero",
      "note": "Held the line",
-     "stat": {
-      "flag_key": "player.reputation",
-      "value": "war_hero"
-     }
+     "stat": [
+      {
+       "flag_key": "player.reputation",
+       "value": "war_hero"
+      },
+      {
+       "flag_key": "player.reputation.pref",
+       "value": "war_hero"
+      }
+     ]
     },
     {
      "value": "ruthless",
      "label": "Ruthless",
      "note": "Got it done",
-     "stat": {
-      "flag_key": "player.reputation",
-      "value": "ruthless"
-     }
+     "stat": [
+      {
+       "flag_key": "player.reputation",
+       "value": "ruthless"
+      },
+      {
+       "flag_key": "player.reputation.pref",
+       "value": "ruthless"
+      }
+     ]
     }
    ]
   },
@@ -307,40 +391,64 @@
      "value": "liara",
      "label": "Liara",
      "note": "Any Shepard",
-     "stat": {
-      "flag_key": "romance.me1",
-      "value": "liara"
-     }
+     "stat": [
+      {
+       "flag_key": "romance.me1.pref",
+       "value": "liara"
+      },
+      {
+       "flag_key": "romance.me1",
+       "value": "liara"
+      }
+     ]
     },
     {
      "value": "ashley",
      "label": "Ashley",
      "note": "Male Shepard",
-     "stat": {
-      "flag_key": "romance.me1",
-      "value": "other",
-      "combined": true
-     }
+     "stat": [
+      {
+       "flag_key": "romance.me1.pref",
+       "value": "ashley"
+      },
+      {
+       "flag_key": "romance.me1",
+       "value": "other",
+       "combined": true
+      }
+     ]
     },
     {
      "value": "kaidan",
      "label": "Kaidan",
      "note": "Female Shepard",
-     "stat": {
-      "flag_key": "romance.me1",
-      "value": "other",
-      "combined": true
-     }
+     "stat": [
+      {
+       "flag_key": "romance.me1.pref",
+       "value": "kaidan"
+      },
+      {
+       "flag_key": "romance.me1",
+       "value": "other",
+       "combined": true
+      }
+     ]
     },
     {
      "value": "none",
      "label": "None",
      "note": "Unattached",
-     "stat": {
-      "flag_key": "romance.me1",
-      "value": "other",
-      "combined": true
-     }
+     "stat": [
+      {
+       "flag_key": "romance.me1.pref",
+       "value": "none"
+      },
+      {
+       "flag_key": "romance.me1",
+       "value": "other",
+       "combined": true
+      }
+     ]
     }
    ],
    "recap": {

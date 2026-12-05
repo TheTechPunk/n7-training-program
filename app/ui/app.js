@@ -337,13 +337,17 @@
   function popText(p) {
     if (p.no_data) return 'No published data';
     if (p.combined) return `${Math.round(p.percent)}% combined`;
-    return `${Math.round(p.percent)}% of players`;
+    return `${Math.round(p.percent)}% of ${p.percent_of || 'players'}`;
   }
 
   function popTitle(p) {
     if (p.no_data) return 'No source publishes a figure for this option.';
-    const who = p.combined ? ` (${p.combined_label}, counted together)` : '';
-    return `${popText(p)}${who} · ${p.source_name}${p.source_date ? ', ' + p.source_date : ''}${p.caveat ? '. ' + p.caveat : ''}`;
+    const one = (q) => {
+      const who = q.combined ? ` (${q.combined_label}, counted together)` : '';
+      return `${popText(q)}${who} · ${q.source_name}${q.source_date ? ', ' + q.source_date : ''}`;
+    };
+    const rest = (p.all || []).slice(1).map(one);
+    return [one(p), ...rest].join('\n') + (p.caveat ? `\n${p.caveat}` : '');
   }
 
   function renderOptions(e) {
@@ -353,7 +357,7 @@
     const grid = el('div', { class: 'options', role: 'group', 'aria-labelledby': 'entry-title' },
       ...opts.map((o) => {
         const sel = o.value === cur;
-        const p = o.popularity;
+        const p = o.popularity ? { ...o.popularity, all: o.popularity_all || [] } : null;
         return el('button', {
           type: 'button', class: 'opt' + (sel ? ' selected' : ''), 'aria-pressed': sel ? 'true' : 'false',
           title: p ? popTitle(p) : null,
@@ -375,10 +379,11 @@
   function renderPopDetails(opts) {
     const bySource = new Map();
     for (const o of opts) {
-      const p = o.popularity;
+      for (const p of (o.popularity_all && o.popularity_all.length ? o.popularity_all : [o.popularity])) {
       if (!p || p.no_data) continue;
       const k = `${p.source_name}|${p.source_date}|${p.source_tier}|${p.base || ''}|${p.caveat || ''}`;
       if (!bySource.has(k)) bySource.set(k, p);
+      }
     }
     if (!bySource.size) return null;
     return el('div', { class: 'pop-details' },

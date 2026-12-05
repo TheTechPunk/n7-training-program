@@ -4,7 +4,7 @@ use serde_json::{json, Map, Value};
 
 use crate::catalog::Catalog;
 
-const DISCLAIMER: &str = "Popularity figures are restated with attribution from the sources listed (BioWare/EA infographics, Steam achievement stats, a fan survey). Unofficial fan tool, not affiliated with EA or BioWare.";
+const DISCLAIMER: &str = "Popularity figures are restated with attribution from the sources listed (BioWare/EA infographics, Steam achievement stats, r/masseffect fan surveys). Unofficial fan tool, not affiliated with EA or BioWare.";
 
 fn popularity(stats: &Value, stat: &Value) -> Value {
     let (Some(fk), Some(val)) = (stat["flag_key"].as_str(), stat["value"].as_str()) else {
@@ -33,6 +33,7 @@ fn popularity(stats: &Value, stat: &Value) -> Value {
         "source_tier": flag["source_tier"],
         "source_date": flag["source_date"],
         "base": flag["base"],
+        "percent_of": flag["percent_of"].as_str().unwrap_or("players"),
         "confidence": flag["confidence"],
         "caveat": flag["caveat"],
     })
@@ -49,13 +50,20 @@ pub fn get_model() -> Value {
             let mut e = e.clone();
             if let Some(opts) = e.get_mut("options").and_then(|o| o.as_array_mut()) {
                 for o in opts.iter_mut() {
-                    let pop = o
-                        .get("stat")
-                        .map(|s| popularity(stats, s))
-                        .unwrap_or(Value::Null);
+                    // `stat` is one source or a list; the first is the headline figure,
+                    // all of them are listed in the details line.
+                    let all: Vec<Value> = match o.get("stat") {
+                        Some(Value::Array(a)) => a.iter().map(|s| popularity(stats, s)).collect(),
+                        Some(s) => vec![popularity(stats, s)],
+                        None => vec![],
+                    }
+                    .into_iter()
+                    .filter(|p| !p.is_null())
+                    .collect();
                     if let Some(m) = o.as_object_mut() {
                         m.remove("stat");
-                        m.insert("popularity".into(), pop);
+                        m.insert("popularity".into(), all.first().cloned().unwrap_or(Value::Null));
+                        m.insert("popularity_all".into(), Value::Array(all));
                     }
                 }
                 // When some options have figures, say so explicitly for the ones that don't
@@ -148,9 +156,15 @@ mod tests {
         for o in e["options"].as_array().unwrap() {
             let p = &o["popularity"];
             assert!(!p.is_null(), "{} has no popularity entry", o["value"]);
+            // Headline is the Nov 2016 survey, which covers every option.
+            assert_eq!(p["source_date"], "2016-11", "{}", o["value"]);
+            assert!(p["percent"].as_f64().unwrap() > 0.0);
+            // The March 2016 figure (Liara alone, or the combined rest) is kept as a second source.
+            let all = o["popularity_all"].as_array().unwrap();
+            assert_eq!(all.len(), 2);
             if o["value"] != "liara" {
-                assert_eq!(p["combined"], true);
-                assert_eq!(p["percent"], 50.9);
+                assert_eq!(all[1]["combined"], true);
+                assert_eq!(all[1]["percent"], 50.9);
             }
         }
     }
@@ -190,9 +204,14 @@ mod tests {
         // every declared stat must resolve
         for e in Catalog::get().entries["entries"].as_array().unwrap() {
             for o in e["options"].as_array().into_iter().flatten() {
-                if let Some(s) = o.get("stat") {
+                let list = match o.get("stat") {
+                    Some(Value::Array(a)) => a.clone(),
+                    Some(s) => vec![s.clone()],
+                    None => vec![],
+                };
+                for s in list {
                     assert!(
-                        !popularity(&Catalog::get().stats, s).is_null(),
+                        !popularity(&Catalog::get().stats, &s).is_null(),
                         "unresolved stat {s}"
                     );
                 }
