@@ -1,0 +1,38 @@
+# Build output
+bin/
+obj/
+build/
+dist/
+out/
+publish/
+*.exe
+*.dll
+*.pdb
+
+# IDE / editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node (if a web/Electron UI is used)
+node_modules/
+
+# Python (if tooling scripts are used)
+__pycache__/
+*.pyc
+.venv/
+
+# Personal save files (template saves go in templates/ deliberately)
+saves/
+templates/private/
+
+# Secrets
+.env
+*.local.json
