@@ -156,6 +156,22 @@ mod tests {
     }
 
     #[test]
+    fn every_recap_covers_every_option() {
+        let model = get_model();
+        for e in model["entries"].as_array().unwrap() {
+            let Some(r) = e.get("recap") else { continue };
+            assert!(!r["setup"].as_str().unwrap_or("").is_empty(), "{} recap has no setup", e["key"]);
+            for o in e["options"].as_array().unwrap() {
+                let k = match &o["value"] {
+                    Value::String(s) => s.clone(),
+                    v => v.to_string(),
+                };
+                assert!(r["outcomes"][&k].is_string(), "{} recap lacks outcome for {k}", e["key"]);
+            }
+        }
+    }
+
+    #[test]
     fn popularity_resolves() {
         let model = get_model();
         let e = model["entries"]

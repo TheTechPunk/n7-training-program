@@ -298,10 +298,28 @@
         ...(e.ripples || []).map((r) => el('span', { class: 'ripple' }, `affects ${r}`))),
       el('h1', { class: 'entry-title', id: 'entry-title' }, e.title),
       why ? el('p', { class: 'why' }, why) : null,
+      renderRecap(e),
       renderControl(e),
     );
     renderAlerts();
     renderPrFigures();
+  }
+
+  // Mission recap: setup sentence plus an underlined outcome that follows the current pick.
+  // Hidden at spoiler level None, which shows labels only.
+  function renderRecap(e) {
+    const r = e.recap;
+    if (!r || spoilerLevel() < 1) return null;
+    const cur = getPath(S.profile, e.path);
+    let out = r.outcomes ? r.outcomes[String(cur)] : null;
+    if (out && S.profile.gender) {
+      out = out.replace(/\bthemself\b/g, S.profile.gender === 'male' ? 'himself' : 'herself');
+    }
+    return el('div', { class: 'recap' },
+      el('span', { class: 'recap-label' }, 'Mission recap'),
+      el('p', { class: 'recap-text' },
+        r.setup + ' ',
+        out ? el('u', { class: 'recap-outcome', 'aria-live': 'polite' }, out) : null));
   }
 
   function renderControl(e) {

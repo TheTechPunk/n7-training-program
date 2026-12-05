@@ -304,3 +304,7 @@ input[type="range"] { width: 100%; accent-color: var(--navy); }
 }
 
 .pop-chip.pop-none { font-style: italic; opacity: 0.8; }
+.recap { max-width: 760px; border-left: 3px solid var(--line, #c9d2db); padding: 2px 0 2px 14px; display: flex; flex-direction: column; gap: 4px; }
+.recap-label { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted, #4a5866); }
+.recap-text { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text-2, #2b3947); }
+.recap-outcome { font-weight: 600; color: var(--text, #14202b); text-decoration-thickness: 2px; text-underline-offset: 3px; }

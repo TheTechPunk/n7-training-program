@@ -342,7 +342,16 @@
       "combined": true
      }
     }
-   ]
+   ],
+   "recap": {
+    "setup": "Over the course of the hunt for Saren, Shepard could grow close to one crewmate: Liara T'Soni, the asari archaeologist rescued on Therum; Ashley Williams, the Alliance gunnery chief met on Eden Prime (male Shepard only); or Kaidan Alenko, the biotic staff lieutenant (female Shepard only). The relationship came to a head on the Normandy just before the assault on Ilos.",
+    "outcomes": {
+     "liara": "Shepard and Liara became a couple before Ilos.",
+     "ashley": "Shepard and Ashley became a couple before Ilos.",
+     "kaidan": "Shepard and Kaidan became a couple before Ilos.",
+     "none": "Shepard stayed unattached."
+    }
+   }
   },
   {
    "key": "garrus_recruited",
@@ -378,7 +387,14 @@
       "value": "no"
      }
     }
-   ]
+   ],
+   "recap": {
+    "setup": "Garrus Vakarian was a turian C-Sec officer on the Citadel who was investigating Saren on his own time. Shepard could invite him onto the squad.",
+    "outcomes": {
+     "true": "Shepard recruited Garrus.",
+     "false": "Shepard never recruited Garrus."
+    }
+   }
   },
   {
    "key": "garrus_outlook",
@@ -410,7 +426,15 @@
      "label": "Undecided",
      "note": "No strong push either way"
     }
-   ]
+   ],
+   "recap": {
+    "setup": "Garrus joined the squad frustrated with C-Sec's rules. In conversations aboard the Normandy, and while tracking down the rogue doctor Saleon, Shepard could push him toward doing things by the book or toward getting results whatever it takes.",
+    "outcomes": {
+     "paragon": "Shepard taught Garrus that the rules matter.",
+     "renegade": "Shepard told Garrus results matter more than rules.",
+     "neutral": "Shepard never pushed Garrus either way."
+    }
+   }
   },
   {
    "key": "wrex_armor",
@@ -437,7 +461,14 @@
      "label": "Not recovered",
      "note": "Skipped it"
     }
-   ]
+   ],
+   "recap": {
+    "setup": "Urdnot Wrex, the krogan mercenary who joined Shepard on the Citadel, mentioned his family's ancestral armor, taken from his clan long ago. Shepard could track it down for him.",
+    "outcomes": {
+     "true": "Shepard recovered the armor and returned it to Wrex.",
+     "false": "Shepard never recovered Wrex's family armor."
+    }
+   }
   },
   {
    "key": "tali_data",
@@ -464,7 +495,14 @@
      "label": "Kept it",
      "note": "Did not hand it over"
     }
-   ]
+   ],
+   "recap": {
+    "setup": "Tali'Zorah, the young quarian whose evidence exposed Saren, was on her Pilgrimage and hoping to bring something valuable back to the Migrant Fleet. Shepard could hand her geth data collected during the mission.",
+    "outcomes": {
+     "true": "Shepard gave Tali the geth data to take home.",
+     "false": "Shepard kept the geth data."
+    }
+   }
   },
   {
    "key": "virmire_survivor",
@@ -500,7 +538,14 @@
       "value": "kaidan"
      }
     }
-   ]
+   ],
+   "recap": {
+    "setup": "On Virmire, Shepard joined a salarian strike team to destroy Saren's research base with a nuclear bomb. Ashley and Kaidan ended up at opposite ends of the base, and Shepard had time to reach only one of them before the bomb went off.",
+    "outcomes": {
+     "ashley": "Shepard went back for Ashley; Kaidan stayed with the bomb.",
+     "kaidan": "Shepard went back for Kaidan; Ashley stayed behind with the salarians."
+    }
+   }
   },
   {
    "key": "wrex",
@@ -559,7 +604,17 @@
      "label": "Never recruited",
      "note": "Never joined the squad"
     }
-   ]
+   ],
+   "recap": {
+    "setup": "On Virmire, Wrex learned that Saren's base was breeding krogan free of the genophage, the plague that cripples his people. He confronted Shepard on the beach, gun drawn, unwilling to let the base be destroyed.",
+    "outcomes": {
+     "alive": "Shepard talked Wrex down, and he stayed with the squad.",
+     "killed_by_shepard": "Shepard shot Wrex on the beach.",
+     "killed_by_ashley_ordered": "Shepard ordered Ashley to shoot Wrex.",
+     "killed_by_ashley_unprompted": "Ashley shot Wrex before Shepard could talk him down.",
+     "not_recruited": "Shepard never recruited Wrex, so he was not on Virmire."
+    }
+   }
   },
   {
    "key": "feros_colony",
@@ -597,7 +652,16 @@
      "label": "Colony lost",
      "note": "Colonists died"
     }
-   ]
+   ],
+   "recap": {
+    "setup": "On Feros, the colonists of Zhu's Hope were being controlled by the Thorian, an ancient plant-like creature living under the colony. Shepard had to get past the controlled colonists to reach and kill it.",
+    "outcomes": {
+     "good_plus": "Shepard spared the controlled colonists and the whole colony survived.",
+     "good": "The colony survived, though not every colonist made it.",
+     "renegade": "The colony survived, but Shepard got there by force and colonists died along the way.",
+     "failed": "Too many colonists were killed, and Zhu's Hope did not survive."
+    }
+   }
   },
   {
    "key": "shiala",
@@ -625,7 +689,14 @@
      "label": "Killed",
      "note": "Ended it"
     }
-   ]
+   ],
+   "recap": {
+    "setup": "Shiala was an asari commando who had served Matriarch Benezia, Saren's ally, and had been held captive by the Thorian on Feros. Once freed, she gave Shepard the Prothean Cipher and asked to make amends.",
+    "outcomes": {
+     "spared": "Shepard let Shiala live, and she stayed to help the colonists.",
+     "killed": "Shepard killed Shiala."
+    }
+   }
   },
   {
    "key": "rachni",
@@ -661,7 +732,14 @@
       "value": "killed"
      }
     }
-   ]
+   ],
+   "recap": {
+    "setup": "At the Peak 15 research station on Noveria, Shepard found the last Rachni Queen, an insectoid species wiped out centuries ago, held in a containment tank. Speaking through a dead scientist, she asked to be set free.",
+    "outcomes": {
+     "spared": "Shepard released the Rachni Queen.",
+     "killed": "Shepard killed the Rachni Queen, ending her species again."
+    }
+   }
   },
   {
    "key": "kirrahe",
@@ -688,7 +766,14 @@
      "label": "Died",
      "note": "Fell on Virmire"
     }
-   ]
+   ],
+   "recap": {
+    "setup": "On Virmire, salarian Captain Kirrahe led his STG team in a diversion against Saren's forces so that Shepard could plant the bomb. Whether Shepard knocked out the geth flyers (Saren's air support) along the way decided if his team made it out.",
+    "outcomes": {
+     "survived": "Kirrahe survived the assault on Virmire.",
+     "died": "Kirrahe died in the assault on Virmire."
+    }
+   }
   },
   {
    "key": "balak",
@@ -718,8 +803,8 @@
     },
     {
      "value": "left_to_die",
-     "label": "Hostages left to die",
-     "note": "Balak stopped, hostages lost"
+     "label": "Balak left to die",
+     "note": "Abandoned after the fight"
     },
     {
      "value": "alliance_custody",
@@ -731,7 +816,17 @@
      "label": "Not played",
      "note": "DLC skipped"
     }
-   ]
+   ],
+   "recap": {
+    "setup": "In Bring Down the Sky, the batarian extremist Balak seized the asteroid X57 and tried to drive it into the human colony of Terra Nova, holding Alliance engineers hostage. Shepard confronted him once the asteroid's engines were shut down.",
+    "outcomes": {
+     "released_hostages_saved": "Shepard let Balak escape to save the hostages.",
+     "balak_killed": "Shepard killed Balak.",
+     "left_to_die": "Shepard fought Balak and left him on the asteroid to die.",
+     "alliance_custody": "Shepard took Balak alive and handed him to the Alliance.",
+     "not_done": "Shepard never played Bring Down the Sky."
+    }
+   }
   },
   {
    "key": "darius",
@@ -763,7 +858,15 @@
      "label": "Killed",
      "note": "No deal"
     }
-   ]
+   ],
+   "recap": {
+    "setup": "Lord Darius was a self-styled warlord running a criminal operation on a frontier world. Admiral Hackett sent Shepard to deal with him.",
+    "outcomes": {
+     "not_done": "Shepard never dealt with Darius.",
+     "negotiated": "Shepard made a deal with Darius instead of fighting.",
+     "killed": "Shepard killed Darius."
+    }
+   }
   },
   {
    "key": "insanity",
@@ -795,7 +898,15 @@
      "label": "Victory",
      "note": "Mission done"
     }
-   ]
+   ],
+   "recap": {
+    "setup": "An unidentified distress signal sent Shepard to an Alliance facility on one of the uncharted worlds, where things had gone badly wrong.",
+    "outcomes": {
+     "not_done": "Shepard never answered the distress signal.",
+     "total_win": "Shepard resolved the situation with the best outcome.",
+     "win": "Shepard resolved the situation, though not with the best outcome."
+    }
+   }
   },
   {
    "key": "homecoming",
@@ -822,7 +933,14 @@
      "label": "Convinced the husband",
      "note": "He let it go"
     }
-   ]
+   ],
+   "recap": {
+    "setup": "On the Citadel, the husband of Nirali Bhatia, an Alliance soldier killed on Eden Prime, was trying to get her body back from the military so he could bury her.",
+    "outcomes": {
+     "got_body": "Shepard got Nirali's body released to her husband.",
+     "convinced_husband": "Shepard convinced her husband to let the Alliance keep her body."
+    }
+   }
   },
   {
    "key": "khalisah",
@@ -864,7 +982,16 @@
      "label": "Excused yourself",
      "note": "Politely declined"
     }
-   ]
+   ],
+   "recap": {
+    "setup": "Khalisah al-Jilani, a hostile reporter for Westerlund News, ambushed Shepard for an interview on the Citadel, hoping to make humanity's first Spectre look bad.",
+    "outcomes": {
+     "looked_good": "Shepard handled the interview well and came off looking good.",
+     "punched": "Shepard punched her.",
+     "refused": "Shepard refused to answer her questions.",
+     "excused": "Shepard excused themself and walked away."
+    }
+   }
   },
   {
    "key": "council",
@@ -900,7 +1027,14 @@
       "value": "abandoned"
      }
     }
-   ]
+   ],
+   "recap": {
+    "setup": "In the final battle at the Citadel, Saren's flagship Sovereign and the geth fleet attacked. The Council was trapped aboard the Destiny Ascension, and the Alliance fleet waited on Shepard's call: rescue the Council, or hold back and focus on Sovereign.",
+    "outcomes": {
+     "saved": "Shepard sent the Alliance fleet in to save the Council.",
+     "abandoned": "Shepard held the fleet back, and the Council died."
+    }
+   }
   },
   {
    "key": "councilor",
@@ -932,7 +1066,14 @@
      "label": "Udina",
      "note": "The diplomat"
     }
-   ]
+   ],
+   "recap": {
+    "setup": "After Sovereign fell, humanity was offered a seat on the Council, and Shepard was asked who should take it: Captain David Anderson, Shepard's mentor, or Ambassador Donnel Udina, the career diplomat.",
+    "outcomes": {
+     "anderson": "Shepard recommended Anderson.",
+     "udina": "Shepard recommended Udina."
+    }
+   }
   },
   {
    "key": "advanced",
