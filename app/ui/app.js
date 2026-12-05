@@ -298,10 +298,28 @@
         ...(e.ripples || []).map((r) => el('span', { class: 'ripple' }, `affects ${r}`))),
       el('h1', { class: 'entry-title', id: 'entry-title' }, e.title),
       why ? el('p', { class: 'why' }, why) : null,
+      renderRecap(e),
       renderControl(e),
     );
     renderAlerts();
     renderPrFigures();
+  }
+
+  // Mission recap: setup sentence plus an underlined outcome that follows the current pick.
+  // Hidden at spoiler level None, which shows labels only.
+  function renderRecap(e) {
+    const r = e.recap;
+    if (!r || spoilerLevel() < 1) return null;
+    const cur = getPath(S.profile, e.path);
+    let out = r.outcomes ? r.outcomes[String(cur)] : null;
+    if (out && S.profile.gender) {
+      out = out.replace(/\bthemself\b/g, S.profile.gender === 'male' ? 'himself' : 'herself');
+    }
+    return el('div', { class: 'recap' },
+      el('span', { class: 'recap-label' }, 'Mission recap'),
+      el('p', { class: 'recap-text' },
+        r.setup + ' ',
+        out ? el('u', { class: 'recap-outcome', 'aria-live': 'polite' }, out) : null));
   }
 
   function renderControl(e) {
@@ -316,7 +334,21 @@
     }
   }
 
-  function popText(p) { return `${Math.round(p.percent)}% of players`; }
+  function popText(p) {
+    if (p.no_data) return 'No published data';
+    if (p.combined) return `${Math.round(p.percent)}% combined`;
+    return `${Math.round(p.percent)}% of ${p.percent_of || 'players'}`;
+  }
+
+  function popTitle(p) {
+    if (p.no_data) return 'No source publishes a figure for this option.';
+    const one = (q) => {
+      const who = q.combined ? ` (${q.combined_label}, counted together)` : '';
+      return `${popText(q)}${who} · ${q.source_name}${q.source_date ? ', ' + q.source_date : ''}`;
+    };
+    const rest = (p.all || []).slice(1).map(one);
+    return [one(p), ...rest].join('\n') + (p.caveat ? `\n${p.caveat}` : '');
+  }
 
   function renderOptions(e) {
     const cur = getPath(S.profile, e.path);
@@ -325,10 +357,10 @@
     const grid = el('div', { class: 'options', role: 'group', 'aria-labelledby': 'entry-title' },
       ...opts.map((o) => {
         const sel = o.value === cur;
-        const p = o.popularity;
+        const p = o.popularity ? { ...o.popularity, all: o.popularity_all || [] } : null;
         return el('button', {
           type: 'button', class: 'opt' + (sel ? ' selected' : ''), 'aria-pressed': sel ? 'true' : 'false',
-          title: p ? `${popText(p)} · ${p.source_name}${p.source_date ? ', ' + p.source_date : ''}${p.caveat ? '. ' + p.caveat : ''}` : null,
+          title: p ? popTitle(p) : null,
           onclick: () => {
             if (o.value === getPath(S.profile, e.path)) return;
             setPath(S.profile, e.path, o.value);
@@ -339,7 +371,7 @@
         },
         el('span', { class: 'opt-label' }, o.label),
         showNotes && o.note ? el('span', { class: 'opt-note' }, o.note) : null,
-        p ? el('span', { class: 'pop-chip' }, popText(p)) : null);
+        p ? el('span', { class: 'pop-chip' + (p.no_data ? ' pop-none' : '') }, popText(p)) : null);
       }));
     return el('div', { style: 'display:flex;flex-direction:column;gap:12px' }, grid, renderPopDetails(opts));
   }
@@ -347,10 +379,11 @@
   function renderPopDetails(opts) {
     const bySource = new Map();
     for (const o of opts) {
-      const p = o.popularity;
-      if (!p) continue;
+      for (const p of (o.popularity_all && o.popularity_all.length ? o.popularity_all : [o.popularity])) {
+      if (!p || p.no_data) continue;
       const k = `${p.source_name}|${p.source_date}|${p.source_tier}|${p.base || ''}|${p.caveat || ''}`;
       if (!bySource.has(k)) bySource.set(k, p);
+      }
     }
     if (!bySource.size) return null;
     return el('div', { class: 'pop-details' },

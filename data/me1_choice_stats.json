@@ -1,479 +1,734 @@
 {
-  "schema_version": 1,
-  "generated": "2026-12-05",
-  "note": "Percentages are facts re-stated with attribution; no EA images or artwork included.",
-  "sources": {
-    "ea_jul21": {
-      "name": "BioWare/EA Mass Effect Legendary Edition player-choice infographic (@masseffect on X/Twitter)",
-      "url": "https://twitter.com/masseffect/status/1420036454042857472",
-      "mirror_urls": [
-        "https://www.gameinformer.com/2021/07/27/most-popular-choices-in-mass-effect-legendary-edition-revealed-last-chance-for-mass",
-        "https://gamesradar.com/mass-effect-legendary-edition-statistics-reveal-that-more-than-half-of-players-save-ashley-williams"
-      ],
-      "date": "2021-07-27",
-      "tier": "official",
-      "platform": "LE, all platforms (not broken down)"
-    },
-    "ea_n7_21": {
-      "name": "EA/BioWare 'Happy N7 Day 2021' post and infographic",
-      "url": "https://www.ea.com/en/games/mass-effect/mass-effect-legendary-edition/news/happy-n7-day-2021",
-      "mirror_urls": [
-        "https://www.pushsquare.com/news/2021/11/new-mass-effect-legendary-edition-stats-show-15percent-of-players-didnt-even-recruit-garrus",
-        "https://gamerant.com/mass-effect-players-surprising-choices-bioware/"
-      ],
-      "date": "2021-11-07",
-      "tier": "official",
-      "platform": "LE, all platforms (not broken down)"
-    },
-    "ea_me3_13": {
-      "name": "BioWare Mass Effect 3 infographic (original trilogy)",
-      "url": "https://www.pcgamer.com/au/mass-effect-3-infographic/",
-      "mirror_urls": [
-        "https://www.pushsquare.com/news/2013/03/how_many_people_played_paragon_in_mass_effect_3"
-      ],
-      "date": "2013-03-25",
-      "tier": "official",
-      "platform": "ME3 original release, all platforms (PS3 had no ME1 import)"
-    },
-    "steam_le": {
-      "name": "Steam global achievement stats, Mass Effect Legendary Edition (app 1328670)",
-      "url": "https://steamcommunity.com/stats/1328670/achievements",
-      "mirror_urls": [],
-      "date": "2026-11-26",
-      "tier": "achievement",
-      "platform": "Steam only; percent of all Steam owners, live and changing"
-    },
-    "reddit_16": {
-      "name": "r/masseffect first-playthrough decision survey (fan-run Google Form), as cited by Guinness World Records",
-      "url": "https://www.guinnessworldrecords.com/world-records/385257-most-popular-mass-effect-romance",
-      "mirror_urls": [
-        "https://docs.google.com/forms/d/1u6dvZTxEuoaNUcJubqw3P8nqXKMbWp6YQ5BcN0Vmf-k/viewanalytics"
-      ],
-      "date": "2016-03",
-      "tier": "community",
-      "platform": "Self-selected fans, original trilogy, n=5,730"
-    }
+ "schema_version": 1,
+ "generated": "2026-12-05",
+ "note": "Percentages are facts re-stated with attribution; no EA images or artwork included.",
+ "sources": {
+  "ea_jul21": {
+   "name": "BioWare/EA Mass Effect Legendary Edition player-choice infographic (@masseffect on X/Twitter)",
+   "url": "https://twitter.com/masseffect/status/1420036454042857472",
+   "mirror_urls": [
+    "https://www.gameinformer.com/2021/07/27/most-popular-choices-in-mass-effect-legendary-edition-revealed-last-chance-for-mass",
+    "https://gamesradar.com/mass-effect-legendary-edition-statistics-reveal-that-more-than-half-of-players-save-ashley-williams"
+   ],
+   "date": "2021-07-27",
+   "tier": "official",
+   "platform": "LE, all platforms (not broken down)"
   },
-  "flags": [
+  "ea_n7_21": {
+   "name": "EA/BioWare 'Happy N7 Day 2021' post and infographic",
+   "url": "https://www.ea.com/en/games/mass-effect/mass-effect-legendary-edition/news/happy-n7-day-2021",
+   "mirror_urls": [
+    "https://www.pushsquare.com/news/2021/11/new-mass-effect-legendary-edition-stats-show-15percent-of-players-didnt-even-recruit-garrus",
+    "https://gamerant.com/mass-effect-players-surprising-choices-bioware/"
+   ],
+   "date": "2021-11-07",
+   "tier": "official",
+   "platform": "LE, all platforms (not broken down)"
+  },
+  "ea_me3_13": {
+   "name": "BioWare Mass Effect 3 infographic (original trilogy)",
+   "url": "https://www.pcgamer.com/au/mass-effect-3-infographic/",
+   "mirror_urls": [
+    "https://www.pushsquare.com/news/2013/03/how_many_people_played_paragon_in_mass_effect_3"
+   ],
+   "date": "2013-03-25",
+   "tier": "official",
+   "platform": "ME3 original release, all platforms (PS3 had no ME1 import)"
+  },
+  "steam_le": {
+   "name": "Steam global achievement stats, Mass Effect Legendary Edition (app 1328670)",
+   "url": "https://steamcommunity.com/stats/1328670/achievements",
+   "mirror_urls": [],
+   "date": "2026-11-26",
+   "tier": "achievement",
+   "platform": "Steam only; percent of all Steam owners, live and changing"
+  },
+  "reddit_16": {
+   "name": "r/masseffect first-playthrough decision survey (fan-run Google Form), as cited by Guinness World Records",
+   "url": "https://www.guinnessworldrecords.com/world-records/385257-most-popular-mass-effect-romance",
+   "mirror_urls": [
+    "https://docs.google.com/forms/d/1u6dvZTxEuoaNUcJubqw3P8nqXKMbWp6YQ5BcN0Vmf-k/viewanalytics"
+   ],
+   "date": "2016-03",
+   "tier": "community",
+   "platform": "Self-selected fans, original trilogy, n=5,730"
+  },
+  "reddit_nov16": {
+   "name": "r/masseffect 2016 Demographics Survey results (data collection and analysis by u/raiskream)",
+   "url": "",
+   "mirror_urls": [],
+   "date": "2016-11",
+   "tier": "community",
+   "platform": "Self-selected r/masseffect subscribers, original trilogy, n=1,945 (last response 2016-11-21; results PDF dated 2017)",
+   "note": "Results PDF supplied by the project owner; no public URL recorded. Questions ask what players 'normally prefer' across playthroughs, not one ME1 playthrough."
+  }
+ },
+ "flags": [
+  {
+   "flag_key": "player.gender",
+   "label": "Shepard gender",
+   "me1_plot_ids": "4639",
+   "options": [
     {
-      "flag_key": "player.gender",
-      "label": "Shepard gender",
-      "me1_plot_ids": "4639",
-      "options": [
-        {
-          "value": "male",
-          "label": "Male Shepard",
-          "percent": 68,
-          "plot_id": ""
-        },
-        {
-          "value": "female",
-          "label": "Female Shepard",
-          "percent": 32,
-          "plot_id": "4639"
-        }
-      ],
-      "source_id": "ea_jul21",
-      "source_tier": "official",
-      "source_date": "2021-07-27",
-      "platform": "LE, all platforms (not broken down)",
-      "base": "All LE Shepards",
-      "confidence": "high",
-      "caveat": ""
+     "value": "male",
+     "label": "Male Shepard",
+     "percent": 68,
+     "plot_id": ""
     },
     {
-      "flag_key": "player.origin",
-      "label": "Pre-service history",
-      "me1_plot_ids": "1",
-      "options": [
-        {
-          "value": "spacer",
-          "label": "Spacer",
-          "percent": 27,
-          "plot_id": "1=1"
-        },
-        {
-          "value": "colonist",
-          "label": "Colonist",
-          "percent": 21,
-          "plot_id": "1=2"
-        },
-        {
-          "value": "earthborn",
-          "label": "Earthborn",
-          "percent": 52,
-          "plot_id": "1=3"
-        }
-      ],
-      "source_id": "ea_jul21",
-      "source_tier": "official",
-      "source_date": "2021-07-27",
-      "platform": "LE, all platforms (not broken down)",
-      "base": "All LE Shepards",
-      "confidence": "high",
-      "caveat": ""
-    },
-    {
-      "flag_key": "player.reputation",
-      "label": "Psychological profile",
-      "me1_plot_ids": "2",
-      "options": [
-        {
-          "value": "survivor",
-          "label": "Survivor",
-          "percent": 44,
-          "plot_id": "2=1"
-        },
-        {
-          "value": "war_hero",
-          "label": "War Hero",
-          "percent": 43,
-          "plot_id": "2=2"
-        },
-        {
-          "value": "ruthless",
-          "label": "Ruthless",
-          "percent": 13,
-          "plot_id": "2=3"
-        }
-      ],
-      "source_id": "ea_jul21",
-      "source_tier": "official",
-      "source_date": "2021-07-27",
-      "platform": "LE, all platforms (not broken down)",
-      "base": "All LE Shepards",
-      "confidence": "high",
-      "caveat": ""
-    },
-    {
-      "flag_key": "player.class",
-      "label": "Class",
-      "me1_plot_ids": "",
-      "options": [
-        {
-          "value": "soldier",
-          "label": "Soldier",
-          "percent": 40,
-          "plot_id": ""
-        },
-        {
-          "value": "vanguard",
-          "label": "Vanguard",
-          "percent": 21,
-          "plot_id": ""
-        },
-        {
-          "value": "infiltrator",
-          "label": "Infiltrator",
-          "percent": 15,
-          "plot_id": ""
-        },
-        {
-          "value": "adept",
-          "label": "Adept",
-          "percent": 11,
-          "plot_id": ""
-        },
-        {
-          "value": "sentinel",
-          "label": "Sentinel",
-          "percent": 8,
-          "plot_id": ""
-        },
-        {
-          "value": "engineer",
-          "label": "Engineer",
-          "percent": 5,
-          "plot_id": ""
-        }
-      ],
-      "source_id": "ea_jul21",
-      "source_tier": "official",
-      "source_date": "2021-07-27",
-      "platform": "LE, all platforms (not broken down)",
-      "base": "All LE Shepards",
-      "confidence": "high",
-      "caveat": "Adds to 100. Likely counts class at creation; LE lets a new Shepard start in ME2/ME3 too, so not strictly ME1-only."
-    },
-    {
-      "flag_key": "player.default_name",
-      "label": "Kept default name (John/Jane)",
-      "me1_plot_ids": "",
-      "options": [
-        {
-          "value": "default",
-          "label": "Kept John/Jane",
-          "percent": 23,
-          "plot_id": ""
-        },
-        {
-          "value": "custom",
-          "label": "Custom first name",
-          "percent": 77,
-          "plot_id": ""
-        }
-      ],
-      "source_id": "ea_n7_21",
-      "source_tier": "official",
-      "source_date": "2021-11-07",
-      "platform": "LE, all platforms (not broken down)",
-      "base": "All LE Shepards",
-      "confidence": "high",
-      "caveat": "Complement (77%) is derived, not published."
-    },
-    {
-      "flag_key": "virmire.survivor",
-      "label": "Virmire survivor",
-      "me1_plot_ids": "3827,3828",
-      "options": [
-        {
-          "value": "ashley",
-          "label": "Ashley survives",
-          "percent": 60,
-          "plot_id": "3827"
-        },
-        {
-          "value": "kaidan",
-          "label": "Kaidan survives",
-          "percent": 40,
-          "plot_id": "3828"
-        }
-      ],
-      "source_id": "ea_jul21",
-      "source_tier": "official",
-      "source_date": "2021-07-27",
-      "platform": "LE, all platforms (not broken down)",
-      "base": "Players who finished Virmire",
-      "confidence": "high",
-      "caveat": "Same 60/40 repeated in the N7 Day 2021 post."
-    },
-    {
-      "flag_key": "virmire.wrex",
-      "label": "Wrex on Virmire",
-      "me1_plot_ids": "3021",
-      "options": [
-        {
-          "value": "alive",
-          "label": "Wrex survives",
-          "percent": 94,
-          "plot_id": ""
-        },
-        {
-          "value": "dead",
-          "label": "Wrex dies",
-          "percent": 6,
-          "plot_id": "3021"
-        }
-      ],
-      "source_id": "ea_jul21",
-      "source_tier": "official",
-      "source_date": "2021-07-27",
-      "platform": "LE, all platforms (not broken down)",
-      "base": "Players who reached the Virmire standoff (implied)",
-      "confidence": "medium",
-      "caveat": "Published as '6% killed/left Wrex'. Does not split Shepard vs Ashley kills (3029/3028/5543) and does not cover players who never recruited Wrex."
-    },
-    {
-      "flag_key": "noveria.rachni_queen",
-      "label": "Rachni Queen",
-      "me1_plot_ids": "2587,2588",
-      "options": [
-        {
-          "value": "released",
-          "label": "Released",
-          "percent": 93,
-          "plot_id": "2587"
-        },
-        {
-          "value": "killed",
-          "label": "Killed",
-          "percent": 7,
-          "plot_id": "2588"
-        }
-      ],
-      "source_id": "ea_jul21",
-      "source_tier": "official",
-      "source_date": "2021-07-27",
-      "platform": "LE, all platforms (not broken down)",
-      "base": "Players who finished Noveria",
-      "confidence": "high",
-      "caveat": "ME3 follow-up: 67% of the 7% killed the Reaper-bred queen; ripple badge material."
-    },
-    {
-      "flag_key": "end.council_fate",
-      "label": "Council fate",
-      "me1_plot_ids": "3001,3002",
-      "options": [
-        {
-          "value": "saved",
-          "label": "Saved the Council",
-          "percent": 69,
-          "plot_id": "3001"
-        },
-        {
-          "value": "abandoned",
-          "label": "Let the Council die",
-          "percent": 31,
-          "plot_id": "3002"
-        }
-      ],
-      "source_id": "ea_n7_21",
-      "source_tier": "official",
-      "source_date": "2021-11-07",
-      "platform": "LE, all platforms (not broken down)",
-      "base": "Players who finished ME1",
-      "confidence": "high",
-      "caveat": ""
-    },
-    {
-      "flag_key": "end.new_council_makeup",
-      "label": "New Council makeup (if Council died)",
-      "me1_plot_ids": "",
-      "options": [
-        {
-          "value": "mixed",
-          "label": "Other races keep a voice",
-          "percent": 59,
-          "plot_id": ""
-        },
-        {
-          "value": "human_led",
-          "label": "Humanity leads (human-only)",
-          "percent": 41,
-          "plot_id": ""
-        }
-      ],
-      "source_id": "ea_n7_21",
-      "source_tier": "official",
-      "source_date": "2021-11-07",
-      "platform": "LE, all platforms (not broken down)",
-      "base": "The 31% who let the Council die",
-      "confidence": "low",
-      "caveat": "59% comes from a secondary write-up (Game Rant); Kotaku only says 'almost half' went all-human. 41% is derived. Verify against the infographic image before shipping."
-    },
-    {
-      "flag_key": "end.human_councilor",
-      "label": "Human councilor",
-      "me1_plot_ids": "5434,5435",
-      "options": [
-        {
-          "value": "anderson",
-          "label": "Anderson",
-          "percent": 85,
-          "plot_id": "5435"
-        },
-        {
-          "value": "udina_or_none",
-          "label": "Udina or no choice",
-          "percent": 15,
-          "plot_id": ""
-        }
-      ],
-      "source_id": "ea_n7_21",
-      "source_tier": "official",
-      "source_date": "2021-11-07",
-      "platform": "LE, all platforms (not broken down)",
-      "base": "Players who finished ME1",
-      "confidence": "medium",
-      "caveat": "Only Anderson's 85% is published. EA says 'no choice' came second and Udina 'a distant third', so Udina is under 7.5%. Do not show a single Udina number."
-    },
-    {
-      "flag_key": "crew.garrus_recruited",
-      "label": "Recruited Garrus",
-      "me1_plot_ids": "3941",
-      "options": [
-        {
-          "value": "yes",
-          "label": "Recruited",
-          "percent": 85,
-          "plot_id": ""
-        },
-        {
-          "value": "no",
-          "label": "Never recruited",
-          "percent": 15,
-          "plot_id": ""
-        }
-      ],
-      "source_id": "ea_n7_21",
-      "source_tier": "official",
-      "source_date": "2021-11-07",
-      "platform": "LE, all platforms (not broken down)",
-      "base": "All ME1 players",
-      "confidence": "high",
-      "caveat": "Optional squadmate; only relevant if the template lets users drop optional recruits."
-    },
-    {
-      "flag_key": "citadel.fourth_estate",
-      "label": "Punched the reporter",
-      "me1_plot_ids": "4768",
-      "options": [
-        {
-          "value": "punched",
-          "label": "Punched her",
-          "percent": 68,
-          "plot_id": "4768"
-        },
-        {
-          "value": "other",
-          "label": "Didn't",
-          "percent": 32,
-          "plot_id": ""
-        }
-      ],
-      "source_id": "ea_jul21",
-      "source_tier": "official",
-      "source_date": "2021-07-27",
-      "platform": "LE, all platforms (not broken down)",
-      "base": "Unclear",
-      "confidence": "low",
-      "caveat": "Infographic doesn't say which game; you can punch al-Jilani in ME1, ME2 and ME3. Show with a 'trilogy-wide' tag or skip."
-    },
-    {
-      "flag_key": "romance.me1",
-      "label": "ME1 romance",
-      "me1_plot_ids": "4169,4281,3960",
-      "options": [
-        {
-          "value": "liara",
-          "label": "Liara",
-          "percent": 49.1,
-          "plot_id": "4169"
-        },
-        {
-          "value": "other",
-          "label": "Ashley, Kaidan or none",
-          "percent": 50.9,
-          "plot_id": ""
-        }
-      ],
-      "source_id": "reddit_16",
-      "source_tier": "community",
-      "source_date": "2016-03",
-      "platform": "Self-selected fans, original trilogy, n=5,730",
-      "base": "Self-selected survey respondents, first playthrough",
-      "confidence": "low",
-      "caveat": "Fan survey, not telemetry. Guinness only reports Liara's share. BioWare never published an ME1 romance split."
-    },
-    {
-      "flag_key": "player.paragon_renegade",
-      "label": "Paragon/Renegade",
-      "me1_plot_ids": "47,46",
-      "options": [
-        {
-          "value": "principled_75",
-          "label": "Hit 75% Paragon OR Renegade (Principled)",
-          "percent": 34.5,
-          "plot_id": ""
-        }
-      ],
-      "source_id": "steam_le",
-      "source_tier": "achievement",
-      "source_date": "2026-11-26",
-      "platform": "Steam only; percent of all Steam owners, live and changing",
-      "base": "All Steam owners of LE, including people who never finished ME1",
-      "confidence": "low",
-      "caveat": "Achievement doesn't say which side. Only 38.4% of Steam owners finished ME1, so roughly 90% of finishers maxed one bar. ME3 2013 infographic: ~65% preferred Paragon outcomes (ME3, not ME1). No official ME1 P/R split exists."
+     "value": "female",
+     "label": "Female Shepard",
+     "percent": 32,
+     "plot_id": "4639"
     }
-  ]
+   ],
+   "source_id": "ea_jul21",
+   "source_tier": "official",
+   "source_date": "2021-07-27",
+   "platform": "LE, all platforms (not broken down)",
+   "base": "All LE Shepards",
+   "confidence": "high",
+   "caveat": ""
+  },
+  {
+   "flag_key": "player.origin",
+   "label": "Pre-service history",
+   "me1_plot_ids": "1",
+   "options": [
+    {
+     "value": "spacer",
+     "label": "Spacer",
+     "percent": 27,
+     "plot_id": "1=1"
+    },
+    {
+     "value": "colonist",
+     "label": "Colonist",
+     "percent": 21,
+     "plot_id": "1=2"
+    },
+    {
+     "value": "earthborn",
+     "label": "Earthborn",
+     "percent": 52,
+     "plot_id": "1=3"
+    }
+   ],
+   "source_id": "ea_jul21",
+   "source_tier": "official",
+   "source_date": "2021-07-27",
+   "platform": "LE, all platforms (not broken down)",
+   "base": "All LE Shepards",
+   "confidence": "high",
+   "caveat": ""
+  },
+  {
+   "flag_key": "player.reputation",
+   "label": "Psychological profile",
+   "me1_plot_ids": "2",
+   "options": [
+    {
+     "value": "survivor",
+     "label": "Survivor",
+     "percent": 44,
+     "plot_id": "2=1"
+    },
+    {
+     "value": "war_hero",
+     "label": "War Hero",
+     "percent": 43,
+     "plot_id": "2=2"
+    },
+    {
+     "value": "ruthless",
+     "label": "Ruthless",
+     "percent": 13,
+     "plot_id": "2=3"
+    }
+   ],
+   "source_id": "ea_jul21",
+   "source_tier": "official",
+   "source_date": "2021-07-27",
+   "platform": "LE, all platforms (not broken down)",
+   "base": "All LE Shepards",
+   "confidence": "high",
+   "caveat": ""
+  },
+  {
+   "flag_key": "player.class",
+   "label": "Class",
+   "me1_plot_ids": "",
+   "options": [
+    {
+     "value": "soldier",
+     "label": "Soldier",
+     "percent": 40,
+     "plot_id": ""
+    },
+    {
+     "value": "vanguard",
+     "label": "Vanguard",
+     "percent": 21,
+     "plot_id": ""
+    },
+    {
+     "value": "infiltrator",
+     "label": "Infiltrator",
+     "percent": 15,
+     "plot_id": ""
+    },
+    {
+     "value": "adept",
+     "label": "Adept",
+     "percent": 11,
+     "plot_id": ""
+    },
+    {
+     "value": "sentinel",
+     "label": "Sentinel",
+     "percent": 8,
+     "plot_id": ""
+    },
+    {
+     "value": "engineer",
+     "label": "Engineer",
+     "percent": 5,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "ea_jul21",
+   "source_tier": "official",
+   "source_date": "2021-07-27",
+   "platform": "LE, all platforms (not broken down)",
+   "base": "All LE Shepards",
+   "confidence": "high",
+   "caveat": "Adds to 100. Likely counts class at creation; LE lets a new Shepard start in ME2/ME3 too, so not strictly ME1-only."
+  },
+  {
+   "flag_key": "player.default_name",
+   "label": "Kept default name (John/Jane)",
+   "me1_plot_ids": "",
+   "options": [
+    {
+     "value": "default",
+     "label": "Kept John/Jane",
+     "percent": 23,
+     "plot_id": ""
+    },
+    {
+     "value": "custom",
+     "label": "Custom first name",
+     "percent": 77,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "ea_n7_21",
+   "source_tier": "official",
+   "source_date": "2021-11-07",
+   "platform": "LE, all platforms (not broken down)",
+   "base": "All LE Shepards",
+   "confidence": "high",
+   "caveat": "Complement (77%) is derived, not published."
+  },
+  {
+   "flag_key": "virmire.survivor",
+   "label": "Virmire survivor",
+   "me1_plot_ids": "3827,3828",
+   "options": [
+    {
+     "value": "ashley",
+     "label": "Ashley survives",
+     "percent": 60,
+     "plot_id": "3827"
+    },
+    {
+     "value": "kaidan",
+     "label": "Kaidan survives",
+     "percent": 40,
+     "plot_id": "3828"
+    }
+   ],
+   "source_id": "ea_jul21",
+   "source_tier": "official",
+   "source_date": "2021-07-27",
+   "platform": "LE, all platforms (not broken down)",
+   "base": "Players who finished Virmire",
+   "confidence": "high",
+   "caveat": "Same 60/40 repeated in the N7 Day 2021 post."
+  },
+  {
+   "flag_key": "virmire.wrex",
+   "label": "Wrex on Virmire",
+   "me1_plot_ids": "3021",
+   "options": [
+    {
+     "value": "alive",
+     "label": "Wrex survives",
+     "percent": 94,
+     "plot_id": ""
+    },
+    {
+     "value": "dead",
+     "label": "Wrex dies",
+     "percent": 6,
+     "plot_id": "3021"
+    }
+   ],
+   "source_id": "ea_jul21",
+   "source_tier": "official",
+   "source_date": "2021-07-27",
+   "platform": "LE, all platforms (not broken down)",
+   "base": "Players who reached the Virmire standoff (implied)",
+   "confidence": "medium",
+   "caveat": "Published as '6% killed/left Wrex'. Does not split Shepard vs Ashley kills (3029/3028/5543) and does not cover players who never recruited Wrex."
+  },
+  {
+   "flag_key": "noveria.rachni_queen",
+   "label": "Rachni Queen",
+   "me1_plot_ids": "2587,2588",
+   "options": [
+    {
+     "value": "released",
+     "label": "Released",
+     "percent": 93,
+     "plot_id": "2587"
+    },
+    {
+     "value": "killed",
+     "label": "Killed",
+     "percent": 7,
+     "plot_id": "2588"
+    }
+   ],
+   "source_id": "ea_jul21",
+   "source_tier": "official",
+   "source_date": "2021-07-27",
+   "platform": "LE, all platforms (not broken down)",
+   "base": "Players who finished Noveria",
+   "confidence": "high",
+   "caveat": "ME3 follow-up: 67% of the 7% killed the Reaper-bred queen; ripple badge material."
+  },
+  {
+   "flag_key": "end.council_fate",
+   "label": "Council fate",
+   "me1_plot_ids": "3001,3002",
+   "options": [
+    {
+     "value": "saved",
+     "label": "Saved the Council",
+     "percent": 69,
+     "plot_id": "3001"
+    },
+    {
+     "value": "abandoned",
+     "label": "Let the Council die",
+     "percent": 31,
+     "plot_id": "3002"
+    }
+   ],
+   "source_id": "ea_n7_21",
+   "source_tier": "official",
+   "source_date": "2021-11-07",
+   "platform": "LE, all platforms (not broken down)",
+   "base": "Players who finished ME1",
+   "confidence": "high",
+   "caveat": ""
+  },
+  {
+   "flag_key": "end.new_council_makeup",
+   "label": "New Council makeup (if Council died)",
+   "me1_plot_ids": "",
+   "options": [
+    {
+     "value": "mixed",
+     "label": "Other races keep a voice",
+     "percent": 59,
+     "plot_id": ""
+    },
+    {
+     "value": "human_led",
+     "label": "Humanity leads (human-only)",
+     "percent": 41,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "ea_n7_21",
+   "source_tier": "official",
+   "source_date": "2021-11-07",
+   "platform": "LE, all platforms (not broken down)",
+   "base": "The 31% who let the Council die",
+   "confidence": "low",
+   "caveat": "59% comes from a secondary write-up (Game Rant); Kotaku only says 'almost half' went all-human. 41% is derived. Verify against the infographic image before shipping."
+  },
+  {
+   "flag_key": "end.human_councilor",
+   "label": "Human councilor",
+   "me1_plot_ids": "5434,5435",
+   "options": [
+    {
+     "value": "anderson",
+     "label": "Anderson",
+     "percent": 85,
+     "plot_id": "5435"
+    },
+    {
+     "value": "udina_or_none",
+     "label": "Udina or no choice",
+     "percent": 15,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "ea_n7_21",
+   "source_tier": "official",
+   "source_date": "2021-11-07",
+   "platform": "LE, all platforms (not broken down)",
+   "base": "Players who finished ME1",
+   "confidence": "medium",
+   "caveat": "Only Anderson's 85% is published. EA says 'no choice' came second and Udina 'a distant third', so Udina is under 7.5%. Do not show a single Udina number."
+  },
+  {
+   "flag_key": "crew.garrus_recruited",
+   "label": "Recruited Garrus",
+   "me1_plot_ids": "3941",
+   "options": [
+    {
+     "value": "yes",
+     "label": "Recruited",
+     "percent": 85,
+     "plot_id": ""
+    },
+    {
+     "value": "no",
+     "label": "Never recruited",
+     "percent": 15,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "ea_n7_21",
+   "source_tier": "official",
+   "source_date": "2021-11-07",
+   "platform": "LE, all platforms (not broken down)",
+   "base": "All ME1 players",
+   "confidence": "high",
+   "caveat": "Optional squadmate; only relevant if the template lets users drop optional recruits."
+  },
+  {
+   "flag_key": "citadel.fourth_estate",
+   "label": "Punched the reporter",
+   "me1_plot_ids": "4768",
+   "options": [
+    {
+     "value": "punched",
+     "label": "Punched her",
+     "percent": 68,
+     "plot_id": "4768"
+    },
+    {
+     "value": "other",
+     "label": "Didn't",
+     "percent": 32,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "ea_jul21",
+   "source_tier": "official",
+   "source_date": "2021-07-27",
+   "platform": "LE, all platforms (not broken down)",
+   "base": "Unclear",
+   "confidence": "low",
+   "caveat": "Infographic doesn't say which game; you can punch al-Jilani in ME1, ME2 and ME3. Show with a 'trilogy-wide' tag or skip."
+  },
+  {
+   "flag_key": "romance.me1",
+   "label": "ME1 romance",
+   "me1_plot_ids": "4169,4281,3960",
+   "options": [
+    {
+     "value": "liara",
+     "label": "Liara",
+     "percent": 49.1,
+     "plot_id": "4169"
+    },
+    {
+     "value": "other",
+     "label": "Ashley, Kaidan or none",
+     "percent": 50.9,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "reddit_16",
+   "source_tier": "community",
+   "source_date": "2016-03",
+   "platform": "Self-selected fans, original trilogy, n=5,730",
+   "base": "Self-selected survey respondents, first playthrough",
+   "confidence": "low",
+   "caveat": "Fan survey, not telemetry. Only Liara's share is published (Guinness World Records); the survey's per-option results are no longer viewable. Ashley, Kaidan and no romance are only known as a combined 50.9%. BioWare/EA have never published an ME1 romance split (checked 2026-12-05)."
+  },
+  {
+   "flag_key": "player.paragon_renegade",
+   "label": "Paragon/Renegade",
+   "me1_plot_ids": "47,46",
+   "options": [
+    {
+     "value": "principled_75",
+     "label": "Hit 75% Paragon OR Renegade (Principled)",
+     "percent": 34.5,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "steam_le",
+   "source_tier": "achievement",
+   "source_date": "2026-11-26",
+   "platform": "Steam only; percent of all Steam owners, live and changing",
+   "base": "All Steam owners of LE, including people who never finished ME1",
+   "confidence": "low",
+   "caveat": "Achievement doesn't say which side. Only 38.4% of Steam owners finished ME1, so roughly 90% of finishers maxed one bar. ME3 2013 infographic: ~65% preferred Paragon outcomes (ME3, not ME1). No official ME1 P/R split exists."
+  },
+  {
+   "flag_key": "player.gender.pref",
+   "label": "Shepard gender (preferred)",
+   "me1_plot_ids": "4639",
+   "options": [
+    {
+     "value": "male",
+     "label": "Male Shepard (usually)",
+     "percent": 54.7,
+     "count": 1063,
+     "plot_id": ""
+    },
+    {
+     "value": "female",
+     "label": "Female Shepard (usually)",
+     "percent": 39.1,
+     "count": 760,
+     "plot_id": ""
+    },
+    {
+     "value": "no_preference",
+     "label": "No preference",
+     "percent": 6.2,
+     "count": 120,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "reddit_nov16",
+   "source_tier": "community",
+   "source_date": "2016-11",
+   "platform": "Self-selected r/masseffect subscribers, original trilogy, n=1,945 (last response 2016-11-21; results PDF dated 2017)",
+   "base": "r/masseffect subscribers' usual preference across playthroughs (n=1,943 answering)",
+   "confidence": "low",
+   "caveat": "Fan survey of preferences, not game telemetry. Answers describe what players normally pick, not one playthrough. Male = 'never played female' 493 + 'played both' 570; female = 267 + 493."
+  },
+  {
+   "flag_key": "player.class.pref",
+   "label": "Class (preferred)",
+   "me1_plot_ids": "",
+   "options": [
+    {
+     "value": "soldier",
+     "label": "Soldier",
+     "percent": 22.7,
+     "count": 441,
+     "plot_id": ""
+    },
+    {
+     "value": "adept",
+     "label": "Adept",
+     "percent": 15.5,
+     "count": 301,
+     "plot_id": ""
+    },
+    {
+     "value": "engineer",
+     "label": "Engineer",
+     "percent": 6.2,
+     "count": 120,
+     "plot_id": ""
+    },
+    {
+     "value": "vanguard",
+     "label": "Vanguard",
+     "percent": 27.3,
+     "count": 531,
+     "plot_id": ""
+    },
+    {
+     "value": "infiltrator",
+     "label": "Infiltrator",
+     "percent": 20.5,
+     "count": 399,
+     "plot_id": ""
+    },
+    {
+     "value": "sentinel",
+     "label": "Sentinel",
+     "percent": 7.8,
+     "count": 151,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "reddit_nov16",
+   "source_tier": "community",
+   "source_date": "2016-11",
+   "platform": "Self-selected r/masseffect subscribers, original trilogy, n=1,945 (last response 2016-11-21; results PDF dated 2017)",
+   "base": "r/masseffect subscribers' usual preference across playthroughs (n=1,943 answering)",
+   "confidence": "low",
+   "caveat": "Fan survey of preferences, not game telemetry. Answers describe what players normally pick, not one playthrough."
+  },
+  {
+   "flag_key": "player.origin.pref",
+   "label": "Pre-service history (preferred)",
+   "me1_plot_ids": "1",
+   "options": [
+    {
+     "value": "spacer",
+     "label": "Spacer",
+     "percent": 41.7,
+     "count": 810,
+     "plot_id": ""
+    },
+    {
+     "value": "colonist",
+     "label": "Colonist",
+     "percent": 22.2,
+     "count": 431,
+     "plot_id": ""
+    },
+    {
+     "value": "earthborn",
+     "label": "Earthborn",
+     "percent": 36.1,
+     "count": 702,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "reddit_nov16",
+   "source_tier": "community",
+   "source_date": "2016-11",
+   "platform": "Self-selected r/masseffect subscribers, original trilogy, n=1,945 (last response 2016-11-21; results PDF dated 2017)",
+   "base": "r/masseffect subscribers' usual preference across playthroughs (n=1,943 answering)",
+   "confidence": "low",
+   "caveat": "Fan survey of preferences, not game telemetry. Answers describe what players normally pick, not one playthrough."
+  },
+  {
+   "flag_key": "player.reputation.pref",
+   "label": "Psychological profile (preferred)",
+   "me1_plot_ids": "2",
+   "options": [
+    {
+     "value": "survivor",
+     "label": "Sole Survivor",
+     "percent": 45.9,
+     "count": 892,
+     "plot_id": ""
+    },
+    {
+     "value": "war_hero",
+     "label": "War Hero",
+     "percent": 45.1,
+     "count": 876,
+     "plot_id": ""
+    },
+    {
+     "value": "ruthless",
+     "label": "Ruthless",
+     "percent": 9.0,
+     "count": 175,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "reddit_nov16",
+   "source_tier": "community",
+   "source_date": "2016-11",
+   "platform": "Self-selected r/masseffect subscribers, original trilogy, n=1,945 (last response 2016-11-21; results PDF dated 2017)",
+   "base": "r/masseffect subscribers' usual preference across playthroughs (n=1,943 answering)",
+   "confidence": "low",
+   "caveat": "Fan survey of preferences, not game telemetry. Answers describe what players normally pick, not one playthrough."
+  },
+  {
+   "flag_key": "player.morality.pref",
+   "label": "Morality (preferred)",
+   "me1_plot_ids": "47,46",
+   "options": [
+    {
+     "value": "paragon",
+     "label": "Paragon",
+     "percent": 57.0,
+     "count": 1165,
+     "plot_id": ""
+    },
+    {
+     "value": "renegade",
+     "label": "Renegade",
+     "percent": 4.7,
+     "count": 96,
+     "plot_id": ""
+    },
+    {
+     "value": "paragade",
+     "label": "Mix of both",
+     "percent": 19.1,
+     "count": 391,
+     "plot_id": ""
+    },
+    {
+     "value": "varies",
+     "label": "Varies",
+     "percent": 19.1,
+     "count": 391,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "reddit_nov16",
+   "source_tier": "community",
+   "source_date": "2016-11",
+   "platform": "Self-selected r/masseffect subscribers, original trilogy, n=1,945 (last response 2016-11-21; results PDF dated 2017)",
+   "base": "Same respondents; the chart's counts sum to 2,043",
+   "confidence": "low",
+   "caveat": "Fan survey of preferences, not game telemetry. Answers describe what players normally pick, not one playthrough. Counts sum to 2,043, more than the 1,945 responses; percentages are of that sum."
+  },
+  {
+   "flag_key": "romance.me1.pref",
+   "label": "ME1 love interest (preferred)",
+   "me1_plot_ids": "4169,4281,3960",
+   "options": [
+    {
+     "value": "liara",
+     "label": "Liara",
+     "percent": 67.2,
+     "count": 1126,
+     "plot_id": ""
+    },
+    {
+     "value": "ashley",
+     "label": "Ashley",
+     "percent": 19.5,
+     "count": 327,
+     "plot_id": ""
+    },
+    {
+     "value": "kaidan",
+     "label": "Kaidan",
+     "percent": 10.4,
+     "count": 174,
+     "plot_id": ""
+    },
+    {
+     "value": "none",
+     "label": "No romance",
+     "percent": 2.9,
+     "count": 49,
+     "plot_id": ""
+    }
+   ],
+   "source_id": "reddit_nov16",
+   "source_tier": "community",
+   "source_date": "2016-11",
+   "platform": "Self-selected r/masseffect subscribers, original trilogy, n=1,945 (last response 2016-11-21; results PDF dated 2017)",
+   "base": "Share of ME1-possible picks in a trilogy-wide 'which love interests do you normally pursue' question (multi-select, 1,676 picks)",
+   "confidence": "low",
+   "caveat": "Derived: the survey counts all trilogy love interests. Only ME1-possible picks are kept here: Liara (hetero 670 + homo 456), Ashley 327, Kaidan (hetero) 174 and 'none' 49. Kaidan (homo, 107) is excluded because that romance only exists in ME3. Respondents could pick up to 3, so this is a share of picks, not of players.",
+   "percent_of": "picks"
+  }
+ ]
 }
