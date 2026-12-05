@@ -4,8 +4,9 @@
 
 use ed25519_dalek::{Signature, Signer, SigningKey, Verifier, VerifyingKey};
 
-/// Public half of the release signing key (hex).
-pub const UPDATE_PUBLIC_KEY: &str = "64baee58bf321e739e438371f26476594a128a4417993ec8b81687da020f1e0f";
+/// Public half of the release signing key (hex). OpenSSH form:
+/// ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFc/fPMt83s84K2JyKFVT8tfuChRR/eWX4VJZpjmxnh9 n7-update-signing
+pub const UPDATE_PUBLIC_KEY: &str = "573f7cf32df37b3ce0ad89c8a1554fcb5fb8285147f7965f85496698e6c6787d";
 
 fn unhex(s: &str) -> Option<Vec<u8>> {
     let s = s.trim();
