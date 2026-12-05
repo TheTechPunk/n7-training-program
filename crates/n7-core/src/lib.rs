@@ -1,6 +1,18 @@
 //! N7 Training Program core: builds synthetic Mass Effect 1 end-game character exports.
 
+pub mod api;
+pub mod catalog;
+pub mod dossier;
+pub mod estimate;
 pub mod format;
+pub mod install;
+pub mod model;
+pub mod profile;
+pub mod rules;
+pub mod template;
+pub mod validate;
+
+pub use profile::Profile;
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {

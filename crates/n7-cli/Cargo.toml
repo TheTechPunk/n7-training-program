@@ -1,0 +1,15 @@
+[package]
+name = "n7-cli"
+description = "Command-line front end for N7 Training Program"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "n7"
+path = "src/main.rs"
+
+[dependencies]
+n7-core = { path = "../n7-core" }
+serde_json.workspace = true
+serde.workspace = true

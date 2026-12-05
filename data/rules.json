@@ -1,0 +1,662 @@
+{
+ "_note": "Keep-style conflict rules. when = all conditions (AND); {any:[...]} = OR. Condition ops: eq, ne, in, not_in, lt, gt, len_gt. Fields are Profile::field names (minor.<key> falls back to the carry-over's default). severity block = export blocked until fixed, warn = shown only, autofix = applied silently before build and listed. Mutually exclusive carry-overs (exclusive_with in minor_carryovers.json) become generated block rules named exclusive.<a>.<b>. _test_trigger is a profile patch the unit tests use to fire the rule.",
+ "rules": [
+  {
+   "id": "romance_ashley_gender",
+   "severity": "block",
+   "when": [
+    {
+     "field": "romance",
+     "eq": "ashley"
+    },
+    {
+     "field": "gender",
+     "ne": "male"
+    }
+   ],
+   "entries": [
+    "romance",
+    "gender"
+   ],
+   "message": "Ashley only romances a male Shepard. Switch gender or pick another romance.",
+   "fixes": [
+    {
+     "label": "Switch to male Shepard",
+     "set": {
+      "gender": "male"
+     }
+    },
+    {
+     "label": "No romance",
+     "set": {
+      "romance": "none"
+     }
+    }
+   ],
+   "_test_trigger": {
+    "romance": "ashley",
+    "gender": "female",
+    "virmire_survivor": "ashley"
+   }
+  },
+  {
+   "id": "romance_kaidan_gender",
+   "severity": "block",
+   "when": [
+    {
+     "field": "romance",
+     "eq": "kaidan"
+    },
+    {
+     "field": "gender",
+     "ne": "female"
+    }
+   ],
+   "entries": [
+    "romance",
+    "gender"
+   ],
+   "message": "Kaidan only romances a female Shepard. Switch gender or pick another romance.",
+   "fixes": [
+    {
+     "label": "Switch to female Shepard",
+     "set": {
+      "gender": "female"
+     }
+    },
+    {
+     "label": "No romance",
+     "set": {
+      "romance": "none"
+     }
+    }
+   ],
+   "_test_trigger": {
+    "romance": "kaidan",
+    "gender": "male",
+    "virmire_survivor": "kaidan"
+   }
+  },
+  {
+   "id": "romance_ashley_survivor",
+   "severity": "block",
+   "when": [
+    {
+     "field": "romance",
+     "eq": "ashley"
+    },
+    {
+     "field": "virmire_survivor",
+     "ne": "ashley"
+    }
+   ],
+   "entries": [
+    "romance",
+    "virmire_survivor"
+   ],
+   "message": "Your romance partner is the one lost on Virmire, so the romance cannot carry over.",
+   "fixes": [
+    {
+     "label": "Ashley survives Virmire",
+     "set": {
+      "virmire_survivor": "ashley"
+     }
+    },
+    {
+     "label": "No romance",
+     "set": {
+      "romance": "none"
+     }
+    }
+   ],
+   "_test_trigger": {
+    "romance": "ashley",
+    "gender": "male",
+    "virmire_survivor": "kaidan"
+   }
+  },
+  {
+   "id": "romance_kaidan_survivor",
+   "severity": "block",
+   "when": [
+    {
+     "field": "romance",
+     "eq": "kaidan"
+    },
+    {
+     "field": "virmire_survivor",
+     "ne": "kaidan"
+    }
+   ],
+   "entries": [
+    "romance",
+    "virmire_survivor"
+   ],
+   "message": "Your romance partner is the one lost on Virmire, so the romance cannot carry over.",
+   "fixes": [
+    {
+     "label": "Kaidan survives Virmire",
+     "set": {
+      "virmire_survivor": "kaidan"
+     }
+    },
+    {
+     "label": "No romance",
+     "set": {
+      "romance": "none"
+     }
+    }
+   ],
+   "_test_trigger": {
+    "romance": "kaidan",
+    "gender": "female",
+    "virmire_survivor": "ashley"
+   }
+  },
+  {
+   "id": "garrus_outlook_unrecruited",
+   "severity": "autofix",
+   "when": [
+    {
+     "field": "garrus_recruited",
+     "eq": false
+    },
+    {
+     "field": "garrus_outlook",
+     "in": [
+      "paragon",
+      "renegade"
+     ]
+    }
+   ],
+   "entries": [
+    "garrus_outlook"
+   ],
+   "message": "Garrus was never recruited, so his outlook was set to Undecided.",
+   "autofix": {
+    "garrus_outlook": "neutral"
+   }
+  },
+  {
+   "id": "wrex_armor_unrecruited",
+   "severity": "autofix",
+   "when": [
+    {
+     "field": "wrex",
+     "eq": "not_recruited"
+    },
+    {
+     "field": "wrex_armor",
+     "eq": true
+    }
+   ],
+   "entries": [
+    "wrex_armor"
+   ],
+   "message": "Wrex was never recruited, so his family armor was marked as not recovered.",
+   "autofix": {
+    "wrex_armor": false
+   }
+  },
+  {
+   "id": "rich_needs_credits",
+   "severity": "warn",
+   "when": [
+    {
+     "field": "minor.rich",
+     "eq": true
+    },
+    {
+     "field": "credits",
+     "lt": 1000000
+    }
+   ],
+   "entries": [
+    "credits",
+    "advanced"
+   ],
+   "message": "The Rich achievement needs 1,000,000 credits. Raise credits or untick Rich.",
+   "fixes": [
+    {
+     "label": "Set credits to 1,000,000",
+     "set": {
+      "credits": 1000000
+     }
+    },
+    {
+     "label": "Untick Rich",
+     "set": {
+      "minor.rich": false
+     }
+    }
+   ],
+   "_test_trigger": {
+    "minor.rich": true,
+    "credits": 5000
+   }
+  },
+  {
+   "id": "level_range",
+   "severity": "block",
+   "when": [
+    {
+     "any": [
+      {
+       "field": "level",
+       "lt": 1
+      },
+      {
+       "field": "level",
+       "gt": 60
+      }
+     ]
+    }
+   ],
+   "entries": [
+    "level"
+   ],
+   "message": "Level must be between 1 and 60.",
+   "fixes": [
+    {
+     "label": "Set level 60",
+     "set": {
+      "level": 60
+     }
+    }
+   ],
+   "_test_trigger": {
+    "level": 75
+   }
+  },
+  {
+   "id": "credits_range",
+   "severity": "block",
+   "when": [
+    {
+     "any": [
+      {
+       "field": "credits",
+       "lt": 0
+      },
+      {
+       "field": "credits",
+       "gt": 9999999
+      }
+     ]
+    }
+   ],
+   "entries": [
+    "credits"
+   ],
+   "message": "Credits must be between 0 and 9,999,999 (the game's cap).",
+   "fixes": [
+    {
+     "label": "Set to 9,999,999",
+     "set": {
+      "credits": 9999999
+     }
+    },
+    {
+     "label": "Set to 1,000,000",
+     "set": {
+      "credits": 1000000
+     }
+    }
+   ],
+   "_test_trigger": {
+    "credits": 20000000
+   }
+  },
+  {
+   "id": "first_name_empty",
+   "severity": "block",
+   "when": [
+    {
+     "field": "first_name",
+     "eq": ""
+    }
+   ],
+   "entries": [
+    "first_name"
+   ],
+   "message": "Shepard needs a first name.",
+   "fixes": [
+    {
+     "label": "Use Jane",
+     "set": {
+      "first_name": "Jane"
+     }
+    },
+    {
+     "label": "Use John",
+     "set": {
+      "first_name": "John"
+     }
+    }
+   ],
+   "_test_trigger": {
+    "first_name": ""
+   }
+  },
+  {
+   "id": "first_name_long",
+   "severity": "warn",
+   "when": [
+    {
+     "field": "first_name",
+     "len_gt": 20
+    }
+   ],
+   "entries": [
+    "first_name"
+   ],
+   "message": "Names longer than 20 characters may be cut off in game menus.",
+   "fixes": [
+    {
+     "label": "Use Jane",
+     "set": {
+      "first_name": "Jane"
+     }
+    },
+    {
+     "label": "Use John",
+     "set": {
+      "first_name": "John"
+     }
+    }
+   ],
+   "_test_trigger": {
+    "first_name": "Abcdefghijklmnopqrstuvwxyz"
+   }
+  },
+  {
+   "id": "level_below_bonus",
+   "severity": "warn",
+   "when": [
+    {
+     "field": "level",
+     "gt": 0
+    },
+    {
+     "field": "level",
+     "lt": 50
+    }
+   ],
+   "entries": [
+    "level"
+   ],
+   "message": "ME2 only gives import bonuses from level 50. Level 60 gets the biggest bonus.",
+   "fixes": [
+    {
+     "label": "Set level 60",
+     "set": {
+      "level": 60
+     }
+    },
+    {
+     "label": "Set level 50",
+     "set": {
+      "level": 50
+     }
+    }
+   ],
+   "_test_trigger": {
+    "level": 30
+   }
+  },
+  {
+   "id": "udina_unverified",
+   "severity": "warn",
+   "when": [
+    {
+     "field": "councilor",
+     "eq": "udina"
+    }
+   ],
+   "entries": [
+    "councilor"
+   ],
+   "message": "The Udina flag (5434) is written as the game names it, but no sample save has confirmed it yet. Check the Citadel scenes in ME2 after import.",
+   "fixes": [
+    {
+     "label": "Choose Anderson instead",
+     "set": {
+      "councilor": "anderson"
+     }
+    }
+   ],
+   "_test_trigger": {
+    "councilor": "udina"
+   }
+  },
+  {
+   "id": "background_spacer",
+   "severity": "block",
+   "when": [
+    {
+     "field": "minor.spacer_mom",
+     "eq": true
+    },
+    {
+     "field": "origin",
+     "ne": "spacer"
+    }
+   ],
+   "entries": [
+    "origin",
+    "advanced"
+   ],
+   "message": "The talk with your mother is Spacer-only content.",
+   "fixes": [
+    {
+     "label": "Make Shepard a Spacer",
+     "set": {
+      "origin": "spacer"
+     }
+    },
+    {
+     "label": "Untick it",
+     "set": {
+      "minor.spacer_mom": false
+     }
+    }
+   ],
+   "_test_trigger": {
+    "minor.spacer_mom": true,
+    "origin": "earthborn"
+   }
+  },
+  {
+   "id": "background_colonist",
+   "severity": "block",
+   "when": [
+    {
+     "any": [
+      {
+       "field": "minor.colonist_talked_down",
+       "eq": true
+      },
+      {
+       "field": "minor.colonist_bait",
+       "eq": true
+      }
+     ]
+    },
+    {
+     "field": "origin",
+     "ne": "colonist"
+    }
+   ],
+   "entries": [
+    "origin",
+    "advanced"
+   ],
+   "message": "Talitha's assignment is Colonist-only content.",
+   "fixes": [
+    {
+     "label": "Make Shepard a Colonist",
+     "set": {
+      "origin": "colonist"
+     }
+    },
+    {
+     "label": "Untick it",
+     "set": {
+      "minor.colonist_talked_down": false,
+      "minor.colonist_bait": false
+     }
+    }
+   ],
+   "_test_trigger": {
+    "minor.colonist_talked_down": true,
+    "origin": "spacer"
+   }
+  },
+  {
+   "id": "background_earthborn",
+   "severity": "block",
+   "when": [
+    {
+     "any": [
+      {
+       "field": "minor.earthborn_met_finch",
+       "eq": true
+      },
+      {
+       "field": "minor.earthborn_killed_finch",
+       "eq": true
+      }
+     ]
+    },
+    {
+     "field": "origin",
+     "ne": "earthborn"
+    }
+   ],
+   "entries": [
+    "origin",
+    "advanced"
+   ],
+   "message": "Finch's assignment is Earthborn-only content.",
+   "fixes": [
+    {
+     "label": "Make Shepard Earthborn",
+     "set": {
+      "origin": "earthborn"
+     }
+    },
+    {
+     "label": "Untick it",
+     "set": {
+      "minor.earthborn_met_finch": false,
+      "minor.earthborn_killed_finch": false
+     }
+    }
+   ],
+   "_test_trigger": {
+    "minor.earthborn_met_finch": true,
+    "origin": "spacer"
+   }
+  },
+  {
+   "id": "finch_killed_needs_met",
+   "severity": "autofix",
+   "when": [
+    {
+     "field": "minor.earthborn_killed_finch",
+     "eq": true
+    },
+    {
+     "field": "minor.earthborn_met_finch",
+     "eq": false
+    }
+   ],
+   "entries": [
+    "advanced"
+   ],
+   "message": "Killing Finch means you met him, so 'met Finch' was ticked.",
+   "autofix": {
+    "minor.earthborn_met_finch": true
+   }
+  },
+  {
+   "id": "trinket_used_needs_trinket",
+   "severity": "autofix",
+   "when": [
+    {
+     "field": "minor.consort_trinket_used",
+     "eq": true
+    },
+    {
+     "field": "minor.consort_trinket",
+     "eq": false
+    }
+   ],
+   "entries": [
+    "advanced"
+   ],
+   "message": "Using the Consort's trinket means you received it, so that was ticked too.",
+   "autofix": {
+    "minor.consort_trinket": true
+   }
+  },
+  {
+   "id": "conrad_needs_met",
+   "severity": "autofix",
+   "when": [
+    {
+     "any": [
+      {
+       "field": "minor.conrad_convinced",
+       "eq": true
+      },
+      {
+       "field": "minor.conrad_go_away",
+       "eq": true
+      }
+     ]
+    },
+    {
+     "field": "minor.conrad_met",
+     "eq": false
+    }
+   ],
+   "entries": [
+    "advanced"
+   ],
+   "message": "Dealing with Conrad means you met him, so 'met Conrad' was ticked.",
+   "autofix": {
+    "minor.conrad_met": true
+   }
+  },
+  {
+   "id": "cerberus_files_need_found",
+   "severity": "autofix",
+   "when": [
+    {
+     "any": [
+      {
+       "field": "minor.cerberus_files_destroyed",
+       "eq": true
+      },
+      {
+       "field": "minor.cerberus_files_to_shadow_broker",
+       "eq": true
+      }
+     ]
+    },
+    {
+     "field": "minor.cerberus_files",
+     "eq": false
+    }
+   ],
+   "entries": [
+    "advanced"
+   ],
+   "message": "Destroying or selling the Cerberus files means you found them, so that was ticked.",
+   "autofix": {
+    "minor.cerberus_files": true
+   }
+  }
+ ]
+}

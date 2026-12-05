@@ -92,7 +92,8 @@ pub fn detect(bytes: &[u8]) -> Result<&'static dyn Codec, Error> {
     }
     if bytes.len() >= 4 && &bytes[..4] == b"RGMH" {
         return Err(Error::Unsupported(
-            "This is an Original Trilogy save (.MassEffectSave). OT support is planned for v1.1.".into(),
+            "This is an Original Trilogy save (.MassEffectSave). OT support is planned for v1.1."
+                .into(),
         ));
     }
     Err(Error::Format("not a Mass Effect 1 save file".into()))

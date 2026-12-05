@@ -1,0 +1,1217 @@
+{
+ "sections": [
+  {
+   "id": "commander",
+   "label": "Commander"
+  },
+  {
+   "id": "relations",
+   "label": "Relationships"
+  },
+  {
+   "id": "missions",
+   "label": "Missions"
+  },
+  {
+   "id": "politics",
+   "label": "Galactic politics"
+  },
+  {
+   "id": "advanced",
+   "label": "Advanced"
+  }
+ ],
+ "entries": [
+  {
+   "key": "first_name",
+   "kind": "text",
+   "section": "commander",
+   "title": "First name",
+   "path": "first_name",
+   "ripples": [
+    "ME2",
+    "ME3"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "Your Shepard's first name carries over.",
+    "The first name is stored in the export; ME2 and ME3 keep it (spoken lines still say Shepard)."
+   ],
+   "maxlen": 32
+  },
+  {
+   "key": "gender",
+   "kind": "choice",
+   "section": "commander",
+   "title": "Gender",
+   "path": "gender",
+   "ripples": [
+    "ME2",
+    "ME3"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "Carries forward and decides which romances are open.",
+    "Gender carries into ME2 and ME3 and sets which love interests are available."
+   ],
+   "options": [
+    {
+     "value": "female",
+     "label": "Female",
+     "note": "Default female look",
+     "stat": {
+      "flag_key": "player.gender",
+      "value": "female"
+     }
+    },
+    {
+     "value": "male",
+     "label": "Male",
+     "note": "Default male look",
+     "stat": {
+      "flag_key": "player.gender",
+      "value": "male"
+     }
+    }
+   ]
+  },
+  {
+   "key": "class",
+   "kind": "choice",
+   "section": "commander",
+   "title": "Class",
+   "path": "class",
+   "ripples": [
+    "ME2"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "Sets your starting class next time, with a veteran bonus.",
+    "ME2 lets you keep or change class; a level 60 import adds bonus XP and resources."
+   ],
+   "options": [
+    {
+     "value": "soldier",
+     "label": "Soldier",
+     "note": "Weapons",
+     "stat": {
+      "flag_key": "player.class",
+      "value": "soldier"
+     }
+    },
+    {
+     "value": "engineer",
+     "label": "Engineer",
+     "note": "Tech",
+     "stat": {
+      "flag_key": "player.class",
+      "value": "engineer"
+     }
+    },
+    {
+     "value": "adept",
+     "label": "Adept",
+     "note": "Biotics",
+     "stat": {
+      "flag_key": "player.class",
+      "value": "adept"
+     }
+    },
+    {
+     "value": "infiltrator",
+     "label": "Infiltrator",
+     "note": "Tech + weapons",
+     "stat": {
+      "flag_key": "player.class",
+      "value": "infiltrator"
+     }
+    },
+    {
+     "value": "sentinel",
+     "label": "Sentinel",
+     "note": "Tech + biotics",
+     "stat": {
+      "flag_key": "player.class",
+      "value": "sentinel"
+     }
+    },
+    {
+     "value": "vanguard",
+     "label": "Vanguard",
+     "note": "Biotics + weapons",
+     "stat": {
+      "flag_key": "player.class",
+      "value": "vanguard"
+     }
+    }
+   ]
+  },
+  {
+   "key": "level",
+   "kind": "number",
+   "section": "commander",
+   "title": "Level",
+   "path": "level",
+   "ripples": [
+    "ME2"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "Higher levels earn a bigger head start next game.",
+    "ME2 grants import bonuses at level 50 and a larger one at level 60."
+   ],
+   "min": 1,
+   "max": 60,
+   "step": 1
+  },
+  {
+   "key": "origin",
+   "kind": "choice",
+   "section": "commander",
+   "title": "Pre-service history",
+   "path": "origin",
+   "ripples": [
+    "ME2",
+    "ME3"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "Echoes in a few personal conversations.",
+    "Unlocks a background-specific contact or message in ME2 and ME3."
+   ],
+   "options": [
+    {
+     "value": "spacer",
+     "label": "Spacer",
+     "note": "Raised on ships",
+     "stat": {
+      "flag_key": "player.origin",
+      "value": "spacer"
+     }
+    },
+    {
+     "value": "colonist",
+     "label": "Colonist",
+     "note": "Frontier world",
+     "stat": {
+      "flag_key": "player.origin",
+      "value": "colonist"
+     }
+    },
+    {
+     "value": "earthborn",
+     "label": "Earthborn",
+     "note": "City streets",
+     "stat": {
+      "flag_key": "player.origin",
+      "value": "earthborn"
+     }
+    }
+   ]
+  },
+  {
+   "key": "notoriety",
+   "kind": "choice",
+   "section": "commander",
+   "title": "Psychological profile",
+   "path": "notoriety",
+   "ripples": [
+    "ME2",
+    "ME3"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "Your reputation precedes you in a few scenes.",
+    "Sole Survivor, War Hero and Ruthless each trigger their own side content in ME2 and ME3."
+   ],
+   "options": [
+    {
+     "value": "survivor",
+     "label": "Sole Survivor",
+     "note": "Lived through it",
+     "stat": {
+      "flag_key": "player.reputation",
+      "value": "survivor"
+     }
+    },
+    {
+     "value": "war_hero",
+     "label": "War Hero",
+     "note": "Held the line",
+     "stat": {
+      "flag_key": "player.reputation",
+      "value": "war_hero"
+     }
+    },
+    {
+     "value": "ruthless",
+     "label": "Ruthless",
+     "note": "Got it done",
+     "stat": {
+      "flag_key": "player.reputation",
+      "value": "ruthless"
+     }
+    }
+   ]
+  },
+  {
+   "key": "credits",
+   "kind": "number",
+   "section": "commander",
+   "title": "Credits",
+   "path": "credits",
+   "ripples": [
+    "ME2"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "Wealth can pay off later.",
+    "Reaching 1,000,000 credits unlocks the Rich achievement, which ME2 rewards with bonus credits."
+   ],
+   "min": 0,
+   "max": 9999999,
+   "step": 1000
+  },
+  {
+   "key": "paragon_renegade",
+   "kind": "pr",
+   "section": "commander",
+   "title": "Paragon / Renegade",
+   "path": "pr_auto",
+   "ripples": [
+    "ME2"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "Your moral standing gives you a head start.",
+    "ME2 starts you with up to 190 Paragon or Renegade points based on your ME1 standing (per community guides)."
+   ]
+  },
+  {
+   "key": "romance",
+   "kind": "choice",
+   "section": "relations",
+   "title": "Romance",
+   "path": "choices.romance",
+   "ripples": [
+    "ME2",
+    "ME3"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "An earlier relationship is remembered, and loyalty gets noticed.",
+    "Partner reacts to later choices and fidelity; Liara continues in Lair of the Shadow Broker, Ashley/Kaidan on Horizon and in ME3."
+   ],
+   "options": [
+    {
+     "value": "liara",
+     "label": "Liara",
+     "note": "Any Shepard",
+     "stat": {
+      "flag_key": "romance.me1",
+      "value": "liara"
+     }
+    },
+    {
+     "value": "ashley",
+     "label": "Ashley",
+     "note": "Male Shepard"
+    },
+    {
+     "value": "kaidan",
+     "label": "Kaidan",
+     "note": "Female Shepard"
+    },
+    {
+     "value": "none",
+     "label": "None",
+     "note": "Unattached"
+    }
+   ]
+  },
+  {
+   "key": "garrus_recruited",
+   "kind": "bool",
+   "section": "relations",
+   "title": "Garrus recruited",
+   "path": "choices.garrus_recruited",
+   "ripples": [
+    "ME2",
+    "ME3"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "Whether a future squadmate already knows Shepard.",
+    "If not, he barely remembers Shepard in ME2."
+   ],
+   "options": [
+    {
+     "value": true,
+     "label": "Recruited",
+     "note": "Joined the squad",
+     "stat": {
+      "flag_key": "crew.garrus_recruited",
+      "value": "yes"
+     }
+    },
+    {
+     "value": false,
+     "label": "Never recruited",
+     "note": "Left on the Citadel",
+     "stat": {
+      "flag_key": "crew.garrus_recruited",
+      "value": "no"
+     }
+    }
+   ]
+  },
+  {
+   "key": "garrus_outlook",
+   "kind": "choice",
+   "section": "relations",
+   "title": "Garrus's outlook",
+   "path": "choices.garrus_outlook",
+   "ripples": [
+    "ME2"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "Shapes what Garrus did between games.",
+    "Paragon: tried rejoining C-Sec. Renegade: tried to become a Spectre; reacts differently in his ME2 loyalty mission."
+   ],
+   "options": [
+    {
+     "value": "paragon",
+     "label": "By the book",
+     "note": "Encouraged to follow the rules"
+    },
+    {
+     "value": "renegade",
+     "label": "Ends justify means",
+     "note": "Encouraged to bend them"
+    },
+    {
+     "value": "neutral",
+     "label": "Undecided",
+     "note": "No strong push either way"
+    }
+   ]
+  },
+  {
+   "key": "wrex_armor",
+   "kind": "bool",
+   "section": "relations",
+   "title": "Wrex's family armor",
+   "path": "choices.wrex_armor",
+   "ripples": [
+    "ME3"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "A side errand for a squadmate that pays off later.",
+    "Easier to talk Wrex down on Virmire; extra line from him late in ME3."
+   ],
+   "options": [
+    {
+     "value": true,
+     "label": "Recovered",
+     "note": "Did the errand"
+    },
+    {
+     "value": false,
+     "label": "Not recovered",
+     "note": "Skipped it"
+    }
+   ]
+  },
+  {
+   "key": "tali_data",
+   "kind": "bool",
+   "section": "relations",
+   "title": "Tali's geth data",
+   "path": "choices.tali_data",
+   "ripples": [
+    "ME2"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "A gift that helps a friend later.",
+    "Giving Tali the geth data helps her pilgrimage and is mentioned in ME2."
+   ],
+   "options": [
+    {
+     "value": true,
+     "label": "Gave it",
+     "note": "Helped her pilgrimage"
+    },
+    {
+     "value": false,
+     "label": "Kept it",
+     "note": "Did not hand it over"
+    }
+   ]
+  },
+  {
+   "key": "virmire_survivor",
+   "kind": "choice",
+   "section": "missions",
+   "title": "Virmire survivor",
+   "path": "choices.virmire_survivor",
+   "ripples": [
+    "ME2",
+    "ME3"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "Only one of them walks away. The survivor returns down the line.",
+    "The survivor appears on Horizon in ME2 and can rejoin the squad in ME3. The other is gone for good."
+   ],
+   "options": [
+    {
+     "value": "ashley",
+     "label": "Ashley",
+     "note": "Kaidan is lost",
+     "stat": {
+      "flag_key": "virmire.survivor",
+      "value": "ashley"
+     }
+    },
+    {
+     "value": "kaidan",
+     "label": "Kaidan",
+     "note": "Ashley is lost",
+     "stat": {
+      "flag_key": "virmire.survivor",
+      "value": "kaidan"
+     }
+    }
+   ]
+  },
+  {
+   "key": "wrex",
+   "kind": "choice",
+   "section": "missions",
+   "title": "Wrex",
+   "path": "choices.wrex",
+   "ripples": [
+    "ME2",
+    "ME3"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "His fate shapes who speaks for his people.",
+    "Alive: Wrex leads Clan Urdnot and is a key ally in ME3's genophage arc. Dead or never recruited: Wreav takes over, with smaller war support."
+   ],
+   "options": [
+    {
+     "value": "alive",
+     "label": "Survived",
+     "note": "Talked down",
+     "stat": {
+      "flag_key": "virmire.wrex",
+      "value": "alive"
+     }
+    },
+    {
+     "value": "killed_by_shepard",
+     "label": "Shot by Shepard",
+     "note": "Stand-off on the beach",
+     "stat": {
+      "flag_key": "virmire.wrex",
+      "value": "dead"
+     }
+    },
+    {
+     "value": "killed_by_ashley_ordered",
+     "label": "Shot by Ashley (ordered)",
+     "note": "Shepard gave the word",
+     "stat": {
+      "flag_key": "virmire.wrex",
+      "value": "dead"
+     }
+    },
+    {
+     "value": "killed_by_ashley_unprompted",
+     "label": "Shot by Ashley",
+     "note": "She acted on her own",
+     "stat": {
+      "flag_key": "virmire.wrex",
+      "value": "dead"
+     }
+    },
+    {
+     "value": "not_recruited",
+     "label": "Never recruited",
+     "note": "Never joined the squad"
+    }
+   ]
+  },
+  {
+   "key": "feros_colony",
+   "kind": "choice",
+   "section": "missions",
+   "title": "Feros colonists",
+   "path": "choices.feros_colony",
+   "ripples": [
+    "ME2",
+    "ME3"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "Their fate gets mentioned again later.",
+    "Saved colony unlocks an ME2 Illium assignment and, with Shiala alive, an ME3 war asset."
+   ],
+   "options": [
+    {
+     "value": "good_plus",
+     "label": "Saved, best outcome",
+     "note": "Colonists freed, all goals met"
+    },
+    {
+     "value": "good",
+     "label": "Saved",
+     "note": "Colonists freed"
+    },
+    {
+     "value": "renegade",
+     "label": "Saved the hard way",
+     "note": "Freed by force"
+    },
+    {
+     "value": "failed",
+     "label": "Colony lost",
+     "note": "Colonists died"
+    }
+   ]
+  },
+  {
+   "key": "shiala",
+   "kind": "choice",
+   "section": "missions",
+   "title": "Shiala",
+   "path": "choices.shiala",
+   "ripples": [
+    "ME2",
+    "ME3"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "Whether one survivor gets a second chance.",
+    "Reappears on Illium in ME2; with colony saved, ME3 war asset."
+   ],
+   "options": [
+    {
+     "value": "spared",
+     "label": "Spared",
+     "note": "Let her go"
+    },
+    {
+     "value": "killed",
+     "label": "Killed",
+     "note": "Ended it"
+    }
+   ]
+  },
+  {
+   "key": "rachni",
+   "kind": "choice",
+   "section": "missions",
+   "title": "Rachni Queen",
+   "path": "choices.rachni",
+   "ripples": [
+    "ME2",
+    "ME3"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "A choice that comes back to ask for something.",
+    "Spared: Illium messenger in ME2, possible ME3 war asset. Killed: a Reaper-built substitute appears."
+   ],
+   "options": [
+    {
+     "value": "spared",
+     "label": "Spared",
+     "note": "Set free",
+     "stat": {
+      "flag_key": "noveria.rachni_queen",
+      "value": "released"
+     }
+    },
+    {
+     "value": "killed",
+     "label": "Destroyed",
+     "note": "Ended the line",
+     "stat": {
+      "flag_key": "noveria.rachni_queen",
+      "value": "killed"
+     }
+    }
+   ]
+  },
+  {
+   "key": "kirrahe",
+   "kind": "choice",
+   "section": "missions",
+   "title": "Kirrahe",
+   "path": "choices.kirrahe",
+   "ripples": [
+    "ME3"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "A salarian officer's survival.",
+    "Alive: returns on Sur'Kesh in ME3 and can save a councilor in a later coup."
+   ],
+   "options": [
+    {
+     "value": "survived",
+     "label": "Survived",
+     "note": "Made it out"
+    },
+    {
+     "value": "died",
+     "label": "Died",
+     "note": "Fell on Virmire"
+    }
+   ]
+  },
+  {
+   "key": "balak",
+   "kind": "choice",
+   "section": "missions",
+   "title": "Bring Down the Sky",
+   "path": "choices.balak",
+   "ripples": [
+    "ME2",
+    "ME3"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "A villain may or may not be around later.",
+    "Escaped: Balak returns in ME3's Citadel: Batarian Codes."
+   ],
+   "options": [
+    {
+     "value": "released_hostages_saved",
+     "label": "Let Balak go",
+     "note": "Hostages saved"
+    },
+    {
+     "value": "balak_killed",
+     "label": "Killed Balak",
+     "note": "Ended the threat"
+    },
+    {
+     "value": "left_to_die",
+     "label": "Hostages left to die",
+     "note": "Balak stopped, hostages lost"
+    },
+    {
+     "value": "alliance_custody",
+     "label": "Balak in custody",
+     "note": "Handed to the Alliance"
+    },
+    {
+     "value": "not_done",
+     "label": "Not played",
+     "note": "DLC skipped"
+    }
+   ]
+  },
+  {
+   "key": "darius",
+   "kind": "choice",
+   "section": "missions",
+   "title": "Lord Darius",
+   "path": "choices.darius",
+   "ripples": [
+    "ME2"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "A warlord's fate gets a mention later.",
+    "Killing or negotiating with Darius (Shepard Unchained) is noted in ME2."
+   ],
+   "options": [
+    {
+     "value": "not_done",
+     "label": "Not played",
+     "note": "Assignment skipped"
+    },
+    {
+     "value": "negotiated",
+     "label": "Negotiated",
+     "note": "Made a treaty"
+    },
+    {
+     "value": "killed",
+     "label": "Killed",
+     "note": "No deal"
+    }
+   ]
+  },
+  {
+   "key": "insanity",
+   "kind": "choice",
+   "section": "missions",
+   "title": "Unidentified distress signal",
+   "path": "choices.insanity",
+   "ripples": [
+    "ME2"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "A side mission's outcome is remembered.",
+    "The outcome of this assignment is read by ME2."
+   ],
+   "options": [
+    {
+     "value": "not_done",
+     "label": "Not played",
+     "note": "Assignment skipped"
+    },
+    {
+     "value": "total_win",
+     "label": "Total victory",
+     "note": "Best outcome"
+    },
+    {
+     "value": "win",
+     "label": "Victory",
+     "note": "Mission done"
+    }
+   ]
+  },
+  {
+   "key": "homecoming",
+   "kind": "choice",
+   "section": "missions",
+   "title": "Homecoming",
+   "path": "choices.homecoming",
+   "ripples": [
+    "ME2"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "A grieving family's story continues.",
+    "How you resolved Nirali Bhatia's body request is mentioned in ME2."
+   ],
+   "options": [
+    {
+     "value": "got_body",
+     "label": "Recovered the body",
+     "note": "Returned to the husband"
+    },
+    {
+     "value": "convinced_husband",
+     "label": "Convinced the husband",
+     "note": "He let it go"
+    }
+   ]
+  },
+  {
+   "key": "khalisah",
+   "kind": "choice",
+   "section": "missions",
+   "title": "Khalisah interview",
+   "path": "choices.khalisah",
+   "ripples": [
+    "ME2",
+    "ME3"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "A reporter remembers how you treated her.",
+    "How the interview went changes your next encounter with her."
+   ],
+   "options": [
+    {
+     "value": "looked_good",
+     "label": "Looked good",
+     "note": "Answered well"
+    },
+    {
+     "value": "punched",
+     "label": "Punched her",
+     "note": "Ended the interview",
+     "stat": {
+      "flag_key": "citadel.fourth_estate",
+      "value": "punched"
+     }
+    },
+    {
+     "value": "refused",
+     "label": "Refused",
+     "note": "Walked away"
+    },
+    {
+     "value": "excused",
+     "label": "Excused yourself",
+     "note": "Politely declined"
+    }
+   ]
+  },
+  {
+   "key": "council",
+   "kind": "choice",
+   "section": "politics",
+   "title": "The Council",
+   "path": "choices.council",
+   "ripples": [
+    "ME2",
+    "ME3"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "Decides the shape of galactic leadership.",
+    "Saved: Council appears in ME2/ME3, Destiny Ascension war asset. Abandoned: human-led council, cooler alien attitudes."
+   ],
+   "options": [
+    {
+     "value": "saved",
+     "label": "Saved",
+     "note": "Fleet sent in",
+     "stat": {
+      "flag_key": "end.council_fate",
+      "value": "saved"
+     }
+    },
+    {
+     "value": "abandoned",
+     "label": "Abandoned",
+     "note": "Fleet held back",
+     "stat": {
+      "flag_key": "end.council_fate",
+      "value": "abandoned"
+     }
+    }
+   ]
+  },
+  {
+   "key": "councilor",
+   "kind": "choice",
+   "section": "politics",
+   "title": "Human Councilor",
+   "path": "choices.councilor",
+   "ripples": [
+    "ME2",
+    "ME3"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "Changes who holds humanity's seat.",
+    "Changes who greets Shepard on the Citadel in ME2; ME3 uses Udina either way."
+   ],
+   "options": [
+    {
+     "value": "anderson",
+     "label": "Anderson",
+     "note": "The soldier",
+     "stat": {
+      "flag_key": "end.human_councilor",
+      "value": "anderson"
+     }
+    },
+    {
+     "value": "udina",
+     "label": "Udina",
+     "note": "The diplomat"
+    }
+   ]
+  },
+  {
+   "key": "advanced",
+   "kind": "minor",
+   "section": "advanced",
+   "title": "Minor carry-overs",
+   "path": "minor",
+   "ripples": [
+    "ME2"
+   ],
+   "why": [
+    "Recorded in the save and read on import.",
+    "Small side choices that get a nod later.",
+    "Side-quest outcomes that ME2 reads for e-mails, cameos and news items."
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "id": "classic_paragon",
+   "label": "Classic Paragon",
+   "description": "By-the-book hero: everyone saved, Council rescued, Anderson on the Council.",
+   "profile_patch": {
+    "notoriety": "war_hero",
+    "pr_adjust": 15,
+    "choices": {
+     "virmire_survivor": "kaidan",
+     "wrex": "alive",
+     "wrex_armor": true,
+     "feros_colony": "good_plus",
+     "shiala": "spared",
+     "rachni": "spared",
+     "council": "saved",
+     "councilor": "anderson",
+     "kirrahe": "survived",
+     "garrus_outlook": "paragon",
+     "balak": "released_hostages_saved",
+     "darius": "negotiated",
+     "khalisah": "looked_good",
+     "tali_data": true
+    }
+   }
+  },
+  {
+   "id": "ruthless_renegade",
+   "label": "Ruthless Renegade",
+   "description": "Mission first: Wrex shot, Rachni destroyed, Council left to die, Udina in charge.",
+   "profile_patch": {
+    "notoriety": "ruthless",
+    "pr_adjust": -15,
+    "choices": {
+     "virmire_survivor": "ashley",
+     "romance": "none",
+     "wrex": "killed_by_shepard",
+     "feros_colony": "renegade",
+     "shiala": "killed",
+     "rachni": "killed",
+     "council": "abandoned",
+     "councilor": "udina",
+     "garrus_outlook": "renegade",
+     "balak": "balak_killed",
+     "darius": "killed",
+     "khalisah": "punched"
+    },
+    "minor": {
+     "fist_released": false,
+     "michel_persuaded": false,
+     "michel_killed": true,
+     "biotics_killed": true,
+     "biotics_surrendered": false,
+     "toombs_convinced": false,
+     "scientist_killed": true
+    }
+   }
+  },
+  {
+   "id": "canon_ish",
+   "label": "Canon-ish",
+   "description": "Choices close to the trilogy's most common outcomes.",
+   "profile_patch": {
+    "pr_adjust": 0,
+    "choices": {
+     "virmire_survivor": "ashley",
+     "wrex": "alive",
+     "feros_colony": "good",
+     "rachni": "spared",
+     "council": "saved",
+     "councilor": "anderson",
+     "romance": "liara",
+     "khalisah": "punched"
+    }
+   }
+  },
+  {
+   "id": "completionist",
+   "label": "Completionist",
+   "description": "Every optional assignment and DLC done the Paragon way.",
+   "profile_patch": {
+    "pr_adjust": 10,
+    "choices": {
+     "wrex": "alive",
+     "wrex_armor": true,
+     "garrus_recruited": true,
+     "garrus_outlook": "paragon",
+     "tali_data": true,
+     "balak": "released_hostages_saved",
+     "darius": "negotiated",
+     "insanity": "total_win",
+     "homecoming": "convinced_husband",
+     "kirrahe": "survived",
+     "feros_colony": "good_plus",
+     "shiala": "spared"
+    },
+    "minor": {
+     "keepers_scanned": 21,
+     "asari_writings": 8,
+     "rich": true
+    }
+   }
+  },
+  {
+   "id": "minimalist",
+   "label": "Critical path only",
+   "description": "Only the main story: optional crew and side content skipped.",
+   "profile_patch": {
+    "pr_adjust": 0,
+    "choices": {
+     "garrus_recruited": false,
+     "garrus_outlook": "neutral",
+     "wrex": "not_recruited",
+     "wrex_armor": false,
+     "tali_data": false,
+     "balak": "not_done",
+     "darius": "not_done",
+     "insanity": "not_done",
+     "romance": "none"
+    }
+   }
+  }
+ ],
+ "pr_weights": {
+  "council": {
+   "saved": [
+    3,
+    0
+   ],
+   "abandoned": [
+    0,
+    3
+   ]
+  },
+  "councilor": {
+   "anderson": [
+    1,
+    0
+   ],
+   "udina": [
+    0,
+    1
+   ]
+  },
+  "rachni": {
+   "spared": [
+    2,
+    0
+   ],
+   "killed": [
+    0,
+    2
+   ]
+  },
+  "wrex": {
+   "alive": [
+    2,
+    0
+   ],
+   "killed_by_shepard": [
+    0,
+    2
+   ],
+   "killed_by_ashley_ordered": [
+    0,
+    2
+   ],
+   "killed_by_ashley_unprompted": [
+    0,
+    1
+   ]
+  },
+  "feros_colony": {
+   "good_plus": [
+    2,
+    0
+   ],
+   "good": [
+    1,
+    0
+   ],
+   "renegade": [
+    0,
+    2
+   ],
+   "failed": [
+    0,
+    1
+   ]
+  },
+  "shiala": {
+   "spared": [
+    1,
+    0
+   ],
+   "killed": [
+    0,
+    1
+   ]
+  },
+  "balak": {
+   "released_hostages_saved": [
+    1,
+    0
+   ],
+   "balak_killed": [
+    0,
+    1
+   ],
+   "left_to_die": [
+    0,
+    2
+   ],
+   "alliance_custody": [
+    1,
+    0
+   ]
+  },
+  "darius": {
+   "negotiated": [
+    1,
+    0
+   ],
+   "killed": [
+    0,
+    1
+   ]
+  },
+  "khalisah": {
+   "looked_good": [
+    1,
+    0
+   ],
+   "punched": [
+    0,
+    1
+   ],
+   "refused": [
+    0,
+    1
+   ],
+   "excused": [
+    1,
+    0
+   ]
+  },
+  "garrus_outlook": {
+   "paragon": [
+    1,
+    0
+   ],
+   "renegade": [
+    0,
+    1
+   ]
+  },
+  "homecoming": {
+   "convinced_husband": [
+    1,
+    0
+   ]
+  },
+  "notoriety": {
+   "ruthless": [
+    0,
+    2
+   ],
+   "war_hero": [
+    1,
+    0
+   ]
+  }
+ },
+ "import_bonuses": [
+  "Per community guides (unverified by this tool): ME1 level 50 to 59 gives 2,000 XP, 30,000 credits and 5,000 of each resource in ME2.",
+  "Level 60 gives 4,000 XP, 50,000 credits and 10,000 of each resource instead.",
+  "The Rich achievement (1,000,000 credits in ME1) adds 100,000 credits.",
+  "Your ME1 standing adds up to 190 Paragon or Renegade points."
+ ]
+}

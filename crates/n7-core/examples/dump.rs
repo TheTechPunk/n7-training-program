@@ -9,10 +9,22 @@ fn main() {
         let body_same = s.write() == body;
         let mut v = serde_json::to_value(&s).unwrap();
         v["plot"] = serde_json::json!({"bools": s.plot.set_bools(), "ints": s.plot.ints, "nwords": s.plot.bool_words.len(), "floats": s.plot.floats});
-        if let Some(h) = v["player"]["head_morph"].as_object_mut() { for k in ["lod0_vertices","lod1_vertices","lod2_vertices","lod3_vertices"] { h.insert(k.into(), serde_json::json!("…")); } }
+        if let Some(h) = v["player"]["head_morph"].as_object_mut() {
+            for k in [
+                "lod0_vertices",
+                "lod1_vertices",
+                "lod2_vertices",
+                "lod3_vertices",
+            ] {
+                h.insert(k.into(), serde_json::json!("…"));
+            }
+        }
         v["trailing"] = serde_json::json!(s.trailing.len());
         v["squad_raw"] = serde_json::json!(s.squad_raw.len());
-        eprintln!("{p}: file_identical={same} body_identical={body_same} trailing={}", s.trailing.len());
+        eprintln!(
+            "{p}: file_identical={same} body_identical={body_same} trailing={}",
+            s.trailing.len()
+        );
         println!("{}", serde_json::to_string(&v).unwrap());
     }
 }

@@ -62,7 +62,10 @@ impl<'a> Reader<'a> {
         match self.u32()? {
             0 => Ok(false),
             1 => Ok(true),
-            v => Err(Error::Format(format!("invalid bool {v} at offset {}", self.pos - 4))),
+            v => Err(Error::Format(format!(
+                "invalid bool {v} at offset {}",
+                self.pos - 4
+            ))),
         }
     }
 
@@ -70,7 +73,10 @@ impl<'a> Reader<'a> {
         let n = self.u32()? as usize;
         // Sanity limit: no array in an ME1 save comes close to this.
         if n > 1_000_000 {
-            return Err(Error::Format(format!("implausible array length {n} at offset {}", self.pos - 4)));
+            return Err(Error::Format(format!(
+                "implausible array length {n} at offset {}",
+                self.pos - 4
+            )));
         }
         Ok(n)
     }
@@ -88,8 +94,10 @@ impl<'a> Reader<'a> {
         } else {
             let units = (-(len as i64)) as usize;
             let raw = self.bytes(units * 2)?;
-            let mut v: Vec<u16> =
-                raw.chunks_exact(2).map(|c| u16::from_le_bytes([c[0], c[1]])).collect();
+            let mut v: Vec<u16> = raw
+                .chunks_exact(2)
+                .map(|c| u16::from_le_bytes([c[0], c[1]]))
+                .collect();
             if v.last() == Some(&0) {
                 v.pop();
             }

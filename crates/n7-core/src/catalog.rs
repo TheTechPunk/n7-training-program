@@ -121,7 +121,14 @@ pub struct Catalog {
 }
 
 fn ids(v: &Value) -> Vec<usize> {
-    v.as_array().map(|a| a.iter().filter_map(|x| x.as_u64()).map(|x| x as usize).collect()).unwrap_or_default()
+    v.as_array()
+        .map(|a| {
+            a.iter()
+                .filter_map(|x| x.as_u64())
+                .map(|x| x as usize)
+                .collect()
+        })
+        .unwrap_or_default()
 }
 
 impl Catalog {
@@ -138,7 +145,11 @@ impl Catalog {
             clear: ids(&es["clear"]),
             ints: es["int"]
                 .as_object()
-                .map(|o| o.iter().filter_map(|(k, v)| Some((k.parse().ok()?, v.as_i64()? as i32))).collect())
+                .map(|o| {
+                    o.iter()
+                        .filter_map(|(k, v)| Some((k.parse().ok()?, v.as_i64()? as i32)))
+                        .collect()
+                })
                 .unwrap_or_default(),
             le_only: ids(&es["_le_only"]),
         };
@@ -181,6 +192,9 @@ impl Catalog {
     }
 
     pub fn class(&self, c: crate::format::Class) -> &ClassTemplate {
-        self.classes.iter().find(|t| t.player_class == c).expect("all six classes present")
+        self.classes
+            .iter()
+            .find(|t| t.player_class == c)
+            .expect("all six classes present")
     }
 }

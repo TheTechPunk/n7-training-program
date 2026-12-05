@@ -29,7 +29,11 @@ const fn crc_table() -> [u32; 256] {
         let mut c = (i as u32) << 24;
         let mut k = 0;
         while k < 8 {
-            c = if c & 0x8000_0000 != 0 { (c << 1) ^ 0x04C1_1DB7 } else { c << 1 };
+            c = if c & 0x8000_0000 != 0 {
+                (c << 1) ^ 0x04C1_1DB7
+            } else {
+                c << 1
+            };
             k += 1;
         }
         t[i] = c;
@@ -52,7 +56,9 @@ pub fn crc32_bzip2(data: &[u8]) -> u32 {
 /// Decompresses the body. Verifies the checksum.
 pub fn unpack(bytes: &[u8]) -> Result<Vec<u8>, Error> {
     if !sniff(bytes) {
-        return Err(Error::Format("not a Legendary Edition ME1 save (bad magic)".into()));
+        return Err(Error::Format(
+            "not a Legendary Edition ME1 save (bad magic)".into(),
+        ));
     }
     let rd = |o: usize| -> Result<u32, Error> {
         bytes
@@ -80,18 +86,27 @@ pub fn unpack(bytes: &[u8]) -> Result<Vec<u8>, Error> {
     }
     let mut out = Vec::new();
     for (c, u) in headers {
-        let chunk = bytes.get(o..o + c).ok_or_else(|| Error::Format("truncated chunk".into()))?;
+        let chunk = bytes
+            .get(o..o + c)
+            .ok_or_else(|| Error::Format("truncated chunk".into()))?;
         let mut z = ZlibDecoder::new(chunk);
         let before = out.len();
-        z.read_to_end(&mut out).map_err(|e| Error::Format(format!("zlib: {e}")))?;
+        z.read_to_end(&mut out)
+            .map_err(|e| Error::Format(format!("zlib: {e}")))?;
         if out.len() - before != u {
             return Err(Error::Format("chunk size mismatch".into()));
         }
         o += c;
     }
-    let trailer = bytes.len().checked_sub(12).ok_or_else(|| Error::Format("no trailer".into()))?;
+    let trailer = bytes
+        .len()
+        .checked_sub(12)
+        .ok_or_else(|| Error::Format("no trailer".into()))?;
     if o != trailer {
-        return Err(Error::Format(format!("unexpected data before trailer ({} bytes)", trailer as i64 - o as i64)));
+        return Err(Error::Format(format!(
+            "unexpected data before trailer ({} bytes)",
+            trailer as i64 - o as i64
+        )));
     }
     let stored = rd(trailer)?;
     let calc = crc32_bzip2(&bytes[..trailer]);
@@ -106,7 +121,11 @@ pub fn unpack(bytes: &[u8]) -> Result<Vec<u8>, Error> {
 
 /// Compresses a body into a complete `.pcsav` file.
 pub fn pack(body: &[u8]) -> Vec<u8> {
-    let chunks: Vec<&[u8]> = if body.is_empty() { vec![body] } else { body.chunks(BLOCK_SIZE as usize).collect() };
+    let chunks: Vec<&[u8]> = if body.is_empty() {
+        vec![body]
+    } else {
+        body.chunks(BLOCK_SIZE as usize).collect()
+    };
     let compressed: Vec<Vec<u8>> = chunks
         .iter()
         .map(|c| {
@@ -154,7 +173,9 @@ mod tests {
 
     #[test]
     fn pack_unpack() {
-        let body: Vec<u8> = (0..(BLOCK_SIZE as usize * 2 + 77)).map(|i| (i * 31 % 251) as u8).collect();
+        let body: Vec<u8> = (0..(BLOCK_SIZE as usize * 2 + 77))
+            .map(|i| (i * 31 % 251) as u8)
+            .collect();
         let packed = pack(&body);
         assert_eq!(unpack(&packed).unwrap(), body);
         let mut bad = packed.clone();

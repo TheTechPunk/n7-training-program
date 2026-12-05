@@ -25,7 +25,11 @@ pub struct Vector {
 
 impl Vector {
     fn read(r: &mut Reader) -> Result<Self> {
-        Ok(Self { x: r.f32()?, y: r.f32()?, z: r.f32()? })
+        Ok(Self {
+            x: r.f32()?,
+            y: r.f32()?,
+            z: r.f32()?,
+        })
     }
     fn write(&self, w: &mut Writer) {
         w.f32(self.x);
@@ -43,7 +47,11 @@ pub struct Rotator {
 
 impl Rotator {
     fn read(r: &mut Reader) -> Result<Self> {
-        Ok(Self { pitch: r.i32()?, yaw: r.i32()?, roll: r.i32()? })
+        Ok(Self {
+            pitch: r.i32()?,
+            yaw: r.i32()?,
+            roll: r.i32()?,
+        })
     }
     fn write(&self, w: &mut Writer) {
         w.i32(self.pitch);
@@ -62,7 +70,12 @@ pub struct TimeStamp {
 
 impl TimeStamp {
     fn read(r: &mut Reader) -> Result<Self> {
-        Ok(Self { seconds_since_midnight: r.i32()?, day: r.i32()?, month: r.i32()?, year: r.i32()? })
+        Ok(Self {
+            seconds_since_midnight: r.i32()?,
+            day: r.i32()?,
+            month: r.i32()?,
+            year: r.i32()?,
+        })
     }
     fn write(&self, w: &mut Writer) {
         w.i32(self.seconds_since_midnight);
@@ -82,11 +95,18 @@ pub struct PlotTable {
 
 impl PlotTable {
     pub fn with_sizes(bool_words: usize, ints: usize, floats: usize) -> Self {
-        Self { bool_words: vec![0; bool_words], ints: vec![0; ints], floats: vec![0.0; floats] }
+        Self {
+            bool_words: vec![0; bool_words],
+            ints: vec![0; ints],
+            floats: vec![0.0; floats],
+        }
     }
 
     pub fn get_bool(&self, id: usize) -> bool {
-        self.bool_words.get(id / 32).map(|w| w >> (id % 32) & 1 == 1).unwrap_or(false)
+        self.bool_words
+            .get(id / 32)
+            .map(|w| w >> (id % 32) & 1 == 1)
+            .unwrap_or(false)
     }
 
     pub fn set_bool(&mut self, id: usize, v: bool) {
@@ -116,7 +136,9 @@ impl PlotTable {
     }
 
     pub fn set_bools(&self) -> Vec<usize> {
-        (0..self.bool_words.len() * 32).filter(|&i| self.get_bool(i)).collect()
+        (0..self.bool_words.len() * 32)
+            .filter(|&i| self.get_bool(i))
+            .collect()
     }
 
     fn read(r: &mut Reader) -> Result<Self> {
@@ -153,7 +175,11 @@ impl Journal {
         Ok(Self {
             quest_progress_counter: r.i32()?,
             quest_progress: r.vec(|r| {
-                Ok(PlotQuest { quest_counter: r.i32()?, quest_updated: r.bool()?, history: r.vec(|r| r.i32())? })
+                Ok(PlotQuest {
+                    quest_counter: r.i32()?,
+                    quest_updated: r.bool()?,
+                    history: r.vec(|r| r.i32())?,
+                })
             })?,
             quest_ids: r.vec(|r| r.i32())?,
         })
@@ -184,7 +210,14 @@ pub struct Codex {
 impl Codex {
     fn read(r: &mut Reader) -> Result<Self> {
         Ok(Self {
-            entries: r.vec(|r| r.vec(|r| Ok(CodexPage { page: r.i32()?, is_new: r.bool()? })))?,
+            entries: r.vec(|r| {
+                r.vec(|r| {
+                    Ok(CodexPage {
+                        page: r.i32()?,
+                        is_new: r.bool()?,
+                    })
+                })
+            })?,
             ids: r.vec(|r| r.i32())?,
         })
     }
@@ -237,7 +270,15 @@ impl HeadMorph {
             lod3_vertices: verts(r)?,
             scalar_parameters: r.vec(|r| Ok((r.string()?, r.f32()?)))?,
             vector_parameters: r.vec(|r| {
-                Ok((r.string()?, LinearColor { r: r.f32()?, g: r.f32()?, b: r.f32()?, a: r.f32()? }))
+                Ok((
+                    r.string()?,
+                    LinearColor {
+                        r: r.f32()?,
+                        g: r.f32()?,
+                        b: r.f32()?,
+                        a: r.f32()?,
+                    },
+                ))
             })?,
             texture_parameters: r.vec(|r| Ok((r.string()?, r.string()?)))?,
         })
@@ -254,7 +295,12 @@ impl HeadMorph {
             w.string(k);
             v.write(w);
         });
-        for lod in [&self.lod0_vertices, &self.lod1_vertices, &self.lod2_vertices, &self.lod3_vertices] {
+        for lod in [
+            &self.lod0_vertices,
+            &self.lod1_vertices,
+            &self.lod2_vertices,
+            &self.lod3_vertices,
+        ] {
             w.vec(lod, |w, v| v.write(w));
         }
         w.vec(&self.scalar_parameters, |w, (k, v)| {
@@ -294,7 +340,10 @@ pub struct ComplexTalent {
 }
 
 fn read_simple(r: &mut Reader) -> Result<SimpleTalent> {
-    Ok(SimpleTalent { talent_id: r.i32()?, current_rank: r.i32()? })
+    Ok(SimpleTalent {
+        talent_id: r.i32()?,
+        current_rank: r.i32()?,
+    })
 }
 fn write_simple(w: &mut Writer, t: &SimpleTalent) {
     w.i32(t.talent_id);
@@ -352,7 +401,12 @@ fn read_item(r: &mut Reader) -> Result<Item> {
         new_item: r.bool()?,
         junk: r.bool()?,
         attached_mods: r.vec(|r| {
-            Ok(ItemMod { item_id: r.i32()?, item_level: r.u8()?, manufacturer_id: r.i32()?, plot_conditional_id: r.i32()? })
+            Ok(ItemMod {
+                item_id: r.i32()?,
+                item_level: r.u8()?,
+                manufacturer_id: r.i32()?,
+                plot_conditional_id: r.i32()?,
+            })
         })?,
     })
 }
@@ -398,11 +452,20 @@ pub enum Class {
 }
 
 impl Class {
-    pub const ALL: [Class; 6] =
-        [Class::Soldier, Class::Engineer, Class::Adept, Class::Infiltrator, Class::Sentinel, Class::Vanguard];
+    pub const ALL: [Class; 6] = [
+        Class::Soldier,
+        Class::Engineer,
+        Class::Adept,
+        Class::Infiltrator,
+        Class::Sentinel,
+        Class::Vanguard,
+    ];
 
     pub fn from_u8(v: u8) -> Result<Self> {
-        Class::ALL.get(v as usize).copied().ok_or_else(|| Error::Format(format!("unknown class {v}")))
+        Class::ALL
+            .get(v as usize)
+            .copied()
+            .ok_or_else(|| Error::Format(format!("unknown class {v}")))
     }
 
     pub fn label(self) -> &'static str {
@@ -528,7 +591,12 @@ impl Player {
             unknown: r.bytes(5)?.try_into().unwrap(),
             last_power: r.string()?,
             health_max: r.f32()?,
-            hotkeys: r.vec(|r| Ok(Hotkey { pawn: r.i32()?, event: r.i32()? }))?,
+            hotkeys: r.vec(|r| {
+                Ok(Hotkey {
+                    pawn: r.i32()?,
+                    event: r.i32()?,
+                })
+            })?,
             primary_weapon: r.string()?,
             secondary_weapon: r.string()?,
         })
