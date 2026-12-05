@@ -1,12 +1,16 @@
 name: release
 
-# Push a tag like v0.2.0 to build, sign and publish the portable exe.
+# Bumping `version` in the root Cargo.toml and merging to main builds, signs and
+# publishes release v<version> (the release creates the tag). Re-runs are no-ops
+# once that release exists. Pushing a v* tag by hand works too.
 # The in-app updater reads /releases/latest and verifies the .sig with the
 # public key compiled into the app (crates/n7-core/src/update_sig.rs).
 
 on:
   push:
+    branches: [main]
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -17,16 +21,30 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-      - name: Check tag matches crate version
+      - name: Work out the release tag
+        id: ver
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          v=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
-          test "v$v" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME != Cargo version v$v"; exit 1; }
+          tag="v$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "$tag" ]; then
+            echo "tag $GITHUB_REF_NAME != Cargo version $tag"; exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $tag already exists; nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.ver.outputs.skip != 'true'
+      - uses: Swatinem/rust-cache@v2
+        if: steps.ver.outputs.skip != 'true'
       - name: Build release
+        if: steps.ver.outputs.skip != 'true'
         run: cargo build --release -p n7-training-program -p n7-cli
       - name: Sign exe
+        if: steps.ver.outputs.skip != 'true'
         shell: bash
         env:
           N7_UPDATE_SIGNING_KEY: ${{ secrets.N7_UPDATE_SIGNING_KEY }}
@@ -35,19 +53,21 @@ jobs:
           target/release/n7.exe sign-update target/release/N7TrainingProgram.exe
           target/release/n7.exe verify-update target/release/N7TrainingProgram.exe
       - name: Checksums
+        if: steps.ver.outputs.skip != 'true'
         shell: bash
         run: |
           cd target/release
           sha256sum N7TrainingProgram.exe N7TrainingProgram.exe.sig > SHA256SUMS.txt
           cat SHA256SUMS.txt
       - name: Publish release
+        if: steps.ver.outputs.skip != 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" \
+          gh release create "${{ steps.ver.outputs.tag }}" --target "$GITHUB_SHA" \
             target/release/N7TrainingProgram.exe \
             target/release/N7TrainingProgram.exe.sig \
             target/release/SHA256SUMS.txt \
-            --title "N7 Training Program $GITHUB_REF_NAME" \
+            --title "N7 Training Program ${{ steps.ver.outputs.tag }}" \
             --generate-notes

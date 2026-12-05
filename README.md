@@ -33,9 +33,8 @@ The app checks GitHub Releases on launch (and from **Check for updates** in the 
 
 ### Cutting a release (maintainers)
 
-1. Bump `version` in the root `Cargo.toml`.
-2. Push a matching tag, e.g. `git tag v0.2.0 && git push origin v0.2.0`.
-3. `.github/workflows/release.yml` builds on Windows, signs with the `N7_UPDATE_SIGNING_KEY` Actions secret (a hex Ed25519 seed from `n7 gen-key`, or an unencrypted OpenSSH Ed25519 private key such as Bitwarden makes, matching `UPDATE_PUBLIC_KEY` in `crates/n7-core/src/update_sig.rs`), and publishes the exe, `.sig` and `SHA256SUMS.txt`.
+1. Bump `version` in the root `Cargo.toml` and merge to `main` (or push a matching `v*` tag).
+2. `.github/workflows/release.yml` sees no release for that version yet, builds on Windows, signs with the `N7_UPDATE_SIGNING_KEY` Actions secret (a hex Ed25519 seed from `n7 gen-key`, or an unencrypted OpenSSH Ed25519 private key such as Bitwarden makes, matching `UPDATE_PUBLIC_KEY` in `crates/n7-core/src/update_sig.rs`), and publishes the exe, `.sig` and `SHA256SUMS.txt`.
 
 Keep a private backup of the signing seed. If it is lost, generate a new key, update `UPDATE_PUBLIC_KEY`, and users must download that one release manually.
 
